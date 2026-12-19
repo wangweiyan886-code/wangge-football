@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c2623">
+<meta name="theme-color" content="#080e17">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>王哥足球情报站</title>
@@ -280,6 +280,348 @@ dialog [data-day]{display:flex;align-items:center;justify-content:space-between;
  .cover{height:99px}
  .cover h2{font-size:21px}
 }
+
+:root{color-scheme:dark;--paper:#070c14;--ink:#f1f6ff;--sub:#a6b4c6;--line:#26313e;--green:#5ee3c7;--gold:#ffd27c;--pink:#ff89a9;--dark:#152433;--lime:var(--green);--card:#0e1723}
+body{min-height:100svh;background:radial-gradient(ellipse at 15% 0,#0c242d99,transparent 48%),var(--paper);font-variant-numeric:tabular-nums}
+header{background:transparent}
+.frame{width:min(95%,1360px)}
+main.frame{padding:0 0 18px}
+.top{display:grid;grid-template-columns:1fr auto 1fr;min-height:84px;height:auto;padding:18px 0 21px;gap:16px}
+.identity,.switcher,.date-zone,.date-zone button,.subnav,.subnav button,.fixture,.legend,.legend button,.readout,.jumps,.jumps button,.section-title,.section-title button,.headline,.percents,.formrow,.railhead,.under,.under button{display:flex;align-items:center}
+.identity{gap:11px;justify-self:start;text-align:left}
+.identity svg{color:var(--green);filter:drop-shadow(0 0 7px #52ebbc26)}
+.identity span{font-weight:850;font-size:21px;letter-spacing:1.4px;line-height:1.25}
+.identity small{display:block;font:700 9px/1.2 Georgia;letter-spacing:2.2px;color:#aec2cb;margin-top:4px}
+.switcher{padding:4px;border:1px solid #2b3845;background:#0a1119cc;border-radius:12px;gap:2px}
+.switcher button{border-radius:8px;color:#b7c3d2;font-weight:650;padding:7px 21px;font-size:14px}
+.switcher [aria-pressed=true]{background:linear-gradient(125deg,#2b3b4d,#223040);box-shadow:inset 0 1px 1px #ffffff17,0 2px 8px #0003;color:white}
+.date-zone{justify-self:end;gap:14px;font-size:14px}
+.date-zone button{font-weight:600;gap:4px}
+.date-zone .ic,.section-title .ic{width:14px}
+.date-zone span,.tag{color:#c1cbd7;font-size:12px;padding:4px 10px;border:1px solid #334050;border-radius:20px}
+.subnav{grid-column:1/-1;justify-content:center;gap:26px;border-bottom:1px solid var(--line);padding-top:6px}
+.subnav button{gap:6px;color:var(--sub);padding:6px 4px 12px;border-bottom:2px solid transparent}
+.subnav [aria-pressed=true]{color:var(--green);border-color:currentColor}
+.desk{display:grid;grid-template-columns:minmax(0,1.84fr) minmax(376px,1fr);gap:16px;--pad:clamp(16px,1.7vw,25px)}
+.panel,.tile,.box,dialog,.finder{background:linear-gradient(130deg,#101925,#0b121e);border:1px solid var(--line);box-shadow:inset 0 1px #ffffff04,0 6px 25px #0001}
+.panel{border-radius:21px;min-width:0}
+.field{background:radial-gradient(ellipse at 48% 56%,#13212c77,transparent 65%),#090f19c9;display:flex;flex-flow:column;position:relative}
+.charthead{position:relative;padding:var(--pad) var(--pad) 0}
+.fixture{color:var(--sub);font-size:13px;gap:13px;font-weight:580}
+.fixture strong,.turn h3:first-child{color:var(--green)}
+h1{font-size:clamp(23px,2.13vw,32px);font-weight:800;margin:6px 0 0;line-height:1.35;letter-spacing:.2px}
+h1 em{font-size:.6em;color:#8192a7;margin:0 6px;font-weight:800}
+.modes{position:absolute;right:var(--pad);top:var(--pad);padding:3px;border-radius:10px}
+.modes button{font-size:13px;padding:5px 15px;border-radius:7px}
+.legend{margin:4px var(--pad) 2px;gap:12px;color:#bdc9d7;font-size:12px}
+.legend button{gap:6px;height:36px;white-space:nowrap;color:inherit;padding:0 3px}
+.legend i{background:rgb(var(--rgb));border-radius:50%;width:8px;height:8px;box-shadow:0 0 9px rgb(var(--rgb)/.4)}
+.legend [aria-pressed=true]{color:rgb(var(--rgb));box-shadow:inset 0 -2px currentColor}
+.legend [data-final],.readout button,.glass i,.rankrow i{color:var(--gold)}
+.legend .hint{margin-left:auto;color:var(--sub);gap:2px}
+.legend .ic{width:14px}
+.legend [data-pause]{width:25px;height:25px;border:1px solid #293745;justify-content:center;border-radius:50%}
+.c0{--rgb:90 229 201;--tint:18 135 116;--text:#adffec}
+.c1{--rgb:255 206 117;--tint:188 121 26;--text:#ffe6aa}
+.c2{--rgb:255 133 169;--tint:193 50 104;--text:#ffc3d7}
+.c0,.c1,.c2{color:rgb(var(--rgb))}
+.arena{position:relative;margin:3px calc(var(--pad) * .76) 13px;height:clamp(365px,31.2vw,450px);flex:1 0 auto;isolation:isolate;min-width:0}
+.orb{border-radius:50%;position:absolute;font-family:Arial,sans-serif;outline:none;user-select:none;transition:scale .18s;animation:reveal .36s ease-out both}
+.glass{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-flow:column;border-radius:50%;line-height:1.04;gap:calc(var(--pct)*.52);pointer-events:none;
+ background:radial-gradient(ellipse at 33% 9%,#ffffff26 0%,transparent 23%),radial-gradient(ellipse at 53% 113%,rgb(var(--rgb)/.67),transparent 38%),radial-gradient(ellipse at 53% 45%,#0a111eb5 15%,transparent 68%),radial-gradient(circle at 50% 47%,rgb(var(--tint)/.27) 30%,rgb(var(--tint)/.34) 61%,rgb(var(--rgb)/.56) 84%,rgb(var(--rgb)/.8));
+ border:1px solid rgb(var(--rgb)/.69);box-shadow:0 0 10px rgb(var(--tint)/.17),inset 0 1px 2px #fff5,inset 1px -1px calc(var(--n)*.42) rgb(var(--rgb)/.44),inset 0 -1px 3px rgb(var(--rgb)/.4);
+ animation:float var(--cycle) ease-in-out var(--start) infinite alternate}
+.glass b{font-size:var(--n);font-weight:780;color:#f8fbff;text-shadow:0 1px 5px #0007}
+.glass small{color:var(--text);font-size:var(--pct);font-weight:690}
+.glass i,.rankrow i{font-style:normal}
+.glass i{position:absolute;top:8%;font-size:calc(var(--n)*.63);text-shadow:0 0 10px #fcc4548a}
+.orb[aria-pressed=true] .glass{outline:1.5px solid currentColor;outline-offset:2px;box-shadow:0 0 18px rgb(var(--rgb)/.27),inset 0 1px 5px #fff8,inset 0 -3px calc(var(--n)*.62) rgb(var(--rgb)/.5)}
+.orb:focus-visible .glass,.orb:hover .glass{animation-play-state:paused;outline:2px solid white;outline-offset:1px}
+.orb:focus-visible,.orb:hover{z-index:1}
+.paused .glass{animation-play-state:paused}
+@keyframes reveal{from{transform:scale(.84);opacity:.05}to{transform:scale(1);opacity:1}}
+@keyframes float{from{transform:translateY(calc(-1 * var(--drift)))}to{transform:translateY(var(--drift))}}
+.rank{overflow:auto;scrollbar-color:#3c5163 transparent;scrollbar-width:thin;overscroll-behavior:contain}
+.rankrow{display:grid;align-items:center;grid-template-columns:35px 78px 45px 1fr 67px;font-size:14px;height:45px;border-bottom:1px solid #1d2b39;text-align:left;padding:0 12px;width:100%}
+.rankrow[aria-pressed=true]{background:rgb(var(--rgb)/.095);border-radius:10px}
+.rankrow b{color:var(--ink);font-size:16px}
+.rankrow div,.rankrow div i{display:block;height:7px;border-radius:6px;background:#1e2c3b}
+.rankrow div i{background:rgb(var(--rgb))}
+.rankrow strong{text-align:right}
+.readout{border-top:1px solid var(--line);padding:0 var(--pad);height:62px;gap:18px;background:#ffffff05;border-radius:0 0 21px 21px;color:var(--sub);font-size:14px}
+.readout b{font-size:20px}
+.readout strong{color:var(--ink);font-size:16px;margin-left:3px}
+.readout button{margin-left:auto;font-size:13px;height:40px}
+.analysis{display:flex;flex-direction:column;padding:calc(var(--pad) - 2px) var(--pad);background:linear-gradient(150deg,#111b2a,#0b121d)}
+.section-title,.percents{justify-content:space-between}
+.analysis h2,.railhead h2{font-size:16px;letter-spacing:.3px}
+.analysis h2:before{display:inline-block;content:'';width:3px;height:15px;margin-right:9px;border-radius:2px;background:var(--green);vertical-align:-2px}
+.tag{background:#5ee3c70e;border-color:#5ee3c73d;color:#a2ebdc;border-radius:6px;padding:3px 9px;font-weight:550}
+.headline{font-size:clamp(16px,1.35vw,21px);font-weight:750;color:var(--gold);gap:14px;margin:10px 0 2px}
+.headline b{font:800 35px/1.15 Arial;letter-spacing:1px}
+.finalmeta,.section-title button,.section-title small,.percents{font-size:12px;color:#b5c1d0}
+.finalmeta span{margin-left:16px}
+.jumps{gap:7px;margin-top:13px}
+.jumps button,.railhead button{justify-content:center;background:#152130;border:1px solid #2d3b4a;border-radius:8px;gap:5px;font-size:13px;font-weight:550;padding:7px 10px}
+.jumps .ic,.under .ic{width:15px;height:15px}
+.analysis section{border-top:1px solid var(--line);padding:16px 0;margin-top:16px}
+.analysis h3{font-size:14px;font-weight:720}
+.bar{display:flex;gap:3px;height:7px;border-radius:5px;overflow:hidden;margin:11px 0 7px}
+.bar i{background:rgb(var(--rgb))}
+.percents b{font-size:15px}
+.analysis .turn{padding:15px 0 20px;margin-top:0;flex:1}
+.turn p{font-size:14px;line-height:1.77;color:#d4dfed;margin:4px 0 13px}
+.turn p:last-child{margin-bottom:0}
+.analysis .form{padding-bottom:1px;margin:0}
+.formrow{gap:10px;margin-top:10px;font-size:12px;white-space:nowrap;color:#d4deeb}
+.formrow b{min-width:68px;color:var(--ink)}
+.formrow span:last-child{min-width:57px;text-align:right}
+.formrow .bar{flex:1;margin:0}
+.rail{grid-column:1/-1}
+.railhead{gap:10px;margin:3px 0 10px}
+.railhead small{font-size:12px}
+.railhead button{height:30px;width:33px;padding:5px}
+.railhead button:first-of-type{margin-left:auto;transform:rotate(180deg)}
+.railhead .ic{width:14px;stroke-width:2.6}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{border-radius:14px;font-size:12px;padding:11px 16px;text-align:left;color:var(--sub);transition:.2s}
+.tile>div{display:flex;justify-content:space-between;align-items:center}
+.tileteams{margin:4px 0;color:var(--ink);font-size:15px;line-height:1.45}
+.tileteams strong{font:700 26px Arial;letter-spacing:1px}
+.tile[aria-pressed=true]{border-color:#6addc4;color:#87e8d3;background:linear-gradient(132deg,#103533,#0d262d);box-shadow:inset 0 0 25px #44c9ac07,0 0 10px #50edc40a}
+.tile[aria-pressed=true] strong{color:var(--green)}
+.under{gap:23px;color:var(--sub);margin-top:11px}
+.under small,.under button{font-size:12px}
+.under button{gap:5px;height:32px}
+.under button:first-of-type{margin-left:auto}
+.under button:last-of-type .ic{width:12px}
+@media(hover:hover){
+ .tile:hover,.jumps button:hover,.railhead button:hover,.finder:focus-within{border-color:var(--green)}
+ .legend button:hover,.under button:hover,.section-title button:hover,.date-zone button:hover,.switcher button:hover,.subnav button:hover{color:white}
+ .rankrow:hover{background:#ffffff0a}
+ .orb:hover{scale:1.034}
+}
+
+/* Secondary pages */
+.columns,.guideHead,.guides,.backrow,.guideBanner{max-width:1120px;margin-left:auto;margin-right:auto}
+.columns{margin-top:6px}
+.filters button,.empty button,.league,.league.stripes,.league.red{background:#182432;color:#c4d0df}
+.filters button[aria-pressed=true],.filters button:last-child[aria-pressed=true],.league,.league.stripes,.league.red{background:#123630;color:var(--green)}
+.league.stripes{color:#dfbefc;background:#2b213f}.league.red{color:#ff9fb5;background:#411f32}
+.hook,.comparison{background:#172532;color:var(--ink)}
+.questions button,p,.meta time,.result i{color:#c4d0df}
+.meta time{border-color:#344153}
+.intro p:last-child,.questions .more{color:var(--green)}
+.jersey{filter:drop-shadow(0 2px 4px #060914)}
+li:before,li.goal:before{box-shadow:0 0 0 4px #15202e}
+dialog{width:min(90%,455px);max-height:86svh}
+dialog::backdrop{background:#020610ad;backdrop-filter:blur(4px)}
+dialog p{font-size:14px}
+dialog h3 button{display:grid;place-items:center;width:36px;height:36px;margin:-6px -7px 0 0}
+#notice{background:#173132;border:1px solid #3e695c}
+@media(max-width:1180px){
+ .desk{gap:13px}
+ .analysis section{padding-top:13px;margin-top:12px}
+ .analysis .turn,.analysis .form{margin-top:0}
+ .turn p{font-size:13px}
+ .jumps button{padding:6px 8px}
+ .formrow{gap:7px}
+ .legend{gap:8px}
+ .date-zone{gap:9px;font-size:13px}
+ .date-zone span{font-size:11px}
+ .top{min-height:72px;padding:14px 0}
+ .readout{gap:12px}
+ .arena{height:365px}
+}
+@media(max-width:1020px){
+ .desk{grid-template-columns:minmax(0,1.5fr) 350px;--pad:15px}
+ .date-zone{flex-direction:column;gap:3px}
+ .date-zone span{padding:0;border:0}
+ .identity span{font-size:18px}
+ .identity small{font-size:8px}
+ .legend{gap:7px}
+ .legend .hint span{display:none}
+ .modes button{padding:6px 11px}
+ .modes{top:9px}
+ h1{margin-top:15px}
+ .formrow{gap:6px}
+ .jumps button{font-size:12px}
+ .readout{font-size:12px}
+ .readout b,.readout strong{font-size:15px}
+ .railhead{margin:0 0 8px}
+}
+@media(max-width:859px){
+ .frame{width:min(94%,700px)}
+ .top{grid-template-columns:1fr auto;gap:10px;min-height:auto;padding:15px 0}
+ .primary{grid-column:1/-1;grid-row:2;justify-content:stretch}
+ .primary button{flex:1}
+ .date-zone{align-items:end}
+ .subnav{gap:20px}
+ .subnav button{font-size:13px}
+ .subnav .ic{width:16px}
+ .desk{grid-template-columns:100%;gap:14px;--pad:18px}
+ .field{grid-row:1}
+ .rail{grid-row:2}
+ .analysis{grid-row:3}
+ .panel{border-radius:17px}
+ .arena{height:clamp(350px,70vw,425px)}
+ .legend .hint span{display:inline}
+ .legend{gap:10px}
+ .modes{top:15px}
+ h1{margin-top:12px}
+ .readout{height:52px;font-size:14px}
+ .readout b{font-size:18px}
+ .readout strong{font-size:16px}
+ .jumps button{flex:auto;padding:9px}
+ .turn p{font-size:14px}
+ .tile{padding:10px 13px}
+ .strip{gap:8px}
+ .tileteams strong{font-size:22px}
+ .formrow{gap:10px}
+ .under{flex-wrap:wrap;justify-content:space-between;gap:5px}
+ .under button:first-of-type{margin:0}
+ .under small{width:100%;text-align:center;order:5}
+ .backrow{margin-top:0}
+}
+@media(max-width:580px){
+ .frame{width:calc(100% - 24px)}
+ .identity{gap:7px}
+ .identity svg{width:35px;height:35px}
+ .identity small{letter-spacing:1.6px;margin-top:2px}
+ .identity span{letter-spacing:.5px}
+ .date-zone{gap:1px;font-size:12px}
+ .date-zone button{gap:1px}
+ .date-zone .ic{width:12px}
+ .top{padding:13px 0 12px;gap:12px}
+ .primary{padding:3px}
+ .primary button{font-size:14px;padding:7px}
+ .subnav{gap:15px;padding-top:0}
+ .subnav button{padding:3px 0 8px}
+ .desk{--pad:14px;gap:12px}
+ .fixture{font-size:11px;gap:8px}
+ .charthead{padding-top:17px}
+ .modes{top:9px;right:11px}
+ .modes button{font-size:12px;padding:4px 11px}
+ h1{font-size:clamp(20px,5.55vw,25px);margin-top:14px}
+ h1 em{margin:0 3px}
+ .legend{font-size:11px;gap:clamp(5px,2.5vw,12px);margin-top:4px}
+ .legend button{padding:0;gap:5px}
+ .legend i{width:7px;height:7px}
+ .legend .hint span{display:none}
+ .legend [data-pause]{height:23px;width:23px}
+ .arena{height:clamp(312px,93vw,425px);margin:2px 8px 11px}
+ .readout{font-size:12px;gap:10px;height:49px}
+ .readout strong{font-size:14px}
+ .readout b{font-size:16px}
+ .readout button{font-size:11px}
+ .railhead{gap:6px;margin:0 0 7px}
+ .railhead h2{font-size:14px}
+ .railhead small{font-size:10px}
+ .railhead button{width:30px;height:29px}
+ .strip{gap:6px}
+ .tile{padding:8px 9px;border-radius:11px;font-size:10px}
+ .tileteams{font-size:13px;margin:5px 0;line-height:1.45}
+ .tileteams strong{font-size:14px;letter-spacing:0}
+ .headline{font-size:17px}
+ .headline b{font-size:29px}
+ .rankrow{grid-template-columns:26px 65px 38px 1fr 49px;font-size:12px;padding:0 7px}
+ .rankrow b{font-size:14px}
+ .analysis h2{font-size:15px}
+ .analysis{padding:15px}
+ .formrow{font-size:11px;gap:7px}
+ .formrow b{min-width:58px}
+ .formrow span:last-child{min-width:46px}
+ .under button{font-size:11px;gap:3px}
+}
+@media(max-width:374px){
+ .frame{width:calc(100% - 16px)}
+ .desk{--pad:10px}
+ .modes{right:7px}
+ .modes button{padding:4px 8px}
+ .identity span{font-size:16px}
+ .identity svg{width:29px}
+ .identity small{font-size:7px}
+ .legend{gap:6px}
+ .legend button{gap:3px}
+ .railhead small{font-size:9px}
+ .tile{padding:7px}
+ .tileteams{font-size:12px}
+ .tileteams strong{font-size:12px}
+ .readout{gap:6px;font-size:11px}
+ .readout strong{margin:0}
+ .analysis{padding:12px}
+ .jumps{gap:4px}
+ .jumps button{padding:8px 3px}
+ .subnav{gap:12px}
+ .under button{font-size:10px}
+ .headline{gap:9px;font-size:15px}
+ .fixture{font-size:10px}
+ .date-zone{font-size:11px}
+}
+@media(prefers-reduced-motion: reduce){
+ .orb{animation:none}
+ *{transition:none!important}
+}
+
+.scouting .headline{line-height:1.5;font-size:clamp(18px,1.5vw,22px);margin:12px 0 6px}
+.scroller{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#294352 transparent;gap:10px;padding-bottom:7px}
+.scroller .tile{flex:0 0 calc((100% - 70px)/8);scroll-snap-align:start;padding:10px 12px;min-width:138px}
+.scroller .tileteams{font-size:14px;line-height:1.6}
+.scroller .tileteams b{white-space:nowrap}
+.railhead button.allgames{margin-left:auto;width:auto;font-size:12px;transform:none;padding:4px 7px;color:#b1c5d7}
+.railhead button[data-step="-1"]{transform:rotate(180deg)}
+.clocknote,.clocknote button,.slate button,.recent{display:flex;align-items:center}
+.clocknote{max-width:1120px;margin:0 auto 16px;font-size:13px;color:var(--sub);justify-content:space-between}
+.clocknote button,.slate section>b{color:var(--green)}
+.clocknote .ic,.slate .ic{width:14px}
+.railnote{margin:0;max-width:none;font-size:12px}
+.under{margin-top:2px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);align-items:center;font-size:21px;text-align:center;padding:19px 0;gap:10px}
+.pair b:first-child{text-align:right}
+.pair b:last-child{text-align:left}
+.pair span{color:var(--green);font:italic 850 21px Arial}
+.pair small{font:500 12px system-ui;display:block;margin-top:4px}
+.scoreboard .pair{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);font-size:18px}
+.slate{padding:20px;gap:10px}
+.slate section{border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+.slate button{width:100%;gap:12px;text-align:left;padding:7px 0;font-size:14px}
+.slate button:hover{color:var(--green)}
+.slate .ic{margin-left:auto}
+.preGuide{margin-top:20px}
+.filters{flex-wrap:wrap;gap:6px}
+.filters button{padding:0 12px}
+.recentteam{margin:20px 0 7px}
+.recent{display:grid;grid-template-columns:72px 1fr 50px 1fr 24px;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.recent span:nth-child(2){text-align:right}
+.recent b{text-align:center}
+.recent small{font-size:12px}
+@media(max-width:1050px){
+.scouting .headline{font-size:17px}
+.scouting .turn p{font-size:13px}
+}
+@media(max-width:580px){
+.scroller{gap:6px;margin-right:0}
+.scroller .tile{flex:0 0 31.5%;min-width:102px;padding:9px 8px}
+.scroller .tileteams{font-size:13px}
+.railhead button.allgames{font-size:11px;padding:4px}
+.railhead{gap:5px}
+.railhead small{font-size:10px}
+.railnote{font-size:11px}
+.scouting .turn p{font-size:14px}
+.pair,.scoreboard .pair{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);font-size:16px;gap:5px}
+.pair span{font-size:17px}
+.filters button{font-size:12px;padding:0 11px}
+.recent{grid-template-columns:45px 1fr 32px 1fr 15px;gap:5px;font-size:12px}
+.recent small{font-size:10px}
+.scouting .finalmeta span{margin-left:8px}
+}
+@media(max-width:374px){
+.railhead .allgames .ic{display:none}
+.railhead small{font-size:9px}
+.scroller .tileteams{font-size:12px}
+.scouting .finalmeta{font-size:11px}
+.clocknote{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -322,7 +664,7 @@ dialog [data-day]{display:flex;align-items:center;justify-content:space-between;
 <dialog id="days"></dialog>
 <aside id="notice" role="status"></aside>
 <noscript>请在支持 JavaScript 的浏览器中打开王哥足球情报站。</noscript>
-<script>const archive=[{"day":"2026-12-18","reviewed":"2026-12-19 11:23","revision":"首次收录，赛前材料与赛后战报分开校对。","games":[{"id":2043533,"num":"周五001","league":"澳超","round":"常规赛第 9 轮","season":"2026/27","venue":"悉尼安联体育场","kick":"2026-12-18 16:40","home":"悉尼FC","away":"珀斯光荣","aliases":"sydney fc perth glory 悉尼足球俱乐部","kits":["sky","plum"],"half":"0:0","score":"2:1","hook":"悉尼射了24脚，怎么拖到补时才赢？","topic":"替补抢点","question":"球送进禁区，谁跟着第一脚射门往门前跑？","watch":"先看第57分钟那脚远射，再看第86分钟。别只盯射门的人，看看门将和球之间还站着谁。","lead":["悉尼上半场控球占优，先破门的却是珀斯。","第66分钟悉尼一口气换上三人，扳平球就出在其中两人脚下。","同样是往禁区里打，为什么波波维奇两次都能碰到关键那一下？"],"background":"这是澳超第9轮。悉尼刚在客场一球赢了奥克兰，珀斯连续三轮没进球。看上去珀斯最缺的是进球，但悉尼要是把人全压上去，反倒给了珀斯向前跑的空间。","form":"赛前近3轮，悉尼1胜2平，只进3球。珀斯1平2负，三场一共只丢2球。客队进不了球，也没有让对手轻松拉开比分。","split":"悉尼前4个联赛主场2胜2平，进8丢4。其中4球集中在对中央海岸一场。珀斯前4个客场1平3负，进2丢5。单看悉尼场均两球，很容易忽略那场大胜的分量。","injury":"珀斯赛前确认库查尔斯基、劳伦斯、萨顿、奥谢和卡尔塔克等人缺席。奥斯特勒当时有望回到名单，临场坐在替补席。悉尼的关根贵大也进入替补席，早先伤情表不能直接拿来排首发。","history":"2026年4月18日，悉尼主场0比0珀斯。上季最近一次交手，只有1场，能提醒人留意僵局，解释不了这次谁能破局。","schedule":"悉尼上轮在12月12日，珀斯在11日。按北京时间日期算分别间隔6天、7天，不能把末段丢球直接归因于少休息。","lineNote":"12月18日16:30已取得澳超确认名单。悉尼沿用上轮首发，首发的41号亚历山大和替补的16号加布里埃尔都姓波波维奇，进两球的是16号。","xi":[["Devenish-Meares","Farrell","Courtney-Perkins","A. Popović","Grant","Kamijo","Youlley","Garuccio","Touré","Akon","Sunday"],["Solsky","Kuzamba","Jackson","Lebib","Shamoon","Ellis","Freney","Scicluna","De Abreu","Despotovski","Jacobsz"]],"duel":"索尔斯基能扑出正面来球。昆塔尔起脚时，波波维奇正好在门前，球碰他后变线。门将既要看射球路线，还得防身前有人再碰一下。","events":[["34′","0:0","先救险的是悉尼门将","莱比卜近距离打门，被德文尼什－米尔斯挡出。珀斯拿球少，已经有了贴近球门的机会。"],["57′","0:0","远射被扑","阿孔从禁区外起脚，索尔斯基把球扑了出去。"],["61′","0:1","珀斯的替补先得手","霍尔刚刚登场就在门前把球打进。随后科拉科夫斯基反击形成单刀，悉尼门将保住一球差距。"],["66′","0:1","悉尼连换三人","关根贵大、昆塔尔和加布里埃尔·波波维奇一起上场。波波维奇替下首发的桑迪。"],["86′","1:1","门前一碰，球路变了","昆塔尔在禁区里起脚，球碰到波波维奇后变线入网。"],["90+9′","2:1","角球后的最后一脚","角球开进来，门前一片混战，波波维奇把球打进。悉尼终于反超。"]],"review":"珀斯此前三轮没进球，这场却先得分，还有过扩大优势的单刀。悉尼全场24次射门，扳平靠门前变线，反超靠角球后的抢点。两次得分都离不开替补站到门前，光看射门数看不出这一层。","uncertain":"未核实全部伤员的复出日期。第86分钟是否有意改变球路，战报没有确认。","links":[["珀斯光荣 · 赛前伤停","https://perthglory.com.au/news/alm-match-preview-griff-stresses-the-positives-ahead-of-sydney-fc-trip/"],["澳超 · 比赛中心","https://aleagues.com.au/match/a-league-men/sydney-vs-perth-glory-18-12-2026/"],["悉尼FC · 战报与换人","https://sydneyfc.com/news/sydney-fc-pull-off-thrilling-2-1-comeback-win-against-perth-glory/"],["中国竞彩网 · 赛果（按开球日）","https://webapi.sporttery.cn/gateway/uniform/football/getUniformMatchResultV1.qry?matchPage=1&matchBeginDate=2026-12-18&matchEndDate=2026-12-19&leagueId=&pageSize=100&pageNo=1&isFix=0&pcOrWap=1"],["中国竞彩网 · 近期战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043533&termLimits=10"],["中国竞彩网 · 交锋记录","https://webapi.sporttery.cn/gateway/uniform/football/getResultHistoryV1.qry?sportteryMatchId=2043533&termLimits=6&tournamentFlag=0&homeAwayFlag=0"],["中国竞彩网 · 后续赛程","https://webapi.sporttery.cn/gateway/uniform/football/getFutureMatchesV1.qry?sportteryMatchId=2043533"],["中国竞彩网 · 主客场数据","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043533"]]},{"id":2043534,"num":"周五002","league":"法国杯","round":"64 强赛","season":"2026/27","venue":"安联里维埃拉球场","kick":"2026-12-19 01:00","home":"尼斯","away":"图卢兹","aliases":"ogc nice toulouse tfc 尼斯队 图鲁兹","kits":["stripes","violet"],"half":"1:0","score":"3:1","hook":"刚被追平两分钟，尼斯怎么又领先了？","topic":"后点包抄","question":"克洛斯在右边准备传中，另一侧的阿卜迪跑到了哪儿？","watch":"把第69分钟和第71分钟连起来看。第一次跟着球看反击，第二次把目光移到远端门柱，找那个没人跟的接应点。","lead":["图卢兹第69分钟快发球门球，一路打到尼斯门前扳平。","两分钟后，尼斯右路传中，左边的阿卜迪已经跑到了后点。","同样是边路往前压，什么时候会被人打身后，什么时候又能多出一个接应点？"],"background":"两支法甲球队在法国杯64强赛碰面，一场定去留。尼斯要在主场打穿图卢兹的防线，也得防自己一次射偏之后，对方马上把球开出来。","form":"赛前各取3场法甲。尼斯先赢特鲁瓦，再输马赛和朗斯。图卢兹胜雷恩、负巴黎、平欧塞尔。两队最近都丢过球，杯赛还要看门将和后防怎么搭。","split":"只取各自最近3场同主客条件的法甲。尼斯主场负巴黎、胜特鲁瓦、负朗斯，进7丢6。图卢兹客场负马赛、平朗斯、平欧塞尔，进2丢4。杯赛单场另算。","injury":"尼斯助教赛前确认迪奥普恢复训练，可以出场，阿贝热尔、门迪和邦比托仍伤缺。布勒亨迪赛前已被点名准备首次首发。图卢兹完整伤停待核，不能按全员可用处理。","history":"2026年1月18日，图卢兹在法甲主场5比1赢尼斯。只取最近1场，这次换了主场，也换了赛事，旧比分说明不了这场的防守站位。","schedule":"按北京时间，尼斯和图卢兹上场联赛分别在12月13日和12日。两队接下来的联赛都排到1月3日，没有连续三四天一赛的压力。","lineNote":"赛后按尼斯官方比赛表核实。布勒亨迪迎来首次首发，迪奥普也从赛前的可用人选变成首发。图卢兹让尼弗洛尔把门，雷斯特斯列入替补。未留存开球前的完整名单快照。","xi":[["Boulhendi","Mandza","Abdelmonem","Seidu","Sanson","Clauss","Abdi","Boudaoui","Diop","Wahi","Amoura"],["Niflore","McKenzie","Diallo","Tapé","Koumbassa","Cásseres","Hidalgo","Jørgensen","Vossah","Dønnum","Tengstedt"]],"duel":"盯住两条边。阿穆拉先在左路赢下一对一，给迪奥普做球。后来球从右路送进来，左路的阿卜迪已经跑到后点，图卢兹没人贴着他。","events":[["39′","0:0","左路已经打通","阿卜迪和阿穆拉配合，瓦希在禁区接到传球，射门被尼弗洛尔化解。"],["41′","1:0","迪奥普打近角","阿穆拉从左路过人后找到迪奥普。迪奥普停稳一脚，打进近角。"],["69′","1:1","一次射偏，转眼被追平","瓦希单刀偏出。图卢兹快发球门球，邓纳姆带球穿过中场，替补奥蓬接球兜射扳平。"],["71′","2:1","右边传，左边包","迪奥普发起进攻，克洛斯把球送到远端。阿卜迪身边没人，近距离把球送进门。"],["90+3′","3:1","替补绕过门将","布道伊直塞，恩古穆跑到防线身后，过掉尼弗洛尔后得分。尼斯在常规时间晋级。"]],"review":"联赛两连败的尼斯，这场靠两侧连起来创造机会。赛前要留心的回防问题也出现了，图卢兹的进球从球门球开始。最终两球的差距，很容易让人忘了第69分钟双方还在同一起点。","uncertain":"图卢兹完整伤停待核。尼斯视频旧标题曾显示2比1，现页已改为3比1。终场按正式战报和竞彩网赛果记录。","links":[["尼斯 · 赛前发布会","https://www.ogcnice.com/index.php/fr/article/131270/le-postec-envie-detre-tres-competitif.html"],["尼斯 · 比赛日与门将安排","https://www.ogcnice.com/fr/article/131280/tout-sur-nice-toulouse-32e-2026-27.html"],["尼斯 · 战报与首发","https://www.ogcnice.com/en/resume/131289/le-gym-clinch-convincing-win-over-toulouse-3-1.html"],["尼斯 · 官网集锦","https://www.ogcnice.com/fr/video/131294/nice-2-1-toulouse-coupe-le-resume-video.html"],["中国竞彩网 · 赛果（按开球日）","https://webapi.sporttery.cn/gateway/uniform/football/getUniformMatchResultV1.qry?matchPage=1&matchBeginDate=2026-12-18&matchEndDate=2026-12-19&leagueId=&pageSize=100&pageNo=1&isFix=0&pcOrWap=1"],["中国竞彩网 · 近期战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043534&termLimits=10"],["中国竞彩网 · 交锋记录","https://webapi.sporttery.cn/gateway/uniform/football/getResultHistoryV1.qry?sportteryMatchId=2043534&termLimits=6&tournamentFlag=0&homeAwayFlag=0"],["中国竞彩网 · 后续赛程","https://webapi.sporttery.cn/gateway/uniform/football/getFutureMatchesV1.qry?sportteryMatchId=2043534"]]},{"id":2043538,"num":"周五006","league":"德甲","round":"第 14 轮","season":"2026/27","venue":"慕尼黑安联球场","kick":"2026-12-19 03:30","home":"拜仁慕尼黑","away":"云达不来梅","aliases":"fc bayern munich münchen werder bremen 拜仁慕尼黑队 云达不莱梅 不莱梅","kits":["red","green"],"half":"1:0","score":"2:0","hook":"凯恩缺阵，拜仁这两球是谁打进的？","topic":"中锋缺阵","question":"格纳布里顶在中间，谁从边路带球进来，谁去争角球第一点？","watch":"第13分钟看迪亚斯接球后往哪儿带。第66分钟再盯一下后门柱，看看甩开防守的到底是哪名球员。","lead":["凯恩伤缺，拜仁让格纳布里踢在最前面。","第一个球来自边锋内切，第二个球来自中卫争顶。","少了凯恩，拜仁是怎么把两个不同位置的人送到球门前的？"],"background":"这是冬歇前最后一场德甲。拜仁刚在欧冠和德甲接连输球，不来梅也遭遇联赛两连败。两队都得换人戴上队长袖标，定位球时谁来组织盯人尤其值得看。","form":"赛前各取最近3轮德甲。拜仁平汉堡、胜帕德博恩、负霍芬海姆，进2丢3。不来梅平门兴、负法兰克福和勒沃库森，进4丢8。欧冠负布拉格斯拉维亚那场没算进联赛。","split":"拜仁前6个联赛主场4胜2平，进22丢5。不来梅前6个联赛客场1胜2平3负，进8丢12。拜仁在家进球多，但这批数字也包含凯恩能上场时的比赛。","injury":"拜仁赛前确认基米希停赛，凯恩、莱默尔、塞巴里、诺伊尔和穆西亚拉伤缺。不来梅队长弗里德尔停赛，施塔格、魏泽等人也缺席。赛前发布会没把替代阵容说死。","history":"2026年2月14日，拜仁上季在不来梅客场3比0赢球。只看最近1场，人员和场地都变了，尤其这次得换人组织中场。","schedule":"两队上轮联赛都在北京时间12月14日，本场相隔5个日历日。拜仁在9日还踢过欧冠。赛程能数清，体能剩多少要另看场上表现。","lineNote":"赛后按德甲及拜仁战报核实。拜仁比上轮换了5名首发，乌尔比希、金玟哉、戴维斯、格纳布里和奥利塞进入首发。布朗和比朔夫搭档后腰，乌帕梅卡诺戴袖标。未留存开球前的完整名单快照。","xi":[["Urbig","Stanišić","Upamecano","Kim","Davies","Brown","Bischof","Olise","Karl","Díaz","Gnabry"],["Hein","Arthur","Wójcik","Pieper","Schmetgens","Reis","Lynen","Njinmah","Dinkçi","Grüll","Füllkrug"]],"duel":"不来梅先得防迪亚斯从左边带到中间起脚。到了角球，盯人任务又换了，乌帕梅卡诺在远端得到一次无人干扰的头球机会。","events":[["12′","0:0","卡尔击中横梁","卡尔在对方半场抢到球后起脚，球打在横梁上。"],["13′","1:0","迪亚斯从边路切进来","戴维斯送球，迪亚斯内切摆脱防守，从中路起脚破门。"],["半场前","1:0","险些送出乌龙","不来梅把球送到恩金马一侧，金玟哉解围险些碰进自家球门，乌尔比希救险。"],["66′","2:0","中卫出现在后点","格纳布里的射门刚被门线挡出。比朔夫角球找到后点，乌帕梅卡诺无人盯防，头球扩大比分。"],["80′","2:0","乌尔比希挡出单刀","赖斯接到直传面对门将，乌尔比希用腿挡住射门，不来梅错过缩小分差的机会。"]],"review":"赛前确认凯恩缺阵，顶在中路的格纳布里有射门被门线挡出。真正得分的两次，一次是迪亚斯自己带进来，一次是角球找到后点的中卫。拜仁这一场找到别的进球办法，不能据此说少了凯恩没有影响。","uncertain":"两队完整复出时间表待核。末段单刀分钟按德甲文字直播。俱乐部网页在部分网络下可能无法访问，可对照德甲战报。","links":[["拜仁 · 赛前人员通报","https://fcbayern.com/en/news/matchpreviews/2026/12/preview-bayern-vs.-werder-bremen-bundesliga-md14"],["德甲 · 比赛战报","https://www.bundesliga.com/en/bundesliga/news/bayern-munich-werder-bremen-match-report-highlights-matchday-14-olise-diaz-40476/"],["德甲 · 分钟直播","https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/14/fc-bayern-muenchen-vs-sv-werder-bremen/liveticker"],["拜仁 · 战报与首发","https://fcbayern.com/en/news/matchreports/2026/12/match-report-bundesliga-fc-bayern-v-werder-bremen-181226"],["中国竞彩网 · 赛果（按开球日）","https://webapi.sporttery.cn/gateway/uniform/football/getUniformMatchResultV1.qry?matchPage=1&matchBeginDate=2026-12-18&matchEndDate=2026-12-19&leagueId=&pageSize=100&pageNo=1&isFix=0&pcOrWap=1"],["中国竞彩网 · 近期战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043538&termLimits=10"],["中国竞彩网 · 交锋记录","https://webapi.sporttery.cn/gateway/uniform/football/getResultHistoryV1.qry?sportteryMatchId=2043538&termLimits=6&tournamentFlag=0&homeAwayFlag=0"],["中国竞彩网 · 后续赛程","https://webapi.sporttery.cn/gateway/uniform/football/getFutureMatchesV1.qry?sportteryMatchId=2043538"],["中国竞彩网 · 主客场数据","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043538"]]}],"checked":"2026-12-19 11:30","changes":[["2026-12-19 11:23","首次收录，赛前材料与赛后战报分开校对。"]],"stale":false}];
+<script>const archive=[{"day":"2026-12-19","checked":"2026-12-19 14:55:28","pre":true,"games":[{"id":2043564,"num":"周六004","home":"川崎前锋","away":"柏太阳神","league":"日职","kick":"2026-12-19 15:00","topic":"边路回防","hook":"两队主客战绩一样，谁先露出空当？","watch":"川崎在天皇杯被横滨水手打进四球，随后又在客场三球赢下浦和。今天看川崎边后卫压上时，中场有没有留人保护身后。","counter":"柏太阳神最近两场做客没进球，但本季联赛前九个客场拿到五胜。留意他们抢回球后的第一脚，能否直接送到前锋脚下。","lab":{"rows":[["1:1",10.073783],["1:2",9.785961],["2:1",7.210708],["0:1",6.523974],["2:2",6.22743],["1:0",5.708477],["0:2",5.269364],["1:3",4.724257],["2:0",4.566782],["0:0",4.029513],["2:3",3.805651],["3:1",3.605354],["3:2",3.605354],["0:3",3.425086],["3:3",2.283391],["3:0",2.140679],["负其他",2.140679],["1:4",2.07581],["胜其他",1.802677],["2:4",1.522261],["4:1",1.522261],["0:4",1.370035],["4:2",1.370035],["1:5",0.978596],["平其他",0.913356],["2:5",0.76113],["4:0",0.685017],["0:5",0.570848],["5:1",0.570848],["5:2",0.456678],["5:0",0.274007]],"market":[32.761254,25.823576,41.41517],"times":["2026-12-19 14:20:07","2026-12-19 14:52:04"],"stats":[[5,2,2,19,14],[5,2,2,14,10]],"period":"日职本赛季","short":["川崎前锋","柏太阳神"]},"recent":[[["12/13","日职","浦和红钻","0:3","川崎前锋",0],["12/09","日天皇杯","川崎前锋","0:4","横滨水手",2],["12/04","日职","东京FC","1:0","川崎前锋",2],["11/29","日职","川崎前锋","1:2","大阪钢巴",2],["11/25","日职","长崎航海","1:2","川崎前锋",0],["11/21","日职","川崎前锋","1:0","福冈黄蜂",0]],[["12/16","日职","大阪钢巴","1:0","柏太阳神",2],["12/13","日职","冈山绿雉","0:0","柏太阳神",1],["12/09","日天皇杯","柏太阳神","3:0","冈山绿雉",0],["12/06","日职","柏太阳神","1:0","福冈黄蜂",0],["12/01","亚冠精英","柏太阳神","5:0","CAND",0],["11/28","日职","柏太阳神","3:1","广岛三箭",0]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043564"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043564"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043564&termLimits=6"]],"aliases":["川崎前锋","柏太阳神",""]},{"id":2043565,"num":"周六005","home":"墨尔本城","away":"墨尔本胜利","league":"澳超","kick":"2026-12-19 16:40","topic":"同城对阵","hook":"墨尔本胜利能不能先把节奏拖慢？","watch":"墨尔本城本季联赛两个主场都赢了，比分都是2:1。样本还小，先看前二十分钟能不能把对手压回禁区。","counter":"墨尔本胜利四个联赛客场有三场平局，合计进六球。即使控球时间少，也要看他们在前场能不能把球留下来。","lab":{"rows":[["1:1",12.020915],["2:1",9.450926],["1:0",9.135895],["1:2",7.830767],["0:1",7.407483],["2:2",6.525639],["2:0",5.958193],["0:0",5.481537],["3:1",4.567948],["0:2",4.420594],["3:0",3.11451],["1:3",2.979096],["3:2",2.979096],["2:3",2.447115],["0:3",1.803137],["4:1",1.71298],["3:3",1.427484],["4:0",1.370384],["1:4",1.141987],["4:2",1.141987],["胜其他",1.054142],["2:4",0.978846],["负其他",0.978846],["0:4",0.761325],["5:1",0.685192],["1:5",0.548154],["5:0",0.548154],["平其他",0.527071],["5:2",0.391538],["0:5",0.30453],["2:5",0.30453]],"market":[39.929988,30.291715,29.778296],"times":["2026-12-19 11:28:27","2026-12-19 14:19:29"],"stats":[[2,0,0,4,2],[0,3,1,6,7]],"period":"澳超本赛季","short":["墨尔本城","墨胜利"]},"recent":[[["12/11","澳超","珀斯","0:1","墨尔本城",0],["11/27","澳超","麦克阿瑟","2:0","墨尔本城",2],["11/07","澳超","墨尔本城","2:1","西悉尼",0],["10/31","澳超","墨尔本城","2:1","悉尼FC",0],["10/24","澳超","墨胜利","1:1","墨尔本城",1],["10/17","澳超","奥克兰FC","3:1","墨尔本城",2]],[["12/12","澳超","墨胜利","2:1","纽喷气机",0],["12/06","澳超","悉尼FC","2:2","墨胜利",1],["12/02","亚冠乙","首尔FC","2:2","墨胜利",1],["11/25","亚冠乙","墨胜利","0:0","军用电信",1],["11/21","澳超","奥克兰FC","1:1","墨胜利",1],["11/08","澳超","阿德莱德","2:2","墨胜利",1]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043565"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043565"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043565&termLimits=6"]],"aliases":["墨尔本城","墨胜利",""]},{"id":2043566,"num":"周六006","home":"布伦特福德","away":"纽卡斯尔联","league":"英超","kick":"2026-12-19 20:30","topic":"攻防转换","hook":"纽卡的客场反击能打到哪一步？","watch":"布伦特福德八个联赛主场只丢五球，最近主场对曼城、阿森纳都踢成了1:1。看纽卡能不能在主队落位前完成射门。","counter":"纽卡上次做客伊普斯维奇进了三球。要分清前场抢回球后就地打门，和从后场一路推进创造的机会。","lab":{"rows":[["2:1",10.150681],["1:1",9.788157],["1:0",7.613011],["2:0",7.212326],["1:2",6.85171],["2:2",6.525438],["3:1",6.228827],["0:1",5.270546],["3:0",4.282319],["3:2",4.282319],["0:0",3.606163],["0:2",3.425855],["1:3",2.979004],["2:3",2.740684],["4:1",2.740684],["胜其他",2.447039],["4:0",2.076276],["3:3",1.957631],["4:2",1.712927],["0:3",1.370342],["1:4",0.978816],["5:1",0.913561],["负其他",0.913561],["2:4",0.856464],["5:0",0.761301],["5:2",0.761301],["0:4",0.456781],["平其他",0.456781],["1:5",0.274068],["2:5",0.22839],["0:5",0.137034]],"market":[50.420168,24.369748,25.210084],"times":["2026-12-18 09:29:44","2026-12-19 12:48:24"],"stats":[[4,3,1,16,5],[4,1,2,11,9]],"period":"英超本赛季","short":["布伦特","纽卡斯尔"]},"recent":[[["12/12","英超","富勒姆","0:2","布伦特",0],["12/06","英超","布伦特","1:1","曼城",1],["12/03","英超","布伦特","1:1","阿森纳",1],["11/28","英超","曼联","0:4","布伦特",0],["11/24","英超","布伦特","4:0","埃弗顿",0],["11/08","英超","布赖顿","2:0","布伦特",2]],[["12/12","英超","伊普斯","0:3","纽卡斯尔",0],["12/06","英超","纽卡斯尔","0:1","桑德兰",2],["12/03","英超","纽卡斯尔","2:1","曼联",0],["11/29","英超","布赖顿","0:1","纽卡斯尔",0],["11/22","英超","纽卡斯尔","2:2","阿森纳",1],["11/07","英超","富勒姆","1:1","纽卡斯尔",1]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043566"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043566"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043566&termLimits=6"]],"aliases":["布伦特","纽卡斯尔",""]},{"id":2043567,"num":"周六007","home":"伯明翰","away":"西汉姆联","league":"英冠","kick":"2026-12-19 20:30","topic":"领先之后","hook":"谁能把一次领先守到最后？","watch":"伯明翰十个联赛主场有五场平局，上一场主场跟沃特福德踢成3:3。先看进球后两边防线的位置怎么变。","counter":"西汉姆联十个联赛客场也有五场平局，但进了二十球。只看平局场次，容易忽略他们在客场的进攻。","lab":{"rows":[["1:1",11.619532],["1:2",9.793606],["0:1",8.309726],["2:1",8.065322],["1:0",7.216341],["2:2",6.855524],["0:2",6.529071],["0:0",5.27348],["2:0",5.27348],["1:3",4.896803],["0:3",3.264535],["3:1",3.264535],["2:3",3.116147],["3:2",2.63674],["3:0",2.285175],["3:3",1.52345],["1:4",1.371105],["0:4",1.142587],["2:4",1.142587],["负其他",1.142587],["4:1",0.91407],["4:2",0.761725],["胜其他",0.761725],["4:0",0.685552],["1:5",0.457035],["0:5",0.391744],["2:5",0.342776],["5:1",0.342776],["平其他",0.228517],["5:0",0.195872],["5:2",0.195872]],"market":[31.583795,28.323533,40.092672],"times":["2026-12-19 09:26:04","2026-12-19 14:53:47"],"stats":[[4,5,1,24,15],[3,5,2,20,14]],"period":"英冠本赛季","short":["伯明翰","西汉姆联"]},"recent":[[["12/12","英冠","朴次茅斯","0:1","伯明翰",0],["12/09","英冠","伯明翰","3:3","沃特福德",1],["12/05","英冠","查尔顿","2:1","伯明翰",2],["11/28","英冠","伯明翰","2:4","博尔顿",2],["11/26","英冠","伯恩利","0:2","伯明翰",0],["11/21","英冠","斯托克城","1:0","伯明翰",2]],[["12/12","英冠","西汉姆联","2:0","布城",0],["12/09","英冠","西汉姆联","0:2","米堡",2],["12/05","英冠","谢菲联","1:1","西汉姆联",1],["11/28","英冠","西汉姆联","1:0","斯托克城",0],["11/25","英冠","朴次茅斯","1:0","西汉姆联",2],["11/21","英冠","西汉姆联","1:1","普雷斯顿",1]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043567"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043567"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043567&termLimits=6"]],"aliases":["伯明翰","西汉姆联",""]},{"id":2043568,"num":"周六008","home":"塞维利亚","away":"桑坦德竞技","league":"西甲","kick":"2026-12-19 21:00","topic":"禁区保护","hook":"桑坦德能守住禁区第二落点吗？","watch":"桑坦德八个联赛客场丢了二十一球。塞维利亚传中后，注意解围出来的球先落在谁脚下。","counter":"塞维利亚最近两场常规时间只进一球。场面压得靠前，也要看有没有人能在门前接到传球。","lab":{"rows":[["2:1",10.153836],["2:0",8.06334],["3:1",7.615377],["1:0",7.214567],["1:1",7.214567],["3:0",6.230763],["2:2",5.711533],["3:2",4.895599],["1:2",4.569226],["胜其他",4.569226],["4:1",4.283649],["4:0",3.607284],["0:1",3.115381],["4:2",2.741536],["0:0",2.538459],["2:3",2.284613],["5:1",2.284613],["1:3",1.95824],["3:3",1.95824],["0:2",1.71346],["5:0",1.523075],["5:2",1.370768],["0:3",0.913845],["负其他",0.761538],["1:4",0.685384],["2:4",0.685384],["平其他",0.571153],["0:4",0.228461],["2:5",0.228461],["1:5",0.171346],["0:5",0.137077]],"market":[67.490764,18.471157,14.038079],"times":["2026-12-19 14:49:38","2026-12-19 14:49:21"],"stats":[[4,2,2,14,9],[2,1,5,10,21]],"period":"西甲本赛季","short":["塞维利亚","桑坦德"]},"recent":[[["12/16","西国王杯","卡塔赫纳","1:1","塞维利亚",1],["12/12","西甲","埃尔切","0:0","塞维利亚",1],["12/08","西甲","塞维利亚","6:1","马拉加",0],["12/04","西国王杯","Atlético Paso","1:8","塞维利亚",0],["11/30","西甲","皇家社会","2:4","塞维利亚",0],["11/22","西甲","塞维利亚","1:1","贝蒂斯",1]],[["12/13","西甲","贝蒂斯","1:1","桑坦德",1],["12/05","西甲","桑坦德","1:2","拉科",2],["12/02","西国王杯","Reddis","3:1","桑坦德",2],["11/28","西甲","莱万特","1:3","桑坦德",0],["11/22","西甲","桑坦德","3:2","皇家社会",0],["11/07","西甲","马拉加","1:2","桑坦德",0]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043568"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043568"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043568&termLimits=6"]],"aliases":["塞维利亚","桑坦德",""]},{"id":2043569,"num":"周六009","home":"美因茨","away":"科隆","league":"德甲","kick":"2026-12-19 22:30","topic":"主客反差","hook":"科隆能把主场的进攻带到客场吗？","watch":"科隆刚在主场4:1击败莱比锡红牛，本季六个联赛客场合计也只进了四球。看中锋拿球时，身边有几个人跟上。","counter":"美因茨上个主场同样丢了四球。主队向前压时，中场身后留给科隆多少空间，值得盯住。","lab":{"rows":[["1:1",9.794535],["2:1",9.794535],["1:0",7.217026],["1:2",6.856174],["2:0",6.856174],["2:2",6.52969],["3:1",6.232886],["0:1",4.570783],["3:0",4.285109],["3:2",4.155257],["0:0",3.608513],["0:2",3.116443],["4:1",3.116443],["2:3",2.856739],["1:3",2.63699],["胜其他",2.539324],["4:0",2.211669],["4:2",2.211669],["3:3",1.958907],["负其他",1.371235],["0:3",1.246577],["2:4",1.142696],["5:1",1.142696],["1:4",0.979453],["5:2",0.914157],["5:0",0.857022],["0:4",0.548494],["平其他",0.391781],["1:5",0.342809],["2:5",0.342809],["0:5",0.171404]],"market":[48.760296,24.723531,26.516173],"times":["2026-12-19 12:54:16","2026-12-19 12:53:02"],"stats":[[1,1,5,10,17],[0,2,4,4,11]],"period":"德甲本赛季","short":["美因茨","科隆"]},"recent":[[["12/13","德甲","美因茨","1:4","弗赖堡",2],["12/05","德甲","莱红牛","1:3","美因茨",0],["11/28","德甲","美因茨","2:1","柏林联合",0],["11/22","德甲","奥格斯堡","3:1","美因茨",2],["11/07","德甲","美因茨","1:2","拜仁",2],["10/31","德甲","埃沃斯堡","4:1","美因茨",2]],[["12/12","德甲","科隆","4:1","莱红牛",0],["12/05","德甲","奥格斯堡","2:0","科隆",2],["12/02","德国杯","基尔","5:2","科隆",2],["11/28","德甲","科隆","5:0","埃沃斯堡",0],["11/21","德甲","拜仁","1:1","科隆",1],["11/08","德甲","科隆","1:2","勒沃库森",2]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043569"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043569"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043569&termLimits=6"]],"aliases":["美因茨","科隆",""]},{"id":2043570,"num":"周六010","home":"埃尔沃斯堡","away":"汉堡","league":"德甲","kick":"2026-12-19 22:30","topic":"攻守距离","hook":"主队连续进球，后场谁来补位？","watch":"埃尔沃斯堡最近两场一共进了九球，上一场主场5:2赢下斯图加特。看边路压上之后，后腰离中卫还有多远。","counter":"汉堡七个联赛客场进六球，却在上次做客柏林联合时打进两球。主队一旦丢球，先看汉堡向前的第一脚。","lab":{"rows":[["2:1",10.148726],["1:1",9.133854],["1:0",6.85039],["2:0",6.85039],["2:2",6.85039],["3:1",6.85039],["1:2",5.956861],["3:0",4.566927],["3:2",4.566927],["0:1",3.805772],["胜其他",3.425195],["4:1",3.262091],["0:0",2.978431],["2:3",2.978431],["1:3",2.740156],["0:2",2.634765],["4:0",2.362204],["4:2",2.362204],["3:3",2.209803],["5:1",1.522309],["0:3",1.141732],["5:2",1.141732],["1:4",0.978627],["2:4",0.978627],["5:0",0.978627],["负其他",0.978627],["平其他",0.548031],["0:4",0.456693],["1:5",0.34252],["2:5",0.274016],["0:5",0.124553]],"market":[57.388809,21.95122,20.659971],"times":["2026-12-19 10:02:44","2026-12-19 14:21:55"],"stats":[[4,0,2,17,11],[2,0,5,6,18]],"period":"德甲本赛季","short":["埃沃斯堡","汉堡"]},"recent":[[["12/12","德甲","帕德博恩","1:4","埃沃斯堡",0],["12/07","德甲","埃沃斯堡","5:2","斯图加特",0],["11/28","德甲","科隆","5:0","埃沃斯堡",2],["11/21","德甲","埃沃斯堡","0:1","弗赖堡",2],["11/07","德甲","多特蒙德","2:1","埃沃斯堡",2],["10/31","德甲","埃沃斯堡","4:1","美因茨",0]],[["12/12","德甲","汉堡","1:3","沙尔克04",2],["12/05","德甲","柏林联合","1:2","汉堡",0],["11/28","德甲","汉堡","0:0","拜仁",1],["11/23","德甲","不来梅","4:0","汉堡",2],["11/15","俱乐部赛","汉堡","1:1","斯海杜克",1],["11/07","德甲","汉堡","3:1","门兴",0]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043570"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043570"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043570&termLimits=6"]],"aliases":["埃沃斯堡","汉堡",""]},{"id":2043571,"num":"周六011","home":"伯恩茅斯","away":"考文垂","league":"英超","kick":"2026-12-19 23:00","topic":"防线调整","hook":"伯恩茅斯回到主场能稳下来吗？","watch":"伯恩茅斯最近两场做客利物浦和阿森纳，各丢四球。本季联赛前八个主场合计只丢六球，主客表现差别很大。","counter":"考文垂七个联赛客场进四球。看他们能否把反击推进到禁区，而非在外围匆忙起脚。","lab":{"rows":[["2:0",10.551195],["2:1",10.16041],["1:0",9.144369],["1:1",8.572846],["3:0",8.068561],["3:1",8.068561],["4:0",4.572184],["2:2",4.424695],["4:1",4.286423],["1:2",3.810154],["胜其他",3.810154],["0:1",3.609619],["3:2",3.609619],["0:0",3.429138],["5:0",2.286092],["4:2",1.959508],["5:1",1.959508],["0:2",1.371655],["2:3",1.371655],["3:3",1.143046],["1:3",0.979754],["5:2",0.914437],["0:3",0.457218],["负其他",0.342914],["1:4",0.274331],["2:4",0.274331],["平其他",0.171457],["0:4",0.124696],["1:5",0.091444],["2:5",0.091444],["0:5",0.068583]],"market":[69.660516,18.478369,11.861115],"times":["2026-12-18 09:29:45","2026-12-18 09:29:45"],"stats":[[3,3,2,9,6],[1,0,6,4,16]],"period":"英超本赛季","short":["伯恩茅斯","考文垂"]},"recent":[[["12/17","英联赛杯","利物浦","4:2","伯恩茅斯",2],["12/13","英超","阿森纳","4:1","伯恩茅斯",2],["12/11","欧罗巴","伯恩茅斯","2:3","比尔森",2],["12/05","英超","伯恩茅斯","0:2","赫尔城",2],["12/03","英超","伯恩茅斯","0:0","布赖顿",1],["11/29","英超","富勒姆","1:2","伯恩茅斯",0]],[["12/14","英超","考文垂","0:6","维拉",2],["12/05","英超","曼联","3:1","考文垂",2],["12/02","英超","考文垂","2:0","伊普斯",0],["11/28","英超","利兹联","3:0","考文垂",2],["11/21","英超","考文垂","3:2","水晶宫",0],["11/07","英超","埃弗顿","3:1","考文垂",2]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043571"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043571"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043571&termLimits=6"]],"aliases":["伯恩茅斯","考文垂",""]},{"id":2043572,"num":"周六012","home":"利兹联","away":"富勒姆","league":"英超","kick":"2026-12-19 23:00","topic":"阵地进攻","hook":"利兹联怎么打破富勒姆的防线？","watch":"利兹联七个联赛主场四胜三平，只丢四球。主队拿到球权后，值得看边路传中能否找到禁区里的第二个接应点。","counter":"富勒姆八个联赛客场五次打平，只丢八球。前半小时留意中卫有没有被拉出禁区。","lab":{"rows":[["1:1",11.811259],["1:0",11.417551],["2:1",10.539278],["2:0",9.786472],["0:0",6.524315],["0:1",6.227755],["1:2",5.708775],["3:0",5.708775],["3:1",5.708775],["2:2",4.893236],["0:2",2.740212],["3:2",2.634819],["4:0",2.28351],["4:1",2.28351],["1:3",1.712633],["2:3",1.52234],["4:2",1.245551],["3:3",1.141755],["胜其他",1.141755],["0:3",0.913404],["5:1",0.856316],["5:0",0.76117],["1:4",0.456702],["5:2",0.456702],["2:4",0.391459],["负其他",0.342527],["0:4",0.228351],["平其他",0.195729],["1:5",0.137011],["2:5",0.137011],["0:5",0.09134]],"market":[53.851422,25.969769,20.178809],"times":["2026-12-18 09:29:44","2026-12-19 12:53:39"],"stats":[[4,3,0,12,4],[1,5,2,7,8]],"period":"英超本赛季","short":["利兹联","富勒姆"]},"recent":[[["12/12","英超","利物浦","0:0","利兹联",1],["12/05","英超","利兹联","2:1","伊普斯",0],["12/03","英超","曼城","2:0","利兹联",2],["11/28","英超","利兹联","3:0","考文垂",0],["11/21","英超","切尔西","1:4","利兹联",0],["11/07","英超","利兹联","1:0","热刺",0]],[["12/12","英超","富勒姆","0:2","布伦特",2],["12/06","英超","埃弗顿","2:2","富勒姆",1],["12/04","英超","热刺","1:1","富勒姆",1],["11/29","英超","富勒姆","1:2","伯恩茅斯",2],["11/21","英超","曼城","1:1","富勒姆",1],["11/07","英超","富勒姆","1:1","纽卡斯尔",1]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043572"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043572"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043572&termLimits=6"]],"aliases":["利兹联","富勒姆",""]},{"id":2043573,"num":"周六013","home":"曼彻斯特城","away":"赫尔城","league":"英超","kick":"2026-12-19 23:00","topic":"反击起点","hook":"赫尔城抢下球后，第一脚往哪送？","watch":"曼城八个联赛主场进十七球，也丢了十一球。边后卫压上之后，两名中卫之间的距离值得盯。","counter":"赫尔城最近两场都以2:0赢球，包括客场对伯恩茅斯。面对曼城，看他们过中线后还有没有第二个人接应。","lab":{"rows":[["2:0",10.963254],["3:0",9.788619],["2:1",9.136045],["3:1",8.565042],["1:0",8.061216],["4:0",6.852034],["胜其他",6.525746],["1:1",5.95829],["4:1",5.481627],["5:0",4.030608],["2:2",3.114561],["3:2",2.979145],["5:1",2.855014],["0:0",2.740813],["1:2",2.53779],["0:1",2.447155],["4:2",2.284011],["5:2",1.142006],["2:3",0.913604],["0:2",0.856504],["3:3",0.856504],["1:3",0.685203],["2:4",0.228401],["0:3",0.195772],["负其他",0.195772],["1:4",0.171301],["平其他",0.137041],["0:4",0.09136],["0:5",0.06852],["1:5",0.06852],["2:5",0.06852]],"market":[78.386502,13.006353,8.607145],"times":["2026-12-18 09:29:44","2026-12-18 09:29:44"],"stats":[[5,2,1,17,11],[3,1,3,9,8]],"period":"英超本赛季","short":["曼城","赫尔城"]},"recent":[[["12/16","英联赛杯","曼城","5:0","布拉德福",0],["12/13","英超","曼城","3:3","切尔西",1],["12/09","欧冠","巴萨","2:1","曼城",2],["12/06","英超","布伦特","1:1","曼城",1],["12/03","英超","曼城","2:0","利兹联",0],["11/30","英超","阿森纳","2:2","曼城",1]],[["12/15","英超","赫尔城","2:0","热刺",0],["12/05","英超","伯恩茅斯","0:2","赫尔城",0],["12/03","英超","赫尔城","1:1","诺丁汉",1],["11/29","英超","水晶宫","2:3","赫尔城",0],["11/22","英超","赫尔城","2:0","布赖顿",0],["11/07","英超","阿森纳","1:0","赫尔城",2]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043573"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043573"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043573&termLimits=6"]],"aliases":["曼城","赫尔城","曼城"]},{"id":2043574,"num":"周六014","home":"SBV精英","away":"阿尔克马尔","league":"荷甲","kick":"2026-12-19 23:30","topic":"边路保护","hook":"主队能不能截断从边路送进来的球？","watch":"SBV精英七个联赛主场丢二十球，阿尔克马尔八个联赛客场进十七球。看主队边前卫能否及时回来帮边后卫。","counter":"SBV精英最近三场只丢一球。要看这次对手把球转到另一侧时，远端有没有漏人。","lab":{"rows":[["1:2",10.148063],["1:1",9.133257],["0:1",8.058756],["0:2",8.058756],["1:3",7.025582],["2:2",5.956472],["0:3",5.708286],["2:1",5.269187],["2:3",4.566629],["1:0",4.281214],["0:0",3.605233],["1:4",3.605233],["0:4",2.978236],["负其他",2.739977],["2:0",2.446408],["3:2",2.283314],["2:4",2.07574],["3:1",1.957127],["3:3",1.712486],["1:5",1.52221],["0:5",1.245444],["3:0",0.978563],["2:5",0.856243],["胜其他",0.856243],["4:1",0.761105],["4:2",0.761105],["平其他",0.456663],["4:0",0.391425],["5:2",0.228331],["5:1",0.195713],["5:0",0.136999]],"market":[20.429961,22.525342,57.044697],"times":["2026-12-18 09:29:45","2026-12-18 17:03:01"],"stats":[[2,0,5,6,20],[4,2,2,17,10]],"period":"荷甲本赛季","short":["SBV精英","阿尔克马"]},"recent":[[["12/13","荷甲","兹沃勒","0:2","SBV精英",0],["12/02","荷兰杯","威廉二世","1:1","SBV精英",1],["11/28","荷甲","SBV精英","1:0","特尔斯达",0],["11/22","荷甲","费耶诺德","2:3","SBV精英",0],["11/08","荷甲","SBV精英","0:1","前进之鹰",2],["11/01","荷甲","SBV精英","0:9","特温特",2]],[["12/17","荷兰杯","霍克HSV","1:3","阿尔克马",0],["12/13","荷甲","阿尔克马","0:1","奈梅亨",2],["12/11","欧罗巴","阿尔克马","1:0","格风暴",0],["12/06","荷甲","阿尔克马","1:2","埃因霍温",2],["11/29","荷甲","兹沃勒","1:1","阿尔克马",1],["11/27","欧罗巴","布斯巴达","2:4","阿尔克马",0]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043574"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043574"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043574&termLimits=6"]],"aliases":["SBV精英","阿尔克马",""]},{"id":2043575,"num":"周六015","home":"AC米兰","away":"科莫","league":"意甲","kick":"2026-12-20 01:00","topic":"前场压力","hook":"科莫能把球从后场顺利送出来吗？","watch":"米兰七个联赛主场赢了六场，打进十九球。开场先看米兰前锋是否封住科莫中卫往中路传球的路线。","counter":"科莫八个联赛客场赢了四场，进十三球。一旦越过米兰第一道防线，看两边有没有队友同步往前跑。","lab":{"rows":[["1:1",11.422167],["2:1",8.842968],["1:2",8.566625],["1:0",7.408973],["0:1",7.214],["2:2",6.526952],["2:0",5.711083],["0:2",5.48264],["0:0",4.895214],["3:1",4.283312],["1:3",4.031353],["3:2",3.42665],["2:3",3.115136],["3:0",2.74132],["0:3",2.635885],["3:3",1.713325],["4:1",1.522956],["1:4",1.37066],["4:2",1.142217],["胜其他",1.142217],["负其他",1.142217],["4:0",0.979043],["0:4",0.913773],["2:4",0.913773],["5:1",0.571108],["1:5",0.456887],["5:2",0.456887],["0:5",0.342665],["2:5",0.342665],["5:0",0.342665],["平其他",0.342665]],"market":[36.000228,29.280185,34.719587],"times":["2026-12-19 14:49:44","2026-12-19 14:49:11"],"stats":[[6,0,1,19,8],[4,1,3,13,11]],"period":"意甲本赛季","short":["AC米兰","科莫"]},"recent":[[["12/14","意甲","那不勒斯","1:1","AC米兰",1],["12/11","欧罗巴","AC米兰","3:0","桑德兰",0],["12/07","意甲","AC米兰","1:0","帕尔马",0],["12/01","意甲","卡利亚里","0:1","AC米兰",0],["11/27","欧罗巴","奥林匹亚","2:4","AC米兰",0],["11/23","意甲","AC米兰","5:1","弗洛西诺",0]],[["12/13","意甲","科莫","2:1","博洛尼亚",0],["12/10","欧冠","贝蒂斯","0:0","科莫",1],["12/05","意甲","蒙扎","2:0","科莫",2],["12/03","意大利杯","科莫","0:2","克雷莫纳",2],["11/30","意甲","科莫","3:0","尤文图斯",0],["11/25","欧冠","科莫","1:0","雅典AEK",0]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043575"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043575"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043575&termLimits=6"]],"aliases":["AC米兰","科莫",""]},{"id":2043576,"num":"周六016","home":"利物浦","away":"托特纳姆热刺","league":"英超","kick":"2026-12-20 01:30","topic":"进攻宽度","hook":"利物浦怎么把热刺的防线拉开？","watch":"利物浦最近两个主场先是0:0对利兹联，随后4:2赢伯恩茅斯。观察边锋拿球后，谁往对方边后卫身后跑。","counter":"热刺七个联赛客场进五球、丢七球。即使退得很深，也要看抢回球后前面有没有人能接住。","lab":{"rows":[["2:1",10.152691],["1:1",9.790095],["1:0",7.290496],["2:0",7.213754],["2:2",6.853067],["3:1",6.52673],["1:2",5.959188],["3:0",5.076346],["3:2",4.283167],["0:1",4.031216],["0:0",3.426533],["4:1",3.263365],["胜其他",2.741227],["4:0",2.635795],["0:2",2.538173],["2:3",2.538173],["1:3",2.363126],["4:2",2.284356],["3:3",1.958019],["5:0",1.246012],["5:1",1.246012],["0:3",1.142178],["负其他",1.054318],["1:4",0.856633],["2:4",0.856633],["5:2",0.856633],["平其他",0.571089],["0:4",0.456871],["1:5",0.342653],["2:5",0.274123],["0:5",0.171327]],"market":[51.908346,24.572859,23.518795],"times":["2026-12-19 13:55:35","2026-12-19 13:38:14"],"stats":[[3,3,2,10,7],[2,2,3,5,7]],"period":"英超本赛季","short":["利物浦","热刺"]},"recent":[[["12/17","英联赛杯","利物浦","4:2","伯恩茅斯",0],["12/12","英超","利物浦","0:0","利兹联",1],["12/10","欧冠","利物浦","1:2","波尔图",2],["12/05","英超","切尔西","3:0","利物浦",2],["12/03","英超","利物浦","2:1","桑德兰",0],["11/29","英超","埃弗顿","1:1","利物浦",1]],[["12/15","英超","赫尔城","2:0","热刺",2],["12/07","英超","热刺","1:1","阿森纳",1],["12/04","英超","热刺","1:1","富勒姆",1],["11/29","英超","桑德兰","0:2","热刺",0],["11/21","英超","热刺","2:0","伊普斯",0],["11/07","英超","利兹联","1:0","热刺",2]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043576"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043576"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043576&termLimits=6"]],"aliases":["利物浦","热刺","热刺"]},{"id":2043577,"num":"周六017","home":"莱比锡红牛","away":"多特蒙德","league":"德甲","kick":"2026-12-20 01:30","topic":"强攻与防守","hook":"六个主场进24球，遇上六个客场只丢4球","watch":"莱比锡本季联赛主场进攻产量很高。对上客场至今不败的多特，先看他们能不能在禁区里连续接到队友传球。","counter":"莱比锡最近三场各项赛事只进三球。多特如果把中路收紧，主队能否从边路找到别的办法？","lab":{"rows":[["2:1",8.562509],["1:1",7.611119],["2:2",7.210534],["1:2",6.227279],["3:1",5.956528],["3:2",5.708339],["胜其他",5.269236],["2:0",4.892862],["1:0",4.566672],["2:3",3.80556],["1:3",3.605267],["4:1",3.425004],["3:3",3.261908],["3:0",3.11364],["4:2",3.11364],["0:1",2.740003],["负其他",2.740003],["0:2",2.140627],["4:0",1.957145],["0:0",1.712502],["5:1",1.712502],["1:4",1.670734],["2:4",1.670734],["5:2",1.630954],["0:3",1.370001],["5:0",1.141668],["平其他",0.978572],["0:4",0.685001],["1:5",0.622728],["2:5",0.622728],["0:5",0.274]],"market":[51.010188,21.399396,27.590416],"times":["2026-12-19 14:08:46","2026-12-19 12:41:16"],"stats":[[5,0,1,24,5],[4,2,0,8,4]],"period":"德甲本赛季","short":["莱红牛","多特蒙德"]},"recent":[[["12/12","德甲","科隆","4:1","莱红牛",2],["12/09","欧冠","曼联","1:1","莱红牛",1],["12/05","德甲","莱红牛","1:3","美因茨",2],["12/03","德国杯","勒沃库森","3:3","莱红牛",1],["11/29","德甲","弗赖堡","2:2","莱红牛",1],["11/25","欧冠","莱红牛","3:1","朗斯",0]],[["12/12","德甲","多特蒙德","4:2","奥格斯堡",0],["12/10","欧冠","多特蒙德","2:1","国际米兰",0],["12/06","德甲","沙尔克04","0:1","多特蒙德",0],["12/03","德国杯","法兰克福","5:2","多特蒙德",2],["11/30","德甲","多特蒙德","1:2","勒沃库森",2],["11/25","欧冠","阿森纳","1:1","多特蒙德",1]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043577"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043577"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043577&termLimits=6"]],"aliases":["莱红牛","多特蒙德",""]},{"id":2043578,"num":"周六018","home":"奥萨苏纳","away":"比利亚雷亚尔","league":"西甲","kick":"2026-12-20 01:30","topic":"防线落位","hook":"客队能让奥萨苏纳的中卫离开禁区吗？","watch":"奥萨苏纳最近两次做客一共丢了七球，回到主场却是另一组数字。八个联赛主场合计只丢四球。","counter":"比利亚雷亚尔八个联赛客场进十三球。看前锋回撤接球时，主队中卫跟不跟，身后的空间有没有人利用。","lab":{"rows":[["1:1",11.419919],["1:2",9.788502],["0:1",8.061119],["2:1",7.21258],["2:2",7.21258],["0:2",6.851951],["1:0",5.958219],["1:3",5.270732],["0:0",4.28247],["2:0",4.03056],["0:3",3.425976],["2:3",3.425976],["3:1",2.979109],["3:2",2.53776],["1:4",2.141235],["3:0",1.9577],["3:3",1.90332],["0:4",1.631417],["2:4",1.522656],["负其他",1.37039],["4:1",0.97885],["胜其他",0.97885],["4:2",0.856494],["1:5",0.806112],["0:5",0.761328],["4:0",0.761328],["2:5",0.570996],["5:1",0.342598],["5:2",0.342598],["平其他",0.342598],["5:0",0.274078]],"market":[28.029495,26.747659,45.222846],"times":["2026-12-19 13:16:50","2026-12-19 12:59:24"],"stats":[[4,3,1,8,4],[3,2,3,13,12]],"period":"西甲本赛季","short":["奥萨苏纳","比利亚雷"]},"recent":[[["12/17","西国王杯","马哈达翁","2:1","奥萨苏纳",2],["12/14","西甲","皇马","5:0","奥萨苏纳",2],["12/06","西甲","奥萨苏纳","2:0","埃尔切",0],["12/04","西国王杯","Amorebieta","0:3","奥萨苏纳",0],["11/29","西甲","巴伦西亚","1:1","奥萨苏纳",1],["11/23","西甲","奥萨苏纳","1:0","马拉加",0]],[["12/16","西国王杯","Antequera","1:1","比利亚雷",1],["12/12","西甲","比利亚雷","2:0","巴列卡诺",0],["12/09","欧冠","比利亚雷","4:2","萨巴赫",0],["12/06","西甲","比利亚雷","3:1","皇家社会",0],["12/03","西国王杯","Sestao River","1:2","比利亚雷",0],["11/30","西甲","塞尔塔","1:2","比利亚雷",0]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043578"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043578"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043578&termLimits=6"]],"aliases":["奥萨苏纳","比利亚雷",""]},{"id":2043579,"num":"周六019","home":"罗马","away":"尤文图斯","league":"意甲","kick":"2026-12-20 03:45","topic":"主场节奏","hook":"罗马回到主场，能找回门前的机会吗？","watch":"罗马七个联赛主场六胜一平，进二十一球。但最近三场各项赛事加起来只进一球。先看第一脚射门来自禁区内还是禁区外。","counter":"尤文上次联赛主场输给蒙扎，本季七个联赛客场进八球。看看他们能否通过中场抢断，赶在罗马退回去前打到门前。","lab":{"rows":[["1:1",10.226301],["2:1",10.075915],["1:0",9.788031],["2:0",8.564527],["1:2",6.525354],["2:2",5.957932],["0:1",5.709685],["3:1",5.709685],["3:0",5.270478],["0:0",4.894016],["3:2",3.606117],["0:2",3.114374],["4:1",2.447008],["1:3",2.283874],["2:3",2.283874],["4:0",2.283874],["胜其他",1.712905],["3:3",1.631339],["4:2",1.370324],["0:3",1.141937],["5:1",0.91355],["5:0",0.761291],["1:4",0.685162],["2:4",0.685162],["负其他",0.685162],["5:2",0.54813],["0:4",0.391521],["平其他",0.228387],["1:5",0.195761],["2:5",0.171291],["0:5",0.137032]],"market":[50.433516,26.039857,23.526627],"times":["2026-12-19 11:40:31","2026-12-19 13:16:00"],"stats":[[6,1,0,21,5],[2,2,3,8,11]],"period":"意甲本赛季","short":["罗马","尤文图斯"]},"recent":[[["12/13","意甲","拉齐奥","2:1","罗马",2],["12/09","欧冠","罗马","0:0","里斯本",1],["12/05","意甲","博洛尼亚","1:0","罗马",2],["11/30","意甲","罗马","4:0","蒙扎",0],["11/26","欧冠","巴黎圣曼","2:2","罗马",1],["11/22","意甲","帕尔马","1:5","罗马",0]],[["12/15","意甲","尤文图斯","1:2","蒙扎",2],["12/11","欧罗巴","贝夏普尔","1:5","尤文图斯",0],["12/07","意甲","尤文图斯","4:0","乌迪内斯",0],["12/04","意大利杯","尤文图斯","2:1","萨索洛",0],["11/30","意甲","科莫","3:0","尤文图斯",2],["11/27","欧罗巴","尤文图斯","4:1","奥莫尼亚",0]]],"links":[["中国竞彩网 · 赛程","https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"],["中国竞彩网 · 比分与胜平负","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043579"],["中国竞彩网 · 主客场战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043579"],["中国竞彩网 · 最近六场","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043579&termLimits=6"]],"aliases":["罗马","尤文图斯",""]}]},{"day":"2026-12-18","reviewed":"2026-12-19 11:23","revision":"首次收录，赛前材料与赛后战报分开校对。","games":[{"id":2043533,"num":"周五001","league":"澳超","round":"常规赛第 9 轮","season":"2026/27","venue":"悉尼安联体育场","kick":"2026-12-18 16:40","home":"悉尼FC","away":"珀斯光荣","aliases":"sydney fc perth glory 悉尼足球俱乐部","kits":["sky","plum"],"half":"0:0","score":"2:1","hook":"悉尼射了24脚，怎么拖到补时才赢？","topic":"替补抢点","question":"球送进禁区，谁跟着第一脚射门往门前跑？","watch":"先看第57分钟那脚远射，再看第86分钟。别只盯射门的人，看看门将和球之间还站着谁。","lead":["悉尼上半场控球占优，先破门的却是珀斯。","第66分钟悉尼一口气换上三人，扳平球就出在其中两人脚下。","同样是往禁区里打，为什么波波维奇两次都能碰到关键那一下？"],"background":"这是澳超第9轮。悉尼刚在客场一球赢了奥克兰，珀斯连续三轮没进球。看上去珀斯最缺的是进球，但悉尼要是把人全压上去，反倒给了珀斯向前跑的空间。","form":"赛前近3轮，悉尼1胜2平，只进3球。珀斯1平2负，三场一共只丢2球。客队进不了球，也没有让对手轻松拉开比分。","split":"悉尼前4个联赛主场2胜2平，进8丢4。其中4球集中在对中央海岸一场。珀斯前4个客场1平3负，进2丢5。单看悉尼场均两球，很容易忽略那场大胜的分量。","injury":"珀斯赛前确认库查尔斯基、劳伦斯、萨顿、奥谢和卡尔塔克等人缺席。奥斯特勒当时有望回到名单，临场坐在替补席。悉尼的关根贵大也进入替补席，早先伤情表不能直接拿来排首发。","history":"2026年4月18日，悉尼主场0比0珀斯。上季最近一次交手，只有1场，能提醒人留意僵局，解释不了这次谁能破局。","schedule":"悉尼上轮在12月12日，珀斯在11日。按北京时间日期算分别间隔6天、7天，不能把末段丢球直接归因于少休息。","lineNote":"12月18日16:30已取得澳超确认名单。悉尼沿用上轮首发，首发的41号亚历山大和替补的16号加布里埃尔都姓波波维奇，进两球的是16号。","xi":[["Devenish-Meares","Farrell","Courtney-Perkins","A. Popović","Grant","Kamijo","Youlley","Garuccio","Touré","Akon","Sunday"],["Solsky","Kuzamba","Jackson","Lebib","Shamoon","Ellis","Freney","Scicluna","De Abreu","Despotovski","Jacobsz"]],"duel":"索尔斯基能扑出正面来球。昆塔尔起脚时，波波维奇正好在门前，球碰他后变线。门将既要看射球路线，还得防身前有人再碰一下。","events":[["34′","0:0","先救险的是悉尼门将","莱比卜近距离打门，被德文尼什－米尔斯挡出。珀斯拿球少，已经有了贴近球门的机会。"],["57′","0:0","远射被扑","阿孔从禁区外起脚，索尔斯基把球扑了出去。"],["61′","0:1","珀斯的替补先得手","霍尔刚刚登场就在门前把球打进。随后科拉科夫斯基反击形成单刀，悉尼门将保住一球差距。"],["66′","0:1","悉尼连换三人","关根贵大、昆塔尔和加布里埃尔·波波维奇一起上场。波波维奇替下首发的桑迪。"],["86′","1:1","门前一碰，球路变了","昆塔尔在禁区里起脚，球碰到波波维奇后变线入网。"],["90+9′","2:1","角球后的最后一脚","角球开进来，门前一片混战，波波维奇把球打进。悉尼终于反超。"]],"review":"珀斯此前三轮没进球，这场却先得分，还有过扩大优势的单刀。悉尼全场24次射门，扳平靠门前变线，反超靠角球后的抢点。两次得分都离不开替补站到门前，光看射门数看不出这一层。","uncertain":"未核实全部伤员的复出日期。第86分钟是否有意改变球路，战报没有确认。","links":[["珀斯光荣 · 赛前伤停","https://perthglory.com.au/news/alm-match-preview-griff-stresses-the-positives-ahead-of-sydney-fc-trip/"],["澳超 · 比赛中心","https://aleagues.com.au/match/a-league-men/sydney-vs-perth-glory-18-12-2026/"],["悉尼FC · 战报与换人","https://sydneyfc.com/news/sydney-fc-pull-off-thrilling-2-1-comeback-win-against-perth-glory/"],["中国竞彩网 · 赛果（按开球日）","https://webapi.sporttery.cn/gateway/uniform/football/getUniformMatchResultV1.qry?matchPage=1&matchBeginDate=2026-12-18&matchEndDate=2026-12-19&leagueId=&pageSize=100&pageNo=1&isFix=0&pcOrWap=1"],["中国竞彩网 · 近期战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043533&termLimits=10"],["中国竞彩网 · 交锋记录","https://webapi.sporttery.cn/gateway/uniform/football/getResultHistoryV1.qry?sportteryMatchId=2043533&termLimits=6&tournamentFlag=0&homeAwayFlag=0"],["中国竞彩网 · 后续赛程","https://webapi.sporttery.cn/gateway/uniform/football/getFutureMatchesV1.qry?sportteryMatchId=2043533"],["中国竞彩网 · 主客场数据","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043533"],["中国竞彩网 · 历史数据","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043533"]],"lab":{"rows":[["2:1",10.538489],["1:1",10.378815],["1:0",9.133358],["2:0",8.562523],["3:1",6.227289],["2:2",5.708348],["1:2",5.480015],["3:0",5.480015],["0:1",5.074088],["0:0",4.89287],["3:2",3.605273],["4:1",2.854174],["0:2",2.634622],["4:0",2.634622],["1:3",2.014711],["2:3",2.014711],["胜其他",2.014711],["4:2",1.802636],["3:3",1.489134],["5:1",1.245458],["0:3",0.978574],["5:0",0.913336],["5:2",0.805884],["平其他",0.685002],["负其他",0.685002],["1:4",0.548001],["2:4",0.548001],["0:4",0.456668],["1:5",0.228334],["2:5",0.228334],["0:5",0.137]],"market":[56.977107,23.52406,19.498832],"times":["2026-12-17 13:09:39","2026-12-18 10:18:11"],"stats":[[2,2,0,8,4],[0,1,3,2,5]],"period":"澳超本赛季","notes":["替补两球，悉尼补时逆转","第66分钟悉尼一口气换了三人。波波维奇先在门前碰到昆塔尔的射门，又在补时第9分钟抢到角球落点。","珀斯此前连续三轮没进球，这场却先破门。悉尼门将随后扑出单刀，才把差距留在一球。"],"short":["悉尼FC","珀斯"]}},{"id":2043534,"num":"周五002","league":"法国杯","round":"64 强赛","season":"2026/27","venue":"安联里维埃拉球场","kick":"2026-12-19 01:00","home":"尼斯","away":"图卢兹","aliases":"ogc nice toulouse tfc 尼斯队 图鲁兹","kits":["stripes","violet"],"half":"1:0","score":"3:1","hook":"刚被追平两分钟，尼斯怎么又领先了？","topic":"后点包抄","question":"克洛斯在右边准备传中，另一侧的阿卜迪跑到了哪儿？","watch":"把第69分钟和第71分钟连起来看。第一次跟着球看反击，第二次把目光移到远端门柱，找那个没人跟的接应点。","lead":["图卢兹第69分钟快发球门球，一路打到尼斯门前扳平。","两分钟后，尼斯右路传中，左边的阿卜迪已经跑到了后点。","同样是边路往前压，什么时候会被人打身后，什么时候又能多出一个接应点？"],"background":"两支法甲球队在法国杯64强赛碰面，一场定去留。尼斯要在主场打穿图卢兹的防线，也得防自己一次射偏之后，对方马上把球开出来。","form":"赛前各取3场法甲。尼斯先赢特鲁瓦，再输马赛和朗斯。图卢兹胜雷恩、负巴黎、平欧塞尔。两队最近都丢过球，杯赛还要看门将和后防怎么搭。","split":"只取各自最近3场同主客条件的法甲。尼斯主场负巴黎、胜特鲁瓦、负朗斯，进7丢6。图卢兹客场负马赛、平朗斯、平欧塞尔，进2丢4。杯赛单场另算。","injury":"尼斯助教赛前确认迪奥普恢复训练，可以出场，阿贝热尔、门迪和邦比托仍伤缺。布勒亨迪赛前已被点名准备首次首发。图卢兹完整伤停待核，不能按全员可用处理。","history":"2026年1月18日，图卢兹在法甲主场5比1赢尼斯。只取最近1场，这次换了主场，也换了赛事，旧比分说明不了这场的防守站位。","schedule":"按北京时间，尼斯和图卢兹上场联赛分别在12月13日和12日。两队接下来的联赛都排到1月3日，没有连续三四天一赛的压力。","lineNote":"赛后按尼斯官方比赛表核实。布勒亨迪迎来首次首发，迪奥普也从赛前的可用人选变成首发。图卢兹让尼弗洛尔把门，雷斯特斯列入替补。未留存开球前的完整名单快照。","xi":[["Boulhendi","Mandza","Abdelmonem","Seidu","Sanson","Clauss","Abdi","Boudaoui","Diop","Wahi","Amoura"],["Niflore","McKenzie","Diallo","Tapé","Koumbassa","Cásseres","Hidalgo","Jørgensen","Vossah","Dønnum","Tengstedt"]],"duel":"盯住两条边。阿穆拉先在左路赢下一对一，给迪奥普做球。后来球从右路送进来，左路的阿卜迪已经跑到后点，图卢兹没人贴着他。","events":[["39′","0:0","左路已经打通","阿卜迪和阿穆拉配合，瓦希在禁区接到传球，射门被尼弗洛尔化解。"],["41′","1:0","迪奥普打近角","阿穆拉从左路过人后找到迪奥普。迪奥普停稳一脚，打进近角。"],["69′","1:1","一次射偏，转眼被追平","瓦希单刀偏出。图卢兹快发球门球，邓纳姆带球穿过中场，替补奥蓬接球兜射扳平。"],["71′","2:1","右边传，左边包","迪奥普发起进攻，克洛斯把球送到远端。阿卜迪身边没人，近距离把球送进门。"],["90+3′","3:1","替补绕过门将","布道伊直塞，恩古穆跑到防线身后，过掉尼弗洛尔后得分。尼斯在常规时间晋级。"]],"review":"联赛两连败的尼斯，这场靠两侧连起来创造机会。赛前要留心的回防问题也出现了，图卢兹的进球从球门球开始。最终两球的差距，很容易让人忘了第69分钟双方还在同一起点。","uncertain":"图卢兹完整伤停待核。尼斯视频旧标题曾显示2比1，现页已改为3比1。终场按正式战报和竞彩网赛果记录。","links":[["尼斯 · 赛前发布会","https://www.ogcnice.com/index.php/fr/article/131270/le-postec-envie-detre-tres-competitif.html"],["尼斯 · 比赛日与门将安排","https://www.ogcnice.com/fr/article/131280/tout-sur-nice-toulouse-32e-2026-27.html"],["尼斯 · 战报与首发","https://www.ogcnice.com/en/resume/131289/le-gym-clinch-convincing-win-over-toulouse-3-1.html"],["尼斯 · 官网集锦","https://www.ogcnice.com/fr/video/131294/nice-2-1-toulouse-coupe-le-resume-video.html"],["中国竞彩网 · 赛果（按开球日）","https://webapi.sporttery.cn/gateway/uniform/football/getUniformMatchResultV1.qry?matchPage=1&matchBeginDate=2026-12-18&matchEndDate=2026-12-19&leagueId=&pageSize=100&pageNo=1&isFix=0&pcOrWap=1"],["中国竞彩网 · 近期战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043534&termLimits=10"],["中国竞彩网 · 交锋记录","https://webapi.sporttery.cn/gateway/uniform/football/getResultHistoryV1.qry?sportteryMatchId=2043534&termLimits=6&tournamentFlag=0&homeAwayFlag=0"],["中国竞彩网 · 后续赛程","https://webapi.sporttery.cn/gateway/uniform/football/getFutureMatchesV1.qry?sportteryMatchId=2043534"],["中国竞彩网 · 历史数据","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043534"]],"lab":{"rows":[["1:1",10.964516],["2:1",10.15233],["1:0",7.614247],["1:2",7.614247],["2:2",6.526498],["2:0",6.229839],["0:1",5.958976],["3:1",5.482258],["0:0",4.283014],["0:2",4.031072],["3:2",3.807124],["3:0",3.606749],["1:3",3.263249],["2:3",2.979488],["4:1",2.141507],["0:3",1.903562],["3:3",1.713206],["4:2",1.713206],["胜其他",1.522849],["4:0",1.370565],["1:4",1.142137],["负其他",1.142137],["2:4",0.978975],["5:1",0.761425],["0:4",0.685282],["5:0",0.685282],["5:2",0.571069],["1:5",0.342641],["平其他",0.342641],["2:5",0.274113],["0:5",0.195795]],"market":[44.588884,25.835324,29.575792],"times":["2026-12-17 13:09:39","2026-12-18 11:03:57"],"stats":[[1,0,2,7,6],[0,2,1,2,4]],"period":"法甲近 3 场","notes":["被追平两分钟，尼斯再度领先","第71分钟，克洛斯从右路把球送到远端。左路跟上的阿卜迪身边没人，近距离打进第二球。","尼斯赢了两球，可第69分钟双方还是平手。图卢兹只用一次快发球门球，就打穿了尼斯的回防。"],"short":["尼斯","图卢兹"]}},{"id":2043538,"num":"周五006","league":"德甲","round":"第 14 轮","season":"2026/27","venue":"慕尼黑安联球场","kick":"2026-12-19 03:30","home":"拜仁慕尼黑","away":"云达不来梅","aliases":"fc bayern munich münchen werder bremen 拜仁慕尼黑队 云达不莱梅 不莱梅","kits":["red","green"],"half":"1:0","score":"2:0","hook":"凯恩缺阵，拜仁这两球是谁打进的？","topic":"中锋缺阵","question":"格纳布里顶在中间，谁从边路带球进来，谁去争角球第一点？","watch":"第13分钟看迪亚斯接球后往哪儿带。第66分钟再盯一下后门柱，看看甩开防守的到底是哪名球员。","lead":["凯恩伤缺，拜仁让格纳布里踢在最前面。","第一个球来自边锋内切，第二个球来自中卫争顶。","少了凯恩，拜仁是怎么把两个不同位置的人送到球门前的？"],"background":"这是冬歇前最后一场德甲。拜仁刚在欧冠和德甲接连输球，不来梅也遭遇联赛两连败。两队都得换人戴上队长袖标，定位球时谁来组织盯人尤其值得看。","form":"赛前各取最近3轮德甲。拜仁平汉堡、胜帕德博恩、负霍芬海姆，进2丢3。不来梅平门兴、负法兰克福和勒沃库森，进4丢8。欧冠负布拉格斯拉维亚那场没算进联赛。","split":"拜仁前6个联赛主场4胜2平，进22丢5。不来梅前6个联赛客场1胜2平3负，进8丢12。拜仁在家进球多，但这批数字也包含凯恩能上场时的比赛。","injury":"拜仁赛前确认基米希停赛，凯恩、莱默尔、塞巴里、诺伊尔和穆西亚拉伤缺。不来梅队长弗里德尔停赛，施塔格、魏泽等人也缺席。赛前发布会没把替代阵容说死。","history":"2026年2月14日，拜仁上季在不来梅客场3比0赢球。只看最近1场，人员和场地都变了，尤其这次得换人组织中场。","schedule":"两队上轮联赛都在北京时间12月14日，本场相隔5个日历日。拜仁在9日还踢过欧冠。赛程能数清，体能剩多少要另看场上表现。","lineNote":"赛后按德甲及拜仁战报核实。拜仁比上轮换了5名首发，乌尔比希、金玟哉、戴维斯、格纳布里和奥利塞进入首发。布朗和比朔夫搭档后腰，乌帕梅卡诺戴袖标。未留存开球前的完整名单快照。","xi":[["Urbig","Stanišić","Upamecano","Kim","Davies","Brown","Bischof","Olise","Karl","Díaz","Gnabry"],["Hein","Arthur","Wójcik","Pieper","Schmetgens","Reis","Lynen","Njinmah","Dinkçi","Grüll","Füllkrug"]],"duel":"不来梅先得防迪亚斯从左边带到中间起脚。到了角球，盯人任务又换了，乌帕梅卡诺在远端得到一次无人干扰的头球机会。","events":[["12′","0:0","卡尔击中横梁","卡尔在对方半场抢到球后起脚，球打在横梁上。"],["13′","1:0","迪亚斯从边路切进来","戴维斯送球，迪亚斯内切摆脱防守，从中路起脚破门。"],["半场前","1:0","险些送出乌龙","不来梅把球送到恩金马一侧，金玟哉解围险些碰进自家球门，乌尔比希救险。"],["66′","2:0","中卫出现在后点","格纳布里的射门刚被门线挡出。比朔夫角球找到后点，乌帕梅卡诺无人盯防，头球扩大比分。"],["80′","2:0","乌尔比希挡出单刀","赖斯接到直传面对门将，乌尔比希用腿挡住射门，不来梅错过缩小分差的机会。"]],"review":"赛前确认凯恩缺阵，顶在中路的格纳布里有射门被门线挡出。真正得分的两次，一次是迪亚斯自己带进来，一次是角球找到后点的中卫。拜仁这一场找到别的进球办法，不能据此说少了凯恩没有影响。","uncertain":"两队完整复出时间表待核。末段单刀分钟按德甲文字直播。俱乐部网页在部分网络下可能无法访问，可对照德甲战报。","links":[["拜仁 · 赛前人员通报","https://fcbayern.com/en/news/matchpreviews/2026/12/preview-bayern-vs.-werder-bremen-bundesliga-md14"],["德甲 · 比赛战报","https://www.bundesliga.com/en/bundesliga/news/bayern-munich-werder-bremen-match-report-highlights-matchday-14-olise-diaz-40476/"],["德甲 · 分钟直播","https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/14/fc-bayern-muenchen-vs-sv-werder-bremen/liveticker"],["拜仁 · 战报与首发","https://fcbayern.com/en/news/matchreports/2026/12/match-report-bundesliga-fc-bayern-v-werder-bremen-181226"],["中国竞彩网 · 赛果（按开球日）","https://webapi.sporttery.cn/gateway/uniform/football/getUniformMatchResultV1.qry?matchPage=1&matchBeginDate=2026-12-18&matchEndDate=2026-12-19&leagueId=&pageSize=100&pageNo=1&isFix=0&pcOrWap=1"],["中国竞彩网 · 近期战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043538&termLimits=10"],["中国竞彩网 · 交锋记录","https://webapi.sporttery.cn/gateway/uniform/football/getResultHistoryV1.qry?sportteryMatchId=2043538&termLimits=6&tournamentFlag=0&homeAwayFlag=0"],["中国竞彩网 · 后续赛程","https://webapi.sporttery.cn/gateway/uniform/football/getFutureMatchesV1.qry?sportteryMatchId=2043538"],["中国竞彩网 · 主客场数据","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043538"],["中国竞彩网 · 历史数据","https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry?clientCode=3001&matchId=2043538"]],"lab":{"rows":[["2:1",9.140155],["3:1",8.568895],["胜其他",7.616796],["2:0",7.215912],["3:0",6.528682],["1:1",6.231924],["4:1",5.712597],["2:2",5.273166],["3:2",5.273166],["1:0",4.896512],["4:0",4.422656],["1:2",3.607956],["4:2",3.607956],["5:1",2.980485],["5:0",2.363833],["3:3",2.285039],["2:3",2.077308],["5:2",2.077308],["0:1",1.958605],["0:0",1.713779],["1:3",1.523359],["0:2",1.246385],["负其他",0.85689],["2:4",0.623192],["0:3",0.548409],["平其他",0.548409],["1:4",0.489651],["2:5",0.19586],["0:4",0.171378],["1:5",0.152336],["0:5",0.091402]],"market":[71.950749,16.106406,11.942845],"times":["2026-12-17 13:09:39","2026-12-18 10:27:58"],"stats":[[4,2,0,22,5],[1,2,3,8,12]],"period":"德甲本赛季","notes":["凯恩缺阵，边锋和中卫破门","迪亚斯从边路切进来打破僵局。第66分钟，比朔夫开出角球，中卫乌帕梅卡诺在后点头球得分。","零封背后，乌尔比希两次救险。半场前他挡住队友的解围球，第80分钟又用腿挡出了赖斯的单刀。"],"short":["拜仁","不来梅"]}}],"checked":"2026-12-19 11:30","changes":[["2026-12-19 11:23","首次收录，赛前材料与赛后战报分开校对。"]],"stale":false}];
 const $=s=>document.querySelector(s)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const icons={
@@ -362,20 +704,23 @@ function jersey(type){
  <path d="M42 22h6v5l-3 2-3-2z" stroke="white" stroke-width=".9" fill="${a}"/><path d="M25 23h4" stroke="${b}" stroke-width="2"/>
  </g><path d="M28 6q8 4 16 0-8 12-16 0" fill="#0b1e29" opacity=".88"/></svg>`
 }
-const tabs=[['games','赛事'],['guide','每日看点'],['file','复盘档案']]
+const tabs=[['lab','单场研究'],['games','全日总览'],['guide','每日看点'],['file','复盘档案']]
 const dateText=d=>`${+d.slice(5,7)}月${+d.slice(8,10)}日`
 const weekday=d=>'周'+'日一二三四五六'[new Date(d+'T12:00:00+08:00').getUTCDay()]
 const pad=n=>String(n).padStart(2,'0')
 const brief=t=>t.slice(5).replace('-','/')
 let saved=new Set(), persistent=true
 try { saved=new Set(JSON.parse(localStorage.getItem('wg-station-stars')||'[]')) } catch { persistent=false }
-let day,page,game,part,state,timer
+let current,day,page,game,part,state,timer
 history.scrollRestoration='manual'
 function route(){
  const [d,p,id,a]=location.hash.slice(1).split('/')
- day=archive.find(x=>x.day===d)||archive[0]
- page=tabs.some(t=>t[0]===p)?p:'games'
+ day=viewDay(archive.find(x=>x.day===d)||archive[0])
+ page=tabs.some(t=>t[0]===p)?p:'lab'
  game=day.games.find(g=>g.id===Number(id))
+ current=game||day.games[0]
+ if(page==='lab'&&!a)game=undefined
+ if(page==='file'&&day.pre){day=archive[1];current=day.games[0];game=undefined}
  part=['facts','review','links'].includes(a)?a:'facts'
  state=history.state||{}
 }
@@ -387,7 +732,7 @@ function remember(){
 function go(p,id='',a='facts',d=day.day){
  remember()
  const url='#'+d+'/'+p+(id?'/'+id+'/'+a:'')
- if(id&&game&&id===game.id)history.replaceState({child:state.child},'',url)
+ if(id&&game&&id===game.id&&page===p)history.replaceState({child:state.child},'',url)
  else history.pushState({child:!!id},'',url)
  render()
 }
@@ -398,11 +743,6 @@ function toast(s){
 }
 function star(g){
  return `<button class="save ${saved.has(g.id)?'on':''}" data-save="${g.id}" aria-pressed="${saved.has(g.id)}" aria-label="收藏${g.home}对${g.away}">${icon('star')}</button>`
-}
-function nav(){
- return `<button class="brand" data-go="games">${art('mark')}<b>王哥<span>足球情报站</span></b></button>
- <nav>${tabs.map(([id,t])=>`<button data-go="${id}" class="${page===id?'active':''}">${icon(id)}${t}</button>`).join('')}</nav>
- <span class="flag">${icon('clock')}历史演示 · 选取 ${day.games.length} 场</span>`
 }
 function datePicker(){
  return `<button class="date" data-date><strong>${dateText(day.day)}</strong><span>${weekday(day.day)}</span>${icon('down')}</button>`
@@ -418,15 +758,16 @@ function filtered(){
   norm([g.home,g.away,g.num,g.aliases,g.league].join(' ')).includes(norm(state.q||'')))
 }
 function meta(g){
- return `<div class="meta"><strong class="league ${g.kits[0]}">${g.league}</strong><span>${g.num}</span><time>${g.kick.slice(0,10)!==day.day?'次日 '+brief(g.kick):g.kick.slice(11)}</time></div>`
+ return `<div class="meta"><strong class="league ${g.kits?.[0]||"sky"}">${g.league}</strong><span>${g.num}</span><time>${g.kick.slice(0,10)!==day.day?'次日 '+brief(g.kick):g.kick.slice(11)}</time></div>`
 }
 function teams(g){
  const [h,a]=g.score.split(':')
- return `<div class="teams"><div class="team">${jersey(g.kits[0])}<b>${g.home}</b></div><div class="result"><strong>${h}<i>:</i>${a}</strong><small>已完赛</small></div><div class="team">${jersey(g.kits[1])}<b>${g.away}</b></div></div>`
+ return `<div class="teams"><div class="team">${jersey(g.kits?.[0]||"sky")}<b>${g.home}</b></div><div class="result"><strong>${h}<i>:</i>${a}</strong><small>已完赛</small></div><div class="team">${jersey(g.kits[1])}<b>${g.away}</b></div></div>`
 }
 const hook=g=>`<div class="hook"><b>${icon('bolt')}看点</b><span>${g.hook}</span>${icon('right')}</div>`
 function card(g){
- return `<article class="card box">${star(g)}<button class="match" data-id="${g.id}">${meta(g)}${teams(g)}${hook(g)}</button></article>`
+ if(day.pre)return preCard(g)
+ return `<article class="card box">${star(g)}<button class="match" data-study="${g.id}">${meta(g)}${teams(g)}${hook(g)}</button></article>`
 }
 function stats(){
  const n=day.games.length,total=day.games.reduce((s,g)=>s+g.score.split(':').reduce((a,b)=>+a + +b),0)
@@ -436,6 +777,7 @@ function poster(){
  return `<div class="cover">${art('poster')}<div><small>WATCH GUIDE</small><h2>每日看点</h2></div></div>`
 }
 function side(){
+ if(day.pre)return dayStats()
  return `<aside class="side"><section class="box">${poster()}<div class="questions">${day.games.map((g,i)=>`<button data-id="${g.id}" data-part="review"><i>${pad(i+1)}</i><div><small>${g.home} · ${g.away}</small><b>${g.topic}</b>${g.question}</div></button>`).join('')}<button class="more" data-go="guide">查看完整导读 ${icon('right')}</button></div></section>${stats()}</aside>`
 }
 function list(){
@@ -443,6 +785,7 @@ function list(){
  $('#list').innerHTML=games.length?games.map(page==='file'?record:card).join(''):`<div class="empty box">${icon(state.f==='收藏'?'star':'search')}<h3>${state.f==='收藏'&&!state.q?'这个销售日还没有收藏':'没有匹配的比赛'}</h3><p>${state.f==='收藏'?'点比赛卡右上角的星标收藏。':'试试球队简称，或换一个赛事筛选。'}</p><button data-reset>显示全部比赛</button></div>`
 }
 function guide(){
+ if(day.pre)return preGuide()
  return `<div class="guideHead">${datePicker()}<small>历史回看 · 每场一个问题</small></div><div class="box guideBanner">${poster()}</div>
  <div class="guides">${day.games.map((g,i)=>`<article class="box feature"><div class="label"><i>${pad(i+1)}</i> ${g.topic} ${star(g)}</div>
  <button data-id="${g.id}" data-part="review"><small>${g.league}　${g.home} vs ${g.away}</small><h2>${g.question}</h2><p>${g.watch}</p><b class="more">看比赛转折 ${icon('right')}</b></button></article>`).join('')}</div>`
@@ -468,6 +811,7 @@ function sources(g){
  <h3 class="log">收录与更正记录</h3>${day.changes.map(([t,r])=>`<p>${t}　${r}</p>`).join('')}`
 }
 function detail(g){
+ if(day.pre)return preDetail(g)
  const parts={facts:'比赛资料',review:'赛后复盘',links:'资料来源'}
  return `<div class="backrow"><button data-back>${icon('back')}返回${tabs.find(t=>t[0]===page)[1]}</button><span>${g.home} · ${g.away}</span></div>
  <div class="columns reading"><div><div class="box scoreboard">${star(g)}${meta(g)}${teams(g)}<small>${g.season} · ${g.round} · ${g.venue}</small><small>北京时间 ${g.kick}　|　半场 ${g.half}</small></div>
@@ -478,16 +822,21 @@ function detail(g){
  <button class="more next" data-id="${g.id}" data-part="${part==='facts'?'review':part==='review'?'links':'facts'}">${part==='facts'?'查看赛后复盘':part==='review'?'核对本场来源':'回看比赛资料'}${icon('right')}</button></section></div>`
 }
 function render(){
+ if(dlg.open)dlg.close()
  route()
+ if(observer)observer.disconnect()
  clearTimeout(timer)
  $('#notice').className=''
  $('#top').innerHTML=nav()
- const title=game?game.home+' vs '+game.away:tabs.find(t=>t[0]===page)[1]
+ const inLab=page==='lab'&&!game
+ const title=inLab?current.home+' vs '+current.away:game?game.home+' vs '+game.away:tabs.find(t=>t[0]===page)[1]
  document.title=title+' · 王哥足球情报站'
  const stamp=`<div class="stamp">${icon('check')}更新于 ${day.checked} · 北京时间</div>`
  $('#main').innerHTML=(day.stale?'<p class="warning">最近一次核验未通过，以下保留上次核实的内容。</p>':'')+
- (game?detail(game):page==='guide'?guide():`<div class="columns"><section>${filters()}${page==='file'?'<h2 class="fileTitle">复盘档案</h2>'+stats():''}<div id="list"></div></section>${page==='file'?'<aside class="side box notes"><h3>阅读说明</h3><p>进球合计按所选销售日的全部收录场次相加。每场两队各核对 11 名首发，计为一场首发齐全。筛选不改变分母。</p><p>收藏只在当前浏览器保存。此处仅为历史样板，未收录当天全部比赛。</p></aside>':side()}</div>`)+
- `<footer>${stamp}<div>历史选场 · 非当日完整赛程 · 球衣图案仅作球队区分</div></footer>`
+ (day.pre&&!inLab&&!game?clockNote():'')+
+ (inLab?dashboard(current):game?detail(game):page==='guide'?guide():`<div class="columns"><section>${filters()}${page==='file'?'<h2 class="fileTitle">复盘档案</h2>'+stats():''}<div id="list"></div></section>${page==='file'?'<aside class="side box notes"><h3>阅读说明</h3><p>进球合计按所选销售日的全部收录场次相加。每场两队各核对 11 名首发，计为一场首发齐全。筛选不改变分母。</p><p>收藏只在当前浏览器保存。此处仅为历史样板，未收录当天全部比赛。</p></aside>':side()}</div>`)+
+ (inLab?'':`<footer>${stamp}<div>${day.pre?'赛前快照 · 按计划开球时间筛选 · 非实时比分':'历史选场 · 非当日完整赛程 · 球衣图案仅作球队区分'}</div></footer>`)
+ if(inLab){bindLab();focusStrip()}
  if($('#list')) list()
  if(state.open)document.querySelectorAll('details').forEach((x,i)=>x.open=!!state.open[i])
  scrollTo(0,state.y||0)
@@ -495,7 +844,7 @@ function render(){
 }
 function showPart(){
  const el=$('.parts')
- if(el) scrollTo(0,scrollY+el.getBoundingClientRect().top-52)
+ if(el) scrollTo(0,scrollY+el.getBoundingClientRect().top-46)
 }
 $('#main').oninput=e=>{
  if(e.target.id!=='query')return
@@ -508,15 +857,18 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('button')
  if(!el)return
  const a=el.dataset
+ if('snapshot' in a){showAll=!showAll;go(page==='file'?'lab':page);return}
+ if('go' in a&&a.go==='file'&&day.pre){go('file','','facts',archive[1].day);return}
+ if(labClick(a))return
  if('go' in a){go(a.go);return}
- if('back' in a){if(state.child)history.back();else go(page);return}
+ if('back' in a){if(state.child)history.back();else if(page==='lab')study(current.id);else go(page);return}
  if(a.save){
   const id=Number(a.save),del=saved.has(id)
   if(del)saved.delete(id);else saved.add(id)
   try{localStorage.setItem('wg-station-stars',JSON.stringify([...saved]))}catch{persistent=false}
   el.classList.toggle('on',!del);el.setAttribute('aria-pressed',!del)
   if(!game&&state.f==='收藏'&&$('#list'))list()
-  toast(del?'已取消收藏':persistent?'已收藏，可在赛事页筛选查看':'仅本次打开期间收藏');return
+  toast(del?'已取消收藏':persistent?'已收藏，可在全日总览中查看':'仅本次打开期间收藏');return
  }
  if(a.id){
   const tab=!!game
@@ -525,10 +877,10 @@ document.addEventListener('click',e=>{
   return
  }
  if('date' in a){
-  dlg.innerHTML=`<h3>选择销售日<button data-close aria-label="关闭">${icon('close')}</button></h3>${archive.map(d=>`<button data-day="${d.day}">${d.day} · ${weekday(d.day)}　${d.games.length} 场 ${day===d?icon('tick'):''}</button>`).join('')}<small>仅列出已收录的历史销售日</small>`
+  dlg.innerHTML=`<h3>选择销售日<button data-close aria-label="关闭">${icon('close')}</button></h3>${archive.map(d=>`<button data-day="${d.day}">${d.day} · ${weekday(d.day)}　${d.pre?"赛前快照":"赛后复盘"} ${d.games.length} 场 ${day.day===d.day?icon('tick'):''}</button>`).join('')}<small>赛前快照与历史复盘按销售日分别收录</small>`
   dlg.showModal();return
  }
- if('close' in a||a.day){dlg.close();if(a.day&&a.day!==day.day)go(page,'','facts',a.day);return}
+ if('close' in a||a.day){dlg.close();if(a.day&&a.day!==day.day)go(page==='file'?'lab':page,'','facts',a.day);return}
  if(a.filter||'reset' in a||'clear' in a){
   if(!a.filter){state.q='';$('#query').value='';$('[data-clear]').hidden=true}
   if(!('clear' in a))state.f=a.filter||'全部'
@@ -538,6 +890,293 @@ document.addEventListener('click',e=>{
  }
 })
 addEventListener('popstate',render)
-render()
-</script>
+
+const types=['主胜','平局','客胜']
+const pct=x=>x.toFixed(1)+'%'
+const kind=s=>s.includes('其他')?'胜平负'.indexOf(s[0]):Math.sign(+s.split(':')[1]- +s.split(':')[0])+1
+const on=v=>v?'true':'false'
+let observer,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+const ballLogo=`<svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" aria-hidden="true">
+<circle cx="22" cy="25" r="18.7"/><path d="M21 17l8 5-3 9-10-.5-2-9Z M21 17l1-6m7 11 7-2M26 31l4 5m-14-5.5L12 36m2-14.5-6-3M16 8l6 3 6-3M4 24l4-5.5 1-7M6 35l6 1 3 6m15 0v-6l8-2m2-9-4-5-1-8"/><circle cx="38.5" cy="9" r="6.5" fill="#ffd278" stroke="#0b1821" stroke-width="3"/></svg>`
+function nav(){
+ const lab=page==='lab'
+ return `<button class="identity" data-go="lab">${ballLogo}<span>王哥足球情报站<small>WANGGE · MATCH LAB</small></span></button>
+ <div class="switcher primary"><button data-go="games" aria-pressed="${on(!lab)}">全日总览</button><button data-study="${current.id}" aria-pressed="${on(lab)}">单场研究</button></div>
+ <div class="date-zone"><button data-date>${day.day.replaceAll('-','.')}　${weekday(day.day)} ${icon('down')}</button><span>${day.pre?day.flag:'历史演示 · 选取 '+day.games.length+' 场'}</span></div>
+ ${lab?'':`<div class="subnav">${tabs.slice(1).map(([id,name])=>`<button data-go="${id}" aria-pressed="${on(page===id)}">${icon(id)}${id==='games'?'赛事列表':name}</button>`).join('')}</div>`}`
+}
+function bar(values){
+ return `<div class="bar" aria-hidden="true">${values.map((n,i)=>n?`<i class="c${i}" style="flex:${n}"></i>`:'').join('')}</div>`
+}
+function insights(g){
+ if(day.pre)return preInsights(g)
+ const {market,stats,period,short,notes}=g.lab
+ return `<article class="panel analysis">
+ <div class="section-title"><h2>赛后复盘</h2><small class="tag">${g.topic}</small></div>
+ <div class="headline"><b>${g.score}</b>${notes[0]}</div>
+ <div class="finalmeta">全场 · 常规时间含补时 <span>半场 ${g.half}</span></div>
+ <div class="jumps">${[['facts','book','比赛资料'],['review','clock','关键时间线'],['links','out','来源']].map(([p,i,t])=>`<button data-id="${g.id}" data-part="${p}">${icon(i)}${t}</button>`).join('')}</div>
+ <section><div class="section-title"><h3>赛前胜平负占比</h3><button data-info>去水后 ${icon('right')}</button></div>
+ ${bar(market)}<div class="percents">${market.map((v,i)=>`<span>${types[i]} <b class="c${i}">${pct(v)}</b></span>`).join('')}</div></section>
+ <section class="turn"><h3 class="c0">比赛转折</h3><p>${notes[1]}</p><h3 class="c2">比分没说完的事</h3><p>${notes[2]}</p></section>
+ <section class="form"><div class="section-title"><h3>赛前主客场战绩</h3><small>${period}　<b class="c0">胜</b> <b class="c1">平</b> <b class="c2">负</b></small></div>
+ ${stats.map(([w,d,l,f,a],i)=>`<div class="formrow"><b>${short[i]} · ${i?'客':'主'}</b>${bar([w,d,l])}<span>${w}胜 ${d}平 ${l}负</span><span>进${f} 失${a}</span></div>`).join('')}</section>
+ </article>`
+}
+const mode=()=>state.view||'cloud'
+const chosen=()=>state.pick??(day.pre?0:current.lab.rows.findIndex(([s])=>s===current.score))
+function choice(i){
+ const [score,w]=current.lab.rows[i]
+ const rank=1+current.lab.rows.filter(x=>x[1]>w).length
+ return `<b class="c${kind(score)}">${score}</b><span>赛前占比 <strong>${pct(w)}</strong></span><span>第 ${rank} 位</span><button data-final>${day.pre?'重置视图':score===current.score?'★ 终场比分':'回看终场 '+current.score}</button>`
+}
+function dashboard(g){
+ return `<div class="desk"><article class="panel field">
+ <div class="charthead"><div class="fixture"><strong>${g.num}</strong>${g.league}<time>${g.kick.startsWith(day.day)?'':'次日 '}${brief(g.kick)}</time></div>
+ <h1>${g.home} <em>VS</em> ${g.away}</h1>
+ <div class="switcher modes"><button data-mode="cloud" aria-pressed="${on(mode()==='cloud')}">气泡</button><button data-mode="rank" aria-pressed="${on(mode()==='rank')}">榜单</button></div></div>
+ <div class="legend">${types.map((t,i)=>`<button data-kind="${i}" class="c${i}" aria-pressed="${on(state.kind===i)}"><i></i>${t}</button>`).join('')}${day.pre?'':'<button data-final><b>★</b> 终场</button>'}
+ <button data-info class="hint"></button><button data-pause aria-label="暂停漂浮"></button></div>
+ <div class="arena" id="arena" aria-label="赛前比分分布"></div>
+ <div class="readout" aria-live="polite">${choice(chosen())}</div></article>
+ ${insights(g)}
+ ${day.pre?preRail(g):`<section class="rail"><div class="railhead"><h2>${weekday(day.day)} · ${day.games.length} 场</h2><small>${day.day.replaceAll('-','.')} 赛前快照 · 北京时间</small>
+ <button data-step="-1" aria-label="上一场">${icon('right')}</button><button data-step="1" aria-label="下一场">${icon('right')}</button></div>
+ <div class="strip">${day.games.map(m=>`<button class="tile" aria-pressed="${on(m===g)}" data-study="${m.id}">
+ <div>${m.num.slice(-3)}<span>${m.kick.startsWith(day.day)?'':'次日 '}${m.kick.slice(11)}</span></div>
+ <div class="tileteams"><b>${m.home}<br>${m.away}</b><strong>${m.score}</strong></div>
+ <div>${m.league}<span>已完赛</span></div></button>`).join('')}</div></section>`}</div>
+ <div class="under"><small>核实于 ${day.checked} · 北京时间</small>
+ <button data-go="guide">${icon('guide')}每日看点</button><button data-go="file">${icon('file')}复盘档案</button>
+ <button data-info>${icon('right')}数据来源与气泡算法</button></div>`
+}
+function study(id){
+ const inside=page==='lab'&&!game
+ if(inside&&id===current.id)return
+ remember()
+ const url='#'+day.day+'/lab/'+id
+ history.pushState({view:state.view},'',url)
+ render()
+}
+function info(){
+ const [s,h]=current.lab.times
+ dlg.innerHTML=`<h3>数据来源与气泡算法<button data-close aria-label="关闭">${icon('close')}</button></h3>
+ <p>${current.home} vs ${current.away} · ${current.num}</p>
+ <p>比分和胜平负取自中国竞彩网的赛前快照。北京时间，比分更新于 ${s}，胜平负更新于 ${h}。两组数据独立计算。</p>
+ <p>每项取 SP 的倒数，再除以同组倒数之和。气泡面积按比分占比绘制。“胜其他”“平其他”“负其他”分别合并未单列的主胜、平局、客胜比分。筛选后保留原占比，四舍五入后合计可能略有偏差。</p>
+ <p>${day.pre?"赛前页面没有赛果。":"金星代表实际终场比分。"}占比只反映当时的市场数据，不能当成真实概率或本站预测。</p>
+ <button data-day="${day.day}" data-doc>核对比赛资料与来源 ${icon('right')}</button>`
+ dlg.showModal()
+}
+function labClick(a){
+ if('doc' in a){dlg.close();go(page,current.id,'links');return true}
+ if('study' in a){study(+a.study);return true}
+ if('step' in a){const games=day.games;study(games[(games.indexOf(current)+ +a.step+games.length)%games.length].id);return true}
+ if('info' in a){info();return true}
+ if('pause' in a){paused=!paused;motion();return true}
+ if('mode' in a){state.view=a.mode;paint();return true}
+ if('kind' in a){
+  state.kind=state.kind===+a.kind?null:+a.kind
+  state.pick=state.kind===null?undefined:current.lab.rows.findIndex(([s])=>kind(s)===state.kind)
+  paint();return true
+ }
+ if('final' in a){state.kind=null;state.pick=undefined;paint();return true}
+ if('pick' in a){select(+a.pick);return true}
+ return false
+}
+
+// Seed the largest scores around the middle. Resolve collisions in screen pixels
+// so mobile and wide screens both keep the same area ratios.
+function pack(entries,W,H){
+ const gap=W>570?7:4.6
+ const wide=W/H>1.26
+ const starts=[[.5,.50],[.265,.51],[.735,.51],[.11,.22],[.375,.16],[.62,.84],[.89,.22],[.11,.81],[.89,.81],[.375,.84],[.625,.16]]
+ const area=entries.reduce((s,e)=>s+e.w,0)
+ const seed=entries.map((e,k)=>{
+  let [x,y]=starts[k]||[(k*.61803)%1,(k*.38213+k*k*.01437)%1]
+  if(!wide)[x,y]=[y,x]
+  return {...e,x:x*W,y:y*H,r:Math.sqrt(e.w*W*H/(Math.PI*area))}
+ })
+ const bound=(n,lo,hi)=>Math.min(hi,Math.max(n,lo))
+ let scale=Math.min(.87,(Math.min(W,H)-2*gap)/(seed[0].r*2))
+ for(let attempt=0;attempt<22;attempt++,scale*=.982){
+  for(let a of seed)a.d=a.r*scale+gap/2
+  for(let iteration=0;iteration<135;iteration++){
+   let error=0
+   for(let j=0;j<seed.length;j++){
+    let a=seed[j]
+    for(let k=j+1;k<seed.length;k++){
+     let b=seed[k],dx=b.x-a.x,dy=b.y-a.y,dist=a.d+b.d
+     let sq=dx*dx+dy*dy
+     if(sq>=dist*dist)continue
+     let length=Math.sqrt(sq)||.00001
+     error=Math.max(error,dist-length)
+     let delta=(dist-length)/length*.99
+     const f=b.d/(a.d+b.d)
+     a.x-=dx*delta*f;a.y-=dy*delta*f;b.x+=dx*delta*(1-f);b.y+=dy*delta*(1-f)
+    }
+    a.x=bound(a.x,a.d,W-a.d); a.y=bound(a.y,a.d,H-a.d)
+   }
+   if(error<.25) return seed
+  }
+ }
+ return seed
+}
+function motion(){
+ const el=$('[data-pause]')
+ el.hidden=mode()==='rank'
+ el.setAttribute('aria-label',paused?'开启漂浮':'暂停漂浮')
+ el.title=el.getAttribute('aria-label')
+ el.innerHTML=paused?icon('play'):'<svg class="ic" viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="3"/></svg>'
+ $('#arena').classList.toggle('paused',paused)
+}
+function select(i){
+ state.pick=i
+ document.querySelectorAll('[data-pick]').forEach(el=>el.setAttribute('aria-pressed',on(+el.dataset.pick===i)))
+ $('.readout').innerHTML=choice(i)
+ history.replaceState(state,'')
+}
+function paint(){
+ const box=$('#arena'),W=box.clientWidth,H=box.clientHeight
+ const old=new Map()
+ if(!paused&&box.animate)for(const el of box.querySelectorAll('.orb'))old.set(el.dataset.pick,[el.offsetLeft,el.offsetTop,el.offsetWidth])
+ const all=current.lab.rows.map(([s,w],i)=>({s,w,i,t:kind(s),rank:current.lab.rows.findIndex(x=>x[1]===w)+1,final:s===current.score}))
+ const entries=all.filter(e=>state.kind==null||state.kind===e.t)
+ const cloud=mode()==='cloud'
+ $('.hint').innerHTML=`${entries.length} 项比分<span> · ${cloud?'面积按赛前占比':'按赛前占比排序'}</span> ${icon('right')}`
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',on(b.dataset.mode===mode())))
+ document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',on(+b.dataset.kind===state.kind)))
+ const props=e=>`data-pick="${e.i}" aria-label="${e.s} ${types[e.t]} ${pct(e.w)}${e.final?' 终场比分':''}" aria-pressed="${on(e.i===chosen())}"`
+ box.className='arena '+mode()
+ if(cloud){
+  box.innerHTML=pack(entries,W,H).map(e=>{
+   const size=e.d*2-(W>570?7:4.6)
+   const large=size>=60,other=e.s.includes('其他')
+   const font=Math.min(36,Math.max(9,size*(other?.197:.233)))
+   const label=size>=(other?38:23)?e.s:''
+   return `<button class="orb c${e.t} ${large?'big':''}" ${props(e)} style="left:${e.x-size/2}px;top:${e.y-size/2}px;width:${size}px;height:${size}px;--n:${font}px;--pct:${Math.max(10,Math.min(18,size*.116))}px;--drift:${W>570?1.9:1.15}px;--cycle:${4.3+e.i%5*.63}s;--start:-${e.i*1.37}s">
+   <span class="glass">${e.final?'<i>★</i>':''}<b>${label}</b>${large?`<small>${pct(e.w)}</small>`:''}</span></button>`
+  }).join('')
+  if(old.size)for(const el of box.querySelectorAll('.orb')){
+   const from=old.get(el.dataset.pick)
+   if(!from)continue
+   const [left,top,diameter]=from,delta=(diameter-el.offsetWidth)/2
+   const x=left-el.offsetLeft+delta,y=top-el.offsetTop+delta
+   el.animate([{transform:'translate('+x+'px,'+y+'px) scale('+diameter/el.offsetWidth+')',opacity:1},{transform:'none',opacity:1}],{duration:410,easing:'cubic-bezier(.25,.8,.25,1)'})
+  }
+ }else{
+  box.innerHTML=entries.map(e=>`<button class="rankrow c${e.t}" ${props(e)}><small>${pad(e.rank)}</small><b>${e.s} ${e.final?'<i>★</i>':''}</b><span>${types[e.t]}</span><div><i style="width:${100*e.w/all[0].w}%"></i></div><strong>${pct(e.w)}</strong></button>`).join('')
+  box.scrollTop=0
+  const selected=box.querySelector('[aria-pressed=true]')
+  if(selected&&selected.offsetTop+selected.offsetHeight>H)box.scrollTop=selected.offsetTop-Math.floor(H/(2*selected.offsetHeight))*selected.offsetHeight
+ }
+ motion(); select(chosen())
+}
+function bindLab(){
+ const box=$('#arena')
+ let last=''
+ const resize=()=>{
+  if(!box.isConnected)return
+  const size=box.clientWidth+'x'+box.clientHeight
+  if(last!==size){last=size;paint()}
+ }
+ observer=new ResizeObserver(resize)
+ observer.observe(box)
+ resize()
+ const preview=e=>{
+  const b=e.target.closest('[data-pick]')
+  if(b)$('.readout').innerHTML=choice(+b.dataset.pick)
+ }
+ box.onpointerover=e=>{if(e.pointerType==='mouse')preview(e)}
+ box.onfocusin=preview
+ box.onpointerleave=box.onfocusout=()=>{$('.readout').innerHTML=choice(chosen())}
+}
+
+let showAll=false
+const future=g=>Date.parse(g.kick.replace(' ','T')+':00+08:00')>Date.now()
+const statusText=g=>future(g)?'未开赛':'赛前快照'
+function viewDay(d){
+ if(!d.pre)return d
+ const pending=d.games.filter(future)
+ const full=showAll||!pending.length
+ const games=full?d.games:pending
+ return {...d,games,full,left:pending.length,flag:(full?'赛前快照':'未开赛')+' · '+games.length+' 场'}
+}
+function refresh(){
+ if(day?.pre&&!dlg.open&&archive[0].games.filter(future).length!==day.left){
+  remember()
+  if(!future(current)&&!showAll)history.replaceState({view:state.view,q:state.q,f:state.f},'','#'+day.day+'/'+page)
+  render()
+ }
+}
+setInterval(refresh,15000)
+addEventListener('pageshow',refresh)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+function clockNote(){
+ return `<div class="clocknote"><span>${day.full?'赛前快照 · '+day.left+' 场未到开球时间':'未开赛 '+day.games.length+' 场'}　·　${day.checked.slice(11,16)} 核对</span>${snapshotLink()}</div>`
+}
+function snapshotLink(){
+ return day.left&&day.left<archive[0].games.length?`<button data-snapshot>${showAll?'只看未开赛':'全部快照 '+archive[0].games.length+' 场'} ${icon('right')}</button>`:''
+}
+function preInsights(g){
+ const {market,stats,period,short}=g.lab
+ return `<article class="panel analysis scouting">
+ <div class="section-title"><h2>赛前看点</h2><small class="tag">${g.topic}</small></div>
+ <div class="headline">${g.hook}</div>
+ <div class="finalmeta">${statusText(g)} · 北京时间 ${brief(g.kick)}<span>${day.checked.slice(11,16)} 核对</span></div>
+ <div class="jumps">${[['facts','book','比赛资料'],['review','clock','最近六场'],['links','out','来源']].map(([p,i,t])=>`<button data-id="${g.id}" data-part="${p}">${icon(i)}${t}</button>`).join('')}</div>
+ <section><div class="section-title"><h3>赛前胜平负占比</h3><button data-info>去水后 ${icon('right')}</button></div>
+ ${bar(market)}<div class="percents">${market.map((v,i)=>`<span>${types[i]} <b class="c${i}">${pct(v)}</b></span>`).join('')}</div></section>
+ <section class="turn"><h3 class="c0">先看${g.lab.short[0]}</h3><p>${g.watch}</p><h3 class="c2">再看${g.lab.short[1]}</h3><p>${g.counter}</p></section>
+ <section class="form"><div class="section-title"><h3>赛前主客场战绩</h3><small>${period}　<b class="c0">胜</b> <b class="c1">平</b> <b class="c2">负</b></small></div>
+ ${stats.map(([w,d,l,f,a],i)=>`<div class="formrow"><b>${short[i]} · ${i?'客':'主'}</b>${bar([w,d,l])}<span>${w}胜 ${d}平 ${l}负</span><span>进${f} 失${a}</span></div>`).join('')}</section>
+ </article>`
+}
+function preRail(g){
+ return `<section class="rail"><div class="railhead"><h2>${weekday(day.day)} · ${day.games.length} 场</h2><small>${day.full?'赛前快照':'未开赛'} · 北京时间</small>
+ <button class="allgames" data-go="games">全部场次 ${icon('right')}</button>
+ <button data-step="-1" aria-label="上一场">${icon('right')}</button><button data-step="1" aria-label="下一场">${icon('right')}</button></div>
+ <div class="strip scroller">${day.games.map(m=>`<button class="tile" aria-pressed="${on(m===g)}" data-study="${m.id}">
+ <div>${m.num.slice(-3)}<span>${m.kick.startsWith(day.day)?'':'次日 '}${m.kick.slice(11)}</span></div>
+ <div class="tileteams"><b>${m.home}<br>${m.away}</b></div>
+ <div>${m.league}<span>${statusText(m)}</span></div></button>`).join('')}</div>
+ <div class="clocknote railnote"><span>${day.full?'开球时间已过的场次保留赛前资料':'按计划开球时间筛选'} · 非实时比分</span>${snapshotLink()}</div></section>`
+}
+function focusStrip(){
+ const el=$('.scroller'),b=$('.scroller [aria-pressed=true]')
+ if(el&&b)el.scrollLeft=b.offsetLeft-(el.clientWidth-b.offsetWidth)/2
+}
+function preCard(g){
+ return `<article class="card box">${star(g)}<button class="match" data-study="${g.id}">${meta(g)}<div class="pair"><b>${g.home}</b><span>VS<small>${statusText(g)}</small></span><b>${g.away}</b></div>${hook(g)}</button></article>`
+}
+function dayStats(){
+ const groups=new Map()
+ for(const g of day.games){
+  const time=brief(g.kick)
+  if(!groups.has(time))groups.set(time,[])
+  groups.get(time).push(g)
+ }
+ return `<aside class="side box slate"><h2>开球时间表</h2><small>北京时间 · ${day.games.length} 场 · ${new Set(day.games.map(g=>g.league)).size} 项赛事</small>${[...groups].map(([time,games])=>`<section><b>${time}</b>${games.map(g=>`<button data-study="${g.id}"><small>${g.num.slice(-3)}</small> ${g.lab.short.join('  vs  ')} ${icon('right')}</button>`).join('')}</section>`).join('')}</aside>`
+}
+function preGuide(){
+ return `<div class="guideHead">${datePicker()}<small>赛前导读 · 每场一个问题</small></div><div class="guides preGuide">${day.games.map(g=>`<article class="box feature"><div class="label"><i>${g.num.slice(-3)}</i> ${g.topic} ${star(g)}</div>
+ <button data-study="${g.id}"><small>${brief(g.kick)}　${g.league}　${g.lab.short.join(' vs ')}</small><h2>${g.hook}</h2><p>${g.watch}</p><b class="more">单场研究 ${icon('right')}</b></button></article>`).join('')}</div>`
+}
+function preDetail(g){
+ const {stats,market,times}=g.lab
+ const name=i=>i?g.away:g.home
+ const tab={facts:'比赛资料',review:'最近六场',links:'资料来源'}
+ const body={
+ facts:`<h2>${g.league} · 本赛季主客场</h2>${stats.map(([w,d,l,f,a],i)=>`<div class="comparison"><h3>${name(i)} · ${i?'客':'主'}场 ${w+d+l} 场</h3>${bar([w,d,l])}<p>${w} 胜　${d} 平　${l} 负　·　进 ${f} 球，失 ${a} 球</p><small>场均进 ${(f/(w+d+l)).toFixed(2)} 球 · 场均失 ${(a/(w+d+l)).toFixed(2)} 球</small></div>`).join('')}<h3>赛前胜平负占比</h3>${bar(market)}<p>${market.map((n,i)=>types[i]+' '+pct(n)).join('　')}</p><small>按历史 SP 倒数归一化，仅反映市场快照。首发和伤停未在此页核实。</small>`,
+ review:`<h2>各项赛事最近六场</h2><p>按比赛日期从近到远排列，主队在左。胜平负按本栏球队的常规时间比分统计。</p>${g.recent.map((list,i)=>`<h3 class="recentteam">${name(i)}　<small>${[0,1,2].map(t=>list.filter(x=>x[5]===t).length+'胜平负'[t]).join(' ')}</small></h3>${list.map(([date,l,h,s,a,t])=>`<div class="recent"><small>${date}<br>${esc(l)}</small><span>${esc(h)}</span><b>${s}</b><span>${esc(a)}</span><b class="c${t}">${'胜平负'[t]}</b></div>`).join('')}`).join('')}`,
+ links:`<h2>核实与来源</h2><p>${day.day} 销售日 · ${g.num} · ID ${g.id}<br>北京时间 ${g.kick} 计划开球<br>数据核对于 ${day.checked}</p><p>比分更新于 ${times[0]}<br>胜平负更新于 ${times[1]}</p><small>赛程取自中国竞彩网销售列表。图表按单场接口的更新时间独立计算。下列原始链接会随时间变化，未开赛按计划时间筛选，临时变动以官方最新信息为准。</small>${g.links.map(([t,url])=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${t}${icon('out')}</a>`).join('')}`
+ }
+ return `<div class="backrow"><button data-back>${icon('back')}返回单场研究</button><span>${g.num} · ${g.league}</span></div>
+ <div class="columns reading"><div><div class="box scoreboard">${star(g)}${meta(g)}<div class="pair"><b>${g.home}</b><span>VS</span><b>${g.away}</b></div><small>计划开球 · 北京时间 ${g.kick}</small></div>
+ <section class="box intro"><h2>${g.hook}</h2><p>${g.watch}</p><p>${g.counter}</p></section></div>
+ <section class="box content"><div class="parts">${Object.entries(tab).map(([id,t])=>`<button class="${id===part?'active':''}" data-id="${g.id}" data-part="${id}">${t}</button>`).join('')}</div><div id="body">${body[part]}</div>
+ <button class="more next" data-study="${g.id}">返回比分气泡图 ${icon('right')}</button></section></div>`
+}
+
+render()</script>
 </body></html>
