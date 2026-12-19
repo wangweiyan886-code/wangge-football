@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c2623">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>王哥足球情报站</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#102320;--sub:#647672;--green:#007a53;--lime:#c1fc58;--dark:#0c2623;--line:#e5ebe9;--paper:#f3f6f5;--gap:18px}
+html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+body,h1,h2,h3,p,ol{margin:0}
+button,input{color:inherit;background:transparent;border:0;margin:0;padding:0;font:inherit}
+button,summary,a{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{transition:background .16s,color .16s}
+button:active{opacity:.76}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #38b893;outline-offset:-3px}
+[hidden]{display:none!important}
+.ic{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.bolt{fill:currentColor;width:17px}
+.frame{width:min(1120px,92%);margin:auto}
+header{background:var(--dark);color:white}
+.top,nav,.brand,.flag,nav button,.tools,.date,.finder,.filters,.filters button,.meta,.hook,.hook b,.stamp,.more,.backrow,.backrow button,.label,.guideHead,.parts,.stats h3,.intro h2{display:flex;align-items:center}
+.top{height:76px;justify-content:space-between}
+.brand{gap:10px;white-space:nowrap}
+.mark{width:48px;height:39px;color:var(--lime)}
+.brand b{font-size:24px;font-weight:950;letter-spacing:1px;transform:skewX(-8deg)}
+.brand span{margin-left:2px;font-weight:850}
+nav{align-self:stretch;gap:44px;margin-right:3%}
+nav button{position:relative;color:#c4d1cd;height:100%;font-weight:600;font-size:16px;gap:8px;justify-content:center}
+nav button.active{color:var(--lime)}
+nav button.active:after,.parts .active:after{position:absolute;content:"";height:3px;bottom:0;left:2px;right:2px;background:currentColor;border-radius:3px}
+.flag{font-size:13px;color:#dae7e1;gap:7px}
+.flag .ic{width:16px}
+main.frame{padding:32px 0 30px}
+.columns{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(295px,1fr);gap:26px;align-items:start}
+.tools,.guideHead,.backrow{justify-content:space-between}
+.date{gap:11px}
+.date strong{font-size:30px;line-height:1.22;letter-spacing:-1.1px;font-weight:820}
+.date span{font-weight:600;font-size:17px}
+.date .ic{width:17px;stroke-width:2.6}
+small,.muted,.stamp{font-size:13px;color:var(--sub)}
+.dateWrap small{display:block;margin-top:4px}
+.finder{height:44px;width:248px;gap:8px;background:white;border:1px solid #dce4e1;border-radius:13px;padding:0 13px;color:var(--sub)}
+.finder:focus-within{border-color:var(--green)}
+.finder input{font-size:14px;color:var(--ink);outline:none;min-width:0;width:100%}
+.finder input::placeholder{color:#768580}
+.finder button{display:grid;place-items:center;height:40px}
+.filters{gap:10px;margin:21px 0 18px}
+.filters button{justify-content:center;gap:5px;border-radius:24px;padding:0 20px;height:37px;font-size:14px;background:#e6ecea;font-weight:600;color:#465953}
+.filters button[aria-pressed=true]{background:var(--dark);color:white}
+.filters button:last-child{margin-left:auto;background:transparent;padding:0 7px}
+.filters button:last-child[aria-pressed=true]{color:var(--green);background:#def3e7}
+.filters .ic{width:16px}
+.box{border:1px solid var(--line);background:#fff;border-radius:18px;box-shadow:0 3px 8px #203f3505,0 1px 2px #162e2505;position:relative;overflow:hidden}
+#list,.side,.guides,.reading>div{display:grid;gap:var(--gap)}
+.card{transition:border-color .18s,box-shadow .18s}
+.match{display:block;width:100%;padding:16px 22px;text-align:left}
+.meta{gap:11px;color:var(--sub);font-size:13px;height:24px;font-weight:500;padding-right:31px;font-variant-numeric:tabular-nums}
+.league{color:#155e9c;background:#e6f2ff;border-radius:6px;display:inline-block;padding:2px 9px;font-size:13px;font-weight:700}
+.league.stripes{color:#6042a9;background:#f0ebff}
+.league.red{color:#ba313d;background:#ffeaec}
+.meta time{margin-left:auto;border-right:1px solid #dce4e1;padding-right:14px;line-height:1.1;color:#586b65}
+.save{display:grid;place-items:center;position:absolute;top:6px;right:9px;width:44px;height:44px;z-index:1;color:#92a19d}
+.save .ic{width:20px;height:20px;stroke-width:1.8}
+.save.on .ic{fill:#ffcd43;color:#da9400}
+.teams{display:grid;grid-template-columns:1fr 148px 1fr;align-items:center;padding:15px 0 19px}
+.team{display:flex;align-items:center;gap:16px;justify-content:flex-start;font-size:21px;letter-spacing:-.6px}
+.team:first-child{flex-direction:row-reverse}
+.jersey{width:60px;height:60px;filter:drop-shadow(0 3px 2px #0a242317)}
+.result{display:grid;justify-items:center;gap:5px}
+.result strong{font:850 42px/1 Arial,sans-serif;letter-spacing:-2px}
+.result i{font:700 30px/1 Arial;color:#778983;vertical-align:5px;margin:0 14px}
+.result small{font-size:12px;line-height:1.4;font-weight:500;letter-spacing:1px}
+.hook{background:linear-gradient(105deg,#eef8f3,#f3f8f6);padding:10px 14px;gap:12px;font-size:15px;font-weight:500;border-radius:10px;color:#263d35}
+.hook b{gap:4px;color:var(--green);font-size:14px;white-space:nowrap}
+.hook .right,.more .right{margin-left:auto;width:16px;color:var(--green)}
+.cover{height:120px;position:relative;isolation:isolate;display:flex;align-items:center;padding:0 25px;color:white;background:#0b2824}
+.poster{position:absolute;right:0;top:0;height:100%;width:100%;z-index:-1}
+.cover small{font:800 italic 12px Arial;letter-spacing:2px;color:var(--lime)}
+.cover h2{font-size:29px;letter-spacing:.8px;margin-top:2px}
+.questions{padding:5px 22px 0}
+.questions button{display:flex;gap:15px;width:100%;padding:19px 0;text-align:left;border-bottom:1px solid var(--line);font-size:14px;line-height:1.65;color:#445b52}
+.questions b{display:block;color:var(--ink);font-size:17px;margin:3px 0}
+.questions i,.label i{font:900 italic 23px Arial;color:var(--green);letter-spacing:-1px}
+.questions .more,.more{color:var(--green);font-weight:650;border:0;gap:5px;justify-content:center;font-size:14px}
+.more .right{margin:0}
+.stats,.notes{padding:22px}
+h2{font-size:20px}
+h3{font-size:17px}
+.stats h3,.intro h2{gap:8px}
+.stats .ic,.intro .ic{color:var(--green)}
+.stats>div{display:flex;justify-content:space-around;margin:19px 0;text-align:center}
+.stats span{flex:1;display:grid;gap:5px;color:var(--sub);font-size:13px}
+.stats span+span{border-left:1px solid var(--line)}
+.stats b{color:var(--ink);font:800 25px/1.1 Arial}
+.stats small{font-size:12px}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:21px;line-height:2}
+.stamp{justify-content:center;gap:5px;font-size:12px}
+.stamp .ic{width:15px}
+.empty{padding:65px 16px;text-align:center}
+.empty>.ic{width:34px;height:34px;margin-bottom:13px;color:#69857a}
+.empty button{padding:11px 18px;border-radius:12px;background:var(--dark);color:white;margin-top:15px}
+p{line-height:1.85;color:#394e48;margin:10px 0}
+.guideBanner{margin:20px 0;background:#0b2824}
+.guideBanner .poster{width:350px}
+.guides{grid-template-columns:repeat(3,1fr)}
+.feature{padding:22px;display:flex;flex-direction:column}
+.label{gap:13px;font-weight:700;margin-bottom:21px}
+.feature>button{text-align:left;display:flex;flex-direction:column;flex:1}
+.feature h2{margin:10px 0 0}
+.feature .more{margin-top:auto;padding-top:16px}
+.feature .save{top:13px}
+.archive h3{margin-top:14px}
+.archive .more{justify-content:start}
+.fileTitle{margin-bottom:14px}
+.stats+#list{margin-top:18px}
+.backrow{margin-bottom:19px;color:var(--sub);font-size:14px}
+.backrow button{gap:8px;color:var(--ink);font-weight:600;height:34px}
+.reading{grid-template-columns:minmax(335px,1fr) minmax(0,1.55fr)}
+.scoreboard{padding:16px 22px 21px}
+.scoreboard small{display:block;text-align:center;margin-top:4px}
+.scoreboard .teams{grid-template-columns:1fr 96px 1fr}
+.scoreboard .team{flex-direction:column;gap:7px;font-size:17px}
+.intro{padding:22px}
+.intro p:last-child{font-weight:600;color:#056e51;margin-bottom:0}
+.intro h2{font-size:18px}
+.parts{box-shadow:0 1px 0 var(--line);justify-content:space-around}
+.parts button{font-weight:650;font-size:16px;position:relative;height:58px;color:var(--sub)}
+.parts .active{color:var(--green)}
+#body{padding:24px 26px 16px}
+.facts{margin:-12px 0}
+summary{display:flex;justify-content:space-between;align-items:center;font-weight:680;font-size:17px;padding:16px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .ic{color:var(--sub)}
+details[open] .ic{transform:rotate(180deg)}
+details p{margin:0 0 15px}
+details+details,.next{border-top:1px solid var(--line)}
+.next{height:56px;width:100%}
+.lineups{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.lineups div{display:grid;font-size:13px;padding:10px;gap:8px;background:var(--paper);border-radius:10px;overflow-wrap:anywhere}
+.lineups b{color:var(--green)}
+ol{list-style:none;padding:15px 0 0}
+li{display:flex;gap:20px;position:relative}
+li time{width:53px;flex-shrink:0;font-size:14px;font-weight:700;color:var(--sub)}
+li div{border-left:2px solid var(--line);padding:0 0 12px 18px}
+li:last-child div{border-color:transparent}
+li:before{content:"";position:absolute;left:69px;top:7px;background:#aabbb4;width:10px;height:10px;box-shadow:0 0 0 4px white;border-radius:50%}
+li.goal:before{background:var(--green);box-shadow:0 0 0 4px #d3f8e4}
+li.goal time,li.goal em{color:var(--green)}
+li em{font-size:14px;font-style:normal;margin-left:6px;color:var(--sub)}
+li p{margin-top:6px}
+.comparison{background:#edf8f1;padding:18px;border-radius:13px;margin:14px 0}
+.comparison p:last-child{margin-bottom:0}
+#body a{display:flex;align-items:center;justify-content:space-between;padding:14px 0;color:var(--green);border-bottom:1px solid var(--line);text-decoration:none}
+.log{margin-top:20px}
+dialog{border:0;border-radius:19px;padding:23px;width:min(90%,370px);color:var(--ink)}
+dialog::backdrop{background:#02181277}
+dialog button{float:right;color:var(--sub)}
+dialog [data-day]{display:flex;align-items:center;justify-content:space-between;width:100%;font-weight:600;border-radius:10px;background:var(--paper);color:var(--green);padding:14px;margin:16px auto}
+#notice{position:fixed;bottom:100px;left:50%;transform:translate(-50%,6px);opacity:0;color:white;background:#0c2623ed;border-radius:14px;padding:11px 20px;pointer-events:none;white-space:nowrap;transition:.2s;z-index:5;font-size:14px}
+#notice.show{opacity:1;transform:translate(-50%,0)}
+.warning{background:#fff1cd;color:#734807;padding:10px;border-radius:10px;margin-bottom:15px}
+@media(hover:hover){
+ .card:hover,.feature:hover{border-color:#a9cdc0;box-shadow:0 5px 20px #2040390e}
+ nav button:hover{color:white}
+ .save:hover,.questions button:hover,summary:hover,.filters button:not([aria-pressed=true]):hover{color:var(--green)}
+ #body a:hover{text-decoration:underline}
+}
+@media(max-width:1050px){
+ .columns{gap:18px}
+ .team{font-size:17px;gap:9px}
+ .teams{grid-template-columns:1fr 118px 1fr}
+ .jersey{width:51px;height:51px}
+ nav{gap:24px;margin-right:0}
+ .brand b{font-size:21px}
+ .filters button{padding:0 15px}
+}
+@media(max-width:859px){
+ :root{--gap:13px}
+ .frame{width:min(94%,650px)}
+ .top{height:62px}
+ .columns,.guides{display:block}
+ .side{display:none}
+ .feature,.content{margin-top:var(--gap)}
+ main.frame{padding:22px 0 calc(86px + env(safe-area-inset-bottom))}
+ nav{position:fixed;z-index:4;background:#fff;bottom:0;left:0;right:0;border-top:1px solid #e2e9e6;gap:0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -3px 14px #0c262306}
+ nav button{font-size:12px;flex:1;flex-direction:column;color:#697a74;height:66px;gap:4px;position:relative}
+ nav .ic{width:23px;height:23px}
+ nav button.active,nav button:hover{color:#00724d}
+ nav button.active:after{top:0;width:34px;margin:auto;bottom:auto}
+ .date strong{font-size:26px}
+ .finder{width:210px}
+ .guideBanner .poster{width:min(100%,350px)}
+ .parts button{height:52px;font-size:15px}
+ .scoreboard .team{flex-direction:row;gap:10px}
+ .scoreboard .team:first-child{flex-direction:row-reverse}
+ #body{padding:20px}
+ .intro{padding:18px 20px}
+ .intro p{line-height:1.72}
+ .backrow{margin:-6px 0 10px;position:sticky;top:0;background:var(--paper);height:46px;z-index:3}
+}
+@media(max-width:580px){
+ :root{--gap:12px}
+ .frame{width:calc(100% - 28px)}
+ .brand{gap:6px}
+ .brand b{font-size:19px;letter-spacing:0}
+ .mark{width:36px;height:32px}
+ .flag{font-size:11px;gap:4px}
+ .flag .ic{width:14px}
+ .top{height:58px}
+ main.frame{padding-top:18px}
+ .date{gap:7px}
+ .date strong{font-size:24px}
+ .date span{font-size:15px}
+ .date .ic{width:15px}
+ .dateWrap small{font-size:11px;margin-top:3px}
+ .finder{height:40px;width:44%;gap:6px;padding:0 9px;border-radius:11px}
+ .finder .ic{width:16px}
+ .finder input{font-size:16px}
+ .finder input::placeholder{font-size:13px}
+ .filters{gap:7px;margin:16px 0 13px}
+ .filters button{padding:0 14px;height:34px;font-size:13px;gap:4px}
+ .filters button:last-child{padding:0 4px}
+ .box{border-radius:15px}
+ .match,.scoreboard{padding:13px 14px}
+ .meta{gap:8px;font-size:12px;height:22px;padding-right:28px}
+ .meta time{padding-right:9px}
+ .save{right:0;top:2px}
+ .save .ic{width:18px;height:18px}
+ .league{font-size:12px;padding:2px 7px}
+ .teams,.scoreboard .teams{grid-template-columns:1fr 91px 1fr;padding:12px 0 14px}
+ .teams .team,.teams .team:first-child,.scoreboard .teams .team:first-child{flex-direction:column;font-size:16px;letter-spacing:-.45px;gap:4px}
+ .jersey{width:48px;height:48px}
+ .result strong{font-size:37px}
+ .result i{font-size:24px;margin:0 10px;vertical-align:5px}
+ .result{gap:6px}
+ .hook{font-size:13px;padding:9px;gap:7px;border-radius:8px;letter-spacing:-.25px}
+ .hook b{font-size:12px;gap:2px}
+ .hook .bolt{width:14px}
+ .hook .right{width:14px}
+ .cover{height:112px;padding:0 19px}
+ .cover h2{font-size:25px}
+ .feature{padding:19px}
+ .feature h2{font-size:19px}
+ .feature .save{top:10px;right:6px}
+ .guideHead small{font-size:12px}
+ .guideBanner{margin:15px 0}
+ .scoreboard small{font-size:12px;margin-top:1px}
+ .scoreboard{padding-bottom:16px}
+ .backrow{font-size:13px}.backrow span{font-size:12px}
+ .intro,#body{padding:16px}
+ .intro h2,summary,li h3,.comparison h3{font-size:16px}
+ .intro p,#body p{font-size:14px;line-height:1.8}
+ .facts{margin:-8px 0}
+ li{gap:6px}
+ li time{width:47px;font-size:13px}
+ li div{padding-left:14px}
+ li:before{left:49px}
+ .comparison{padding:15px}
+ .stats{padding:17px}
+ .archive p{font-size:14px}
+}
+@media(max-width:365px){
+ .frame{width:calc(100% - 20px)}
+ .flag .ic{display:none}
+ .brand b{font-size:17px}
+ .mark{width:31px}
+ .date strong{font-size:21px}
+ .filters{gap:5px}
+ .filters button{padding:0 10px}
+ .hook{font-size:12px;gap:5px;padding:8px 6px}
+ .hook b{font-size:11px}
+ .hook .bolt{display:none}
+ .match,.scoreboard{padding:12px 10px}
+ .teams .team,.teams .team:first-child,.scoreboard .teams .team:first-child{font-size:15px}
+ .meta{gap:5px;font-size:11px}
+ .guideHead small{font-size:11px}
+ .cover{height:99px}
+ .cover h2{font-size:21px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <g id="ball">
+  <circle cx="32" cy="32" r="30" fill="currentColor"/>
+  <g fill="#0c2623">
+   <path d="M30 18 44 26 40 41 24 42 18 28Z M6 17 16 8 22 9 16 19 6 24Z M39 4 51 10 56 17 44 13Z M60 27 61 37 56 47 51 39Z M10 40 19 48 20 56 10 50 6 42Z M29 58 40 51 50 52 40 60Z"/>
+   <path fill="none" stroke="#0c2623" stroke-width="2.5" d="m13 15 10 15m10-9 12-11m-4 18 15 7M38 39l4 15M26 38l-11 13"/>
+  </g>
+ </g>
+ <symbol id="mark" viewBox="0 0 88 64">
+  <path fill="currentColor" d="M8 14h23l-6 8H0zm-5 14h20l-2 8H0zm7 14h13l4 8H16z"/>
+  <use href="#ball" transform="translate(24 0) rotate(16 32 32)"/>
+ </symbol>
+ <symbol id="poster" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 350 126">
+  <defs>
+    <linearGradient id="grass" x2="1" y2=".4"><stop stop-color="#0b2824"/><stop offset="1" stop-color="#167a53"/></linearGradient>
+    <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="white" fill-opacity=".22"/></pattern>
+    <linearGradient id="shade" x2=".2" y2="1"><stop stop-color="white" stop-opacity=".36"/><stop offset=".45" stop-opacity="0"/><stop offset="1" stop-color="#083936" stop-opacity=".42"/></linearGradient>
+  </defs>
+  <path fill="url(#grass)" d="M0 0h350v126H0z"/>
+  <path fill="url(#grain)" d="M247 0h103v126H105z"/>
+  <g transform="rotate(-26 235 55)" stroke="#8ff4b5" stroke-width="1.25" fill="none" opacity=".35">
+   <path d="M128 181V-39h260v220z M235 -45v240 M390 9h-59v117h59M390 37h-32v59h32"/>
+   <circle cx="235" cy="67" r="42"/><circle cx="235" cy="67" r="3" fill="#8ff4b5"/>
+  </g>
+  <path fill="#bbfa4e" d="m119 125 163-75 6 17zM179 81l134-74-7 16zM178 126l124-53 25 25-109 28z"/>
+  <path fill="#27be82" d="M194 127 350 51v13l-119 63zM137 93l142-75-15 15z"/>
+  <g transform="translate(242 8) scale(1.55) rotate(21 32 32)" color="#f8ffe9">
+   <circle cx="31" cy="35" r="31" fill="#082c26"/><use href="#ball"/><circle cx="32" cy="32" r="30" fill="url(#shade)"/>
+  </g>
+  <path d="m320 105 28-11-16 12-43 13zM210 28l35-18-15 12z" fill="#e9ffd5"/>
+ </symbol>
+</defs>
+</svg>
+<header><div class="frame top" id="top"></div></header>
+<main class="frame" id="main"></main>
+<dialog id="days"></dialog>
+<aside id="notice" role="status"></aside>
+<noscript>请在支持 JavaScript 的浏览器中打开王哥足球情报站。</noscript>
+<script>const archive=[{"day":"2026-12-18","reviewed":"2026-12-19 11:23","revision":"首次收录，赛前材料与赛后战报分开校对。","games":[{"id":2043533,"num":"周五001","league":"澳超","round":"常规赛第 9 轮","season":"2026/27","venue":"悉尼安联体育场","kick":"2026-12-18 16:40","home":"悉尼FC","away":"珀斯光荣","aliases":"sydney fc perth glory 悉尼足球俱乐部","kits":["sky","plum"],"half":"0:0","score":"2:1","hook":"悉尼射了24脚，怎么拖到补时才赢？","topic":"替补抢点","question":"球送进禁区，谁跟着第一脚射门往门前跑？","watch":"先看第57分钟那脚远射，再看第86分钟。别只盯射门的人，看看门将和球之间还站着谁。","lead":["悉尼上半场控球占优，先破门的却是珀斯。","第66分钟悉尼一口气换上三人，扳平球就出在其中两人脚下。","同样是往禁区里打，为什么波波维奇两次都能碰到关键那一下？"],"background":"这是澳超第9轮。悉尼刚在客场一球赢了奥克兰，珀斯连续三轮没进球。看上去珀斯最缺的是进球，但悉尼要是把人全压上去，反倒给了珀斯向前跑的空间。","form":"赛前近3轮，悉尼1胜2平，只进3球。珀斯1平2负，三场一共只丢2球。客队进不了球，也没有让对手轻松拉开比分。","split":"悉尼前4个联赛主场2胜2平，进8丢4。其中4球集中在对中央海岸一场。珀斯前4个客场1平3负，进2丢5。单看悉尼场均两球，很容易忽略那场大胜的分量。","injury":"珀斯赛前确认库查尔斯基、劳伦斯、萨顿、奥谢和卡尔塔克等人缺席。奥斯特勒当时有望回到名单，临场坐在替补席。悉尼的关根贵大也进入替补席，早先伤情表不能直接拿来排首发。","history":"2026年4月18日，悉尼主场0比0珀斯。上季最近一次交手，只有1场，能提醒人留意僵局，解释不了这次谁能破局。","schedule":"悉尼上轮在12月12日，珀斯在11日。按北京时间日期算分别间隔6天、7天，不能把末段丢球直接归因于少休息。","lineNote":"12月18日16:30已取得澳超确认名单。悉尼沿用上轮首发，首发的41号亚历山大和替补的16号加布里埃尔都姓波波维奇，进两球的是16号。","xi":[["Devenish-Meares","Farrell","Courtney-Perkins","A. Popović","Grant","Kamijo","Youlley","Garuccio","Touré","Akon","Sunday"],["Solsky","Kuzamba","Jackson","Lebib","Shamoon","Ellis","Freney","Scicluna","De Abreu","Despotovski","Jacobsz"]],"duel":"索尔斯基能扑出正面来球。昆塔尔起脚时，波波维奇正好在门前，球碰他后变线。门将既要看射球路线，还得防身前有人再碰一下。","events":[["34′","0:0","先救险的是悉尼门将","莱比卜近距离打门，被德文尼什－米尔斯挡出。珀斯拿球少，已经有了贴近球门的机会。"],["57′","0:0","远射被扑","阿孔从禁区外起脚，索尔斯基把球扑了出去。"],["61′","0:1","珀斯的替补先得手","霍尔刚刚登场就在门前把球打进。随后科拉科夫斯基反击形成单刀，悉尼门将保住一球差距。"],["66′","0:1","悉尼连换三人","关根贵大、昆塔尔和加布里埃尔·波波维奇一起上场。波波维奇替下首发的桑迪。"],["86′","1:1","门前一碰，球路变了","昆塔尔在禁区里起脚，球碰到波波维奇后变线入网。"],["90+9′","2:1","角球后的最后一脚","角球开进来，门前一片混战，波波维奇把球打进。悉尼终于反超。"]],"review":"珀斯此前三轮没进球，这场却先得分，还有过扩大优势的单刀。悉尼全场24次射门，扳平靠门前变线，反超靠角球后的抢点。两次得分都离不开替补站到门前，光看射门数看不出这一层。","uncertain":"未核实全部伤员的复出日期。第86分钟是否有意改变球路，战报没有确认。","links":[["珀斯光荣 · 赛前伤停","https://perthglory.com.au/news/alm-match-preview-griff-stresses-the-positives-ahead-of-sydney-fc-trip/"],["澳超 · 比赛中心","https://aleagues.com.au/match/a-league-men/sydney-vs-perth-glory-18-12-2026/"],["悉尼FC · 战报与换人","https://sydneyfc.com/news/sydney-fc-pull-off-thrilling-2-1-comeback-win-against-perth-glory/"],["中国竞彩网 · 赛果（按开球日）","https://webapi.sporttery.cn/gateway/uniform/football/getUniformMatchResultV1.qry?matchPage=1&matchBeginDate=2026-12-18&matchEndDate=2026-12-19&leagueId=&pageSize=100&pageNo=1&isFix=0&pcOrWap=1"],["中国竞彩网 · 近期战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043533&termLimits=10"],["中国竞彩网 · 交锋记录","https://webapi.sporttery.cn/gateway/uniform/football/getResultHistoryV1.qry?sportteryMatchId=2043533&termLimits=6&tournamentFlag=0&homeAwayFlag=0"],["中国竞彩网 · 后续赛程","https://webapi.sporttery.cn/gateway/uniform/football/getFutureMatchesV1.qry?sportteryMatchId=2043533"],["中国竞彩网 · 主客场数据","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043533"]]},{"id":2043534,"num":"周五002","league":"法国杯","round":"64 强赛","season":"2026/27","venue":"安联里维埃拉球场","kick":"2026-12-19 01:00","home":"尼斯","away":"图卢兹","aliases":"ogc nice toulouse tfc 尼斯队 图鲁兹","kits":["stripes","violet"],"half":"1:0","score":"3:1","hook":"刚被追平两分钟，尼斯怎么又领先了？","topic":"后点包抄","question":"克洛斯在右边准备传中，另一侧的阿卜迪跑到了哪儿？","watch":"把第69分钟和第71分钟连起来看。第一次跟着球看反击，第二次把目光移到远端门柱，找那个没人跟的接应点。","lead":["图卢兹第69分钟快发球门球，一路打到尼斯门前扳平。","两分钟后，尼斯右路传中，左边的阿卜迪已经跑到了后点。","同样是边路往前压，什么时候会被人打身后，什么时候又能多出一个接应点？"],"background":"两支法甲球队在法国杯64强赛碰面，一场定去留。尼斯要在主场打穿图卢兹的防线，也得防自己一次射偏之后，对方马上把球开出来。","form":"赛前各取3场法甲。尼斯先赢特鲁瓦，再输马赛和朗斯。图卢兹胜雷恩、负巴黎、平欧塞尔。两队最近都丢过球，杯赛还要看门将和后防怎么搭。","split":"只取各自最近3场同主客条件的法甲。尼斯主场负巴黎、胜特鲁瓦、负朗斯，进7丢6。图卢兹客场负马赛、平朗斯、平欧塞尔，进2丢4。杯赛单场另算。","injury":"尼斯助教赛前确认迪奥普恢复训练，可以出场，阿贝热尔、门迪和邦比托仍伤缺。布勒亨迪赛前已被点名准备首次首发。图卢兹完整伤停待核，不能按全员可用处理。","history":"2026年1月18日，图卢兹在法甲主场5比1赢尼斯。只取最近1场，这次换了主场，也换了赛事，旧比分说明不了这场的防守站位。","schedule":"按北京时间，尼斯和图卢兹上场联赛分别在12月13日和12日。两队接下来的联赛都排到1月3日，没有连续三四天一赛的压力。","lineNote":"赛后按尼斯官方比赛表核实。布勒亨迪迎来首次首发，迪奥普也从赛前的可用人选变成首发。图卢兹让尼弗洛尔把门，雷斯特斯列入替补。未留存开球前的完整名单快照。","xi":[["Boulhendi","Mandza","Abdelmonem","Seidu","Sanson","Clauss","Abdi","Boudaoui","Diop","Wahi","Amoura"],["Niflore","McKenzie","Diallo","Tapé","Koumbassa","Cásseres","Hidalgo","Jørgensen","Vossah","Dønnum","Tengstedt"]],"duel":"盯住两条边。阿穆拉先在左路赢下一对一，给迪奥普做球。后来球从右路送进来，左路的阿卜迪已经跑到后点，图卢兹没人贴着他。","events":[["39′","0:0","左路已经打通","阿卜迪和阿穆拉配合，瓦希在禁区接到传球，射门被尼弗洛尔化解。"],["41′","1:0","迪奥普打近角","阿穆拉从左路过人后找到迪奥普。迪奥普停稳一脚，打进近角。"],["69′","1:1","一次射偏，转眼被追平","瓦希单刀偏出。图卢兹快发球门球，邓纳姆带球穿过中场，替补奥蓬接球兜射扳平。"],["71′","2:1","右边传，左边包","迪奥普发起进攻，克洛斯把球送到远端。阿卜迪身边没人，近距离把球送进门。"],["90+3′","3:1","替补绕过门将","布道伊直塞，恩古穆跑到防线身后，过掉尼弗洛尔后得分。尼斯在常规时间晋级。"]],"review":"联赛两连败的尼斯，这场靠两侧连起来创造机会。赛前要留心的回防问题也出现了，图卢兹的进球从球门球开始。最终两球的差距，很容易让人忘了第69分钟双方还在同一起点。","uncertain":"图卢兹完整伤停待核。尼斯视频旧标题曾显示2比1，现页已改为3比1。终场按正式战报和竞彩网赛果记录。","links":[["尼斯 · 赛前发布会","https://www.ogcnice.com/index.php/fr/article/131270/le-postec-envie-detre-tres-competitif.html"],["尼斯 · 比赛日与门将安排","https://www.ogcnice.com/fr/article/131280/tout-sur-nice-toulouse-32e-2026-27.html"],["尼斯 · 战报与首发","https://www.ogcnice.com/en/resume/131289/le-gym-clinch-convincing-win-over-toulouse-3-1.html"],["尼斯 · 官网集锦","https://www.ogcnice.com/fr/video/131294/nice-2-1-toulouse-coupe-le-resume-video.html"],["中国竞彩网 · 赛果（按开球日）","https://webapi.sporttery.cn/gateway/uniform/football/getUniformMatchResultV1.qry?matchPage=1&matchBeginDate=2026-12-18&matchEndDate=2026-12-19&leagueId=&pageSize=100&pageNo=1&isFix=0&pcOrWap=1"],["中国竞彩网 · 近期战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043534&termLimits=10"],["中国竞彩网 · 交锋记录","https://webapi.sporttery.cn/gateway/uniform/football/getResultHistoryV1.qry?sportteryMatchId=2043534&termLimits=6&tournamentFlag=0&homeAwayFlag=0"],["中国竞彩网 · 后续赛程","https://webapi.sporttery.cn/gateway/uniform/football/getFutureMatchesV1.qry?sportteryMatchId=2043534"]]},{"id":2043538,"num":"周五006","league":"德甲","round":"第 14 轮","season":"2026/27","venue":"慕尼黑安联球场","kick":"2026-12-19 03:30","home":"拜仁慕尼黑","away":"云达不来梅","aliases":"fc bayern munich münchen werder bremen 拜仁慕尼黑队 云达不莱梅 不莱梅","kits":["red","green"],"half":"1:0","score":"2:0","hook":"凯恩缺阵，拜仁这两球是谁打进的？","topic":"中锋缺阵","question":"格纳布里顶在中间，谁从边路带球进来，谁去争角球第一点？","watch":"第13分钟看迪亚斯接球后往哪儿带。第66分钟再盯一下后门柱，看看甩开防守的到底是哪名球员。","lead":["凯恩伤缺，拜仁让格纳布里踢在最前面。","第一个球来自边锋内切，第二个球来自中卫争顶。","少了凯恩，拜仁是怎么把两个不同位置的人送到球门前的？"],"background":"这是冬歇前最后一场德甲。拜仁刚在欧冠和德甲接连输球，不来梅也遭遇联赛两连败。两队都得换人戴上队长袖标，定位球时谁来组织盯人尤其值得看。","form":"赛前各取最近3轮德甲。拜仁平汉堡、胜帕德博恩、负霍芬海姆，进2丢3。不来梅平门兴、负法兰克福和勒沃库森，进4丢8。欧冠负布拉格斯拉维亚那场没算进联赛。","split":"拜仁前6个联赛主场4胜2平，进22丢5。不来梅前6个联赛客场1胜2平3负，进8丢12。拜仁在家进球多，但这批数字也包含凯恩能上场时的比赛。","injury":"拜仁赛前确认基米希停赛，凯恩、莱默尔、塞巴里、诺伊尔和穆西亚拉伤缺。不来梅队长弗里德尔停赛，施塔格、魏泽等人也缺席。赛前发布会没把替代阵容说死。","history":"2026年2月14日，拜仁上季在不来梅客场3比0赢球。只看最近1场，人员和场地都变了，尤其这次得换人组织中场。","schedule":"两队上轮联赛都在北京时间12月14日，本场相隔5个日历日。拜仁在9日还踢过欧冠。赛程能数清，体能剩多少要另看场上表现。","lineNote":"赛后按德甲及拜仁战报核实。拜仁比上轮换了5名首发，乌尔比希、金玟哉、戴维斯、格纳布里和奥利塞进入首发。布朗和比朔夫搭档后腰，乌帕梅卡诺戴袖标。未留存开球前的完整名单快照。","xi":[["Urbig","Stanišić","Upamecano","Kim","Davies","Brown","Bischof","Olise","Karl","Díaz","Gnabry"],["Hein","Arthur","Wójcik","Pieper","Schmetgens","Reis","Lynen","Njinmah","Dinkçi","Grüll","Füllkrug"]],"duel":"不来梅先得防迪亚斯从左边带到中间起脚。到了角球，盯人任务又换了，乌帕梅卡诺在远端得到一次无人干扰的头球机会。","events":[["12′","0:0","卡尔击中横梁","卡尔在对方半场抢到球后起脚，球打在横梁上。"],["13′","1:0","迪亚斯从边路切进来","戴维斯送球，迪亚斯内切摆脱防守，从中路起脚破门。"],["半场前","1:0","险些送出乌龙","不来梅把球送到恩金马一侧，金玟哉解围险些碰进自家球门，乌尔比希救险。"],["66′","2:0","中卫出现在后点","格纳布里的射门刚被门线挡出。比朔夫角球找到后点，乌帕梅卡诺无人盯防，头球扩大比分。"],["80′","2:0","乌尔比希挡出单刀","赖斯接到直传面对门将，乌尔比希用腿挡住射门，不来梅错过缩小分差的机会。"]],"review":"赛前确认凯恩缺阵，顶在中路的格纳布里有射门被门线挡出。真正得分的两次，一次是迪亚斯自己带进来，一次是角球找到后点的中卫。拜仁这一场找到别的进球办法，不能据此说少了凯恩没有影响。","uncertain":"两队完整复出时间表待核。末段单刀分钟按德甲文字直播。俱乐部网页在部分网络下可能无法访问，可对照德甲战报。","links":[["拜仁 · 赛前人员通报","https://fcbayern.com/en/news/matchpreviews/2026/12/preview-bayern-vs.-werder-bremen-bundesliga-md14"],["德甲 · 比赛战报","https://www.bundesliga.com/en/bundesliga/news/bayern-munich-werder-bremen-match-report-highlights-matchday-14-olise-diaz-40476/"],["德甲 · 分钟直播","https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/14/fc-bayern-muenchen-vs-sv-werder-bremen/liveticker"],["拜仁 · 战报与首发","https://fcbayern.com/en/news/matchreports/2026/12/match-report-bundesliga-fc-bayern-v-werder-bremen-181226"],["中国竞彩网 · 赛果（按开球日）","https://webapi.sporttery.cn/gateway/uniform/football/getUniformMatchResultV1.qry?matchPage=1&matchBeginDate=2026-12-18&matchEndDate=2026-12-19&leagueId=&pageSize=100&pageNo=1&isFix=0&pcOrWap=1"],["中国竞彩网 · 近期战绩","https://webapi.sporttery.cn/gateway/uniform/football/getMatchResultV1.qry?sportteryMatchId=2043538&termLimits=10"],["中国竞彩网 · 交锋记录","https://webapi.sporttery.cn/gateway/uniform/football/getResultHistoryV1.qry?sportteryMatchId=2043538&termLimits=6&tournamentFlag=0&homeAwayFlag=0"],["中国竞彩网 · 后续赛程","https://webapi.sporttery.cn/gateway/uniform/football/getFutureMatchesV1.qry?sportteryMatchId=2043538"],["中国竞彩网 · 主客场数据","https://webapi.sporttery.cn/gateway/uniform/football/getMatchTablesV2.qry?gmMatchId=2043538"]]}],"checked":"2026-12-19 11:30","changes":[["2026-12-19 11:23","首次收录，赛前材料与赛后战报分开校对。"]],"stale":false}];
+const $=s=>document.querySelector(s)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const icons={
+ games:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2',
+ guide:'M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8ZM10 21h4M10 10l2 2 2-2m-2 2v5',
+ file:'M4 6h16v15H4zM2 3h20v4H2zm7 9h6',
+ clock:'M3 12a9 9 0 1 0 9-9 9 9 0 0 0-7.5 4M3 3v5h5m4-1v5l3 2',
+ search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
+ star:'m12 2 3 6.5 7 1-5.1 5 1.2 7-6.1-3.4-6.1 3.4 1.2-7-5.1-5 7-1z',
+ right:'m9 5 7 7-7 7',down:'m6 9 6 6 6-6',back:'m10 5-7 7 7 7m-7-7h18',out:'M8 6h10v10M6 18 18 6', close:'m6 6 12 12M6 18 18 6', tick:'m4 12 5 5L20 6',
+ bolt:'M14 2 4 14h7l-1 8 10-13h-7z', check:'M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9Zm-13 0 3 3 5-6',
+ book:'M12 6Q8 2 2 5v14q6-3 10 1 4-4 10-1V5q-6-3-10 1v14', play:'M5 4v16l15-8z'
+}
+const icon=n=>`<svg class="ic ${n}" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[n]}"/></svg>`
+const art=n=>`<svg class="${n}" aria-hidden="true"><use href="#${n}"/></svg>`
+const palette={sky:['#8cd6ff','#0d325a','#eafaff'],plum:['#612380','#ff9633','#f3ddff'],stripes:['#161a25','#d72535','#fff'],violet:['#7b50d3','#efeaff','#efeaff'],red:['#ed183a','#fff4ee','#980e30'],green:['#008860','#f8fff9','#005c43']}
+let uid=0
+function jersey(type){
+ const [a,b,c]=palette[type],k='k'+(++uid)
+ const body='M28 6 15 10 3 28l13 8 5-7-2 34q17 5 34 0l-2-34 5 7 13-8-12-18-13-4q-8 6-16 0Z'
+ const pattern={
+ sky:`<path fill="${c}" opacity=".4" d="M21 21h30v3H21zm0 6h30v1H21zm-1 28h32v2H20z"/>`,
+ plum:`<path d="m19 33 34-19v5L19 38zm0 7 34-19v2L19 42z" fill="${b}" opacity=".75"/>`,
+ stripes:`<path fill="${b}" d="M18 4h7v63h-7zm14 0h8v63h-8zm15 0h7v63h-7z"/>`,
+ violet:`<path fill="none" stroke="${b}" stroke-width="1" opacity=".5" d="M24 8v58m6-55v55m6-55v55m6-55v55m6-58v58"/>`,
+ red:`<path fill="${c}" opacity=".46" d="M24 4h5v63h-5zm10 0h4v63h-4zm9 0h5v63h-5z"/>`,
+ green:`<path d="m17 11 19 13L55 11l4 6-23 16-23-16Z" fill="${b}"/>`}[type]
+ return `<svg class="jersey" viewBox="0 0 72 72" aria-hidden="true">
+ <defs><clipPath id="${k}"><path d="${body}"/></clipPath>
+ <linearGradient id="${k}sh"><stop stop-opacity=".08"/><stop offset=".22" stop-color="white" stop-opacity=".15"/><stop offset=".3" stop-opacity=".24"/><stop offset=".44" stop-color="white" stop-opacity=".09"/><stop offset=".63" stop-opacity=".02"/><stop offset=".71" stop-opacity=".22"/><stop offset=".78" stop-color="white" stop-opacity=".13"/><stop offset="1" stop-opacity=".16"/></linearGradient></defs>
+ <path fill="${a}" d="${body}"/><g clip-path="url(#${k})">
+ ${pattern}<path fill="#000" opacity=".10" d="m23 27 3 28-7 9zm26 9 6 31-10-6zm-20 8 3 20-5-1Z"/>
+ <path d="m15 10 6 19m36-19-6 19" stroke="#000" opacity=".18" fill="none"/>
+ <path d="M2 25 18 35M54 35l16-10M27 6q9 16 18 0" stroke="${b}" stroke-width="4" fill="none"/>
+ <path d="m19 62q17 4 34 0" stroke="#000" opacity=".22" fill="none"/>
+ <path fill="url(#${k}sh)" d="M0 0h72v72H0z"/>
+ <path d="M42 22h6v5l-3 2-3-2z" stroke="white" stroke-width=".9" fill="${a}"/><path d="M25 23h4" stroke="${b}" stroke-width="2"/>
+ </g><path d="M28 6q8 4 16 0-8 12-16 0" fill="#0b1e29" opacity=".88"/></svg>`
+}
+const tabs=[['games','赛事'],['guide','每日看点'],['file','复盘档案']]
+const dateText=d=>`${+d.slice(5,7)}月${+d.slice(8,10)}日`
+const weekday=d=>'周'+'日一二三四五六'[new Date(d+'T12:00:00+08:00').getUTCDay()]
+const pad=n=>String(n).padStart(2,'0')
+const brief=t=>t.slice(5).replace('-','/')
+let saved=new Set(), persistent=true
+try { saved=new Set(JSON.parse(localStorage.getItem('wg-station-stars')||'[]')) } catch { persistent=false }
+let day,page,game,part,state,timer
+history.scrollRestoration='manual'
+function route(){
+ const [d,p,id,a]=location.hash.slice(1).split('/')
+ day=archive.find(x=>x.day===d)||archive[0]
+ page=tabs.some(t=>t[0]===p)?p:'games'
+ game=day.games.find(g=>g.id===Number(id))
+ part=['facts','review','links'].includes(a)?a:'facts'
+ state=history.state||{}
+}
+function remember(){
+ state.y=scrollY
+ state.open=Array.from(document.querySelectorAll('details')).map(x=>x.open)
+ history.replaceState(state,'')
+}
+function go(p,id='',a='facts',d=day.day){
+ remember()
+ const url='#'+d+'/'+p+(id?'/'+id+'/'+a:'')
+ if(id&&game&&id===game.id)history.replaceState({child:state.child},'',url)
+ else history.pushState({child:!!id},'',url)
+ render()
+}
+function toast(s){
+ const el=$('#notice')
+ clearTimeout(timer);el.textContent=s;el.className='show'
+ timer=setTimeout(()=>el.className='',2200)
+}
+function star(g){
+ return `<button class="save ${saved.has(g.id)?'on':''}" data-save="${g.id}" aria-pressed="${saved.has(g.id)}" aria-label="收藏${g.home}对${g.away}">${icon('star')}</button>`
+}
+function nav(){
+ return `<button class="brand" data-go="games">${art('mark')}<b>王哥<span>足球情报站</span></b></button>
+ <nav>${tabs.map(([id,t])=>`<button data-go="${id}" class="${page===id?'active':''}">${icon(id)}${t}</button>`).join('')}</nav>
+ <span class="flag">${icon('clock')}历史演示 · 选取 ${day.games.length} 场</span>`
+}
+function datePicker(){
+ return `<button class="date" data-date><strong>${dateText(day.day)}</strong><span>${weekday(day.day)}</span>${icon('down')}</button>`
+}
+function filters(){
+ return `<div class="tools"><div class="dateWrap">${datePicker()}<small>${day.day.slice(0,4)} 年销售日 · 北京时间</small></div>
+ <label class="finder">${icon('search')}<input id="query" autocomplete="off" placeholder="搜索球队或编号" aria-label="搜索球队或编号" value="${esc(state.q||'')}"><button data-clear aria-label="清空搜索" ${state.q?'':'hidden'}>${icon('close')}</button></label></div>
+ <div class="filters">${['全部',...new Set(day.games.map(g=>g.league)),'收藏'].map(t=>`<button data-filter="${t}" aria-pressed="${(state.f||'全部')===t}">${t==='收藏'?icon('star'):''}${t}</button>`).join('')}</div>`
+}
+const norm=s=>s.toLowerCase().replace(/\s/g,'')
+function filtered(){
+ return day.games.filter(g=>(!state.f||state.f==='全部'||(state.f==='收藏'?saved.has(g.id):g.league===state.f))&&
+  norm([g.home,g.away,g.num,g.aliases,g.league].join(' ')).includes(norm(state.q||'')))
+}
+function meta(g){
+ return `<div class="meta"><strong class="league ${g.kits[0]}">${g.league}</strong><span>${g.num}</span><time>${g.kick.slice(0,10)!==day.day?'次日 '+brief(g.kick):g.kick.slice(11)}</time></div>`
+}
+function teams(g){
+ const [h,a]=g.score.split(':')
+ return `<div class="teams"><div class="team">${jersey(g.kits[0])}<b>${g.home}</b></div><div class="result"><strong>${h}<i>:</i>${a}</strong><small>已完赛</small></div><div class="team">${jersey(g.kits[1])}<b>${g.away}</b></div></div>`
+}
+const hook=g=>`<div class="hook"><b>${icon('bolt')}看点</b><span>${g.hook}</span>${icon('right')}</div>`
+function card(g){
+ return `<article class="card box">${star(g)}<button class="match" data-id="${g.id}">${meta(g)}${teams(g)}${hook(g)}</button></article>`
+}
+function stats(){
+ const n=day.games.length,total=day.games.reduce((s,g)=>s+g.score.split(':').reduce((a,b)=>+a + +b),0)
+ return `<div class="stats box"><h3>${icon('file')}本日档案</h3><div>${[[n,'收录场次'],[total,'总进球'],[day.games.filter(g=>g.xi.flat().length===22).length+'/'+n,'首发齐全']].map(([x,y])=>`<span><b>${x}</b>${y}</span>`).join('')}</div><small>按本日收录的 ${n} 场统计，常规时间含补时。</small></div>`
+}
+function poster(){
+ return `<div class="cover">${art('poster')}<div><small>WATCH GUIDE</small><h2>每日看点</h2></div></div>`
+}
+function side(){
+ return `<aside class="side"><section class="box">${poster()}<div class="questions">${day.games.map((g,i)=>`<button data-id="${g.id}" data-part="review"><i>${pad(i+1)}</i><div><small>${g.home} · ${g.away}</small><b>${g.topic}</b>${g.question}</div></button>`).join('')}<button class="more" data-go="guide">查看完整导读 ${icon('right')}</button></div></section>${stats()}</aside>`
+}
+function list(){
+ const games=filtered()
+ $('#list').innerHTML=games.length?games.map(page==='file'?record:card).join(''):`<div class="empty box">${icon(state.f==='收藏'?'star':'search')}<h3>${state.f==='收藏'&&!state.q?'这个销售日还没有收藏':'没有匹配的比赛'}</h3><p>${state.f==='收藏'?'点比赛卡右上角的星标收藏。':'试试球队简称，或换一个赛事筛选。'}</p><button data-reset>显示全部比赛</button></div>`
+}
+function guide(){
+ return `<div class="guideHead">${datePicker()}<small>历史回看 · 每场一个问题</small></div><div class="box guideBanner">${poster()}</div>
+ <div class="guides">${day.games.map((g,i)=>`<article class="box feature"><div class="label"><i>${pad(i+1)}</i> ${g.topic} ${star(g)}</div>
+ <button data-id="${g.id}" data-part="review"><small>${g.league}　${g.home} vs ${g.away}</small><h2>${g.question}</h2><p>${g.watch}</p><b class="more">看比赛转折 ${icon('right')}</b></button></article>`).join('')}</div>`
+}
+function record(g){
+ return `<article class="card box archive">${star(g)}<button class="match" data-id="${g.id}" data-part="review">${meta(g)}<h3>${g.home}　${g.score}　${g.away}</h3><p>${g.review}</p><b class="more">${g.events.length} 个关键时刻 ${icon('right')}</b></button></article>`
+}
+function facts(g){
+ const sections=[['比赛背景',g.background],['近况与主客场',g.form,g.split],['伤停与替代人选',g.injury],['最近一次交手',g.history],['赛程压力',g.schedule],['确认首发与变化',g.lineNote],['关键对位',g.duel]]
+ return `<div class="facts">${sections.map(([title,...paras],i)=>`<details ${i<2?'open':''}><summary>${title}${icon('down')}</summary>${paras.map(p=>`<p>${p}</p>`).join('')}${i===5?`<div class="lineups">${g.xi.map((team,j)=>`<div><b>${j?g.away:g.home}</b>${team.map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}</div>`:''}</details>`).join('')}</div>`
+}
+function review(g){
+ return `<h2>比赛转折</h2><p class="muted">半场 ${g.half}　·　全场 ${g.score}　·　90 分钟含补时</p>
+ <ol>${g.events.map(([min,score,title,body],i)=>`<li class="${score!==(g.events[i-1]?.[1]||'0:0')?'goal':''}"><time>${min}</time><div><h3>${title} <em>${score}</em></h3><p>${body}</p></div></li>`).join('')}</ol>
+ <div class="comparison"><h3>把赛前资料放回比赛里看</h3><p>${g.review}</p><small>本站未收录本场可公开的赛前判断，仅还原比赛过程。</small></div>`
+}
+function sources(g){
+ return `<h2>核实与来源</h2><p>${day.reviewed} 人工核对战报与赛前材料<br>${day.checked} 校验赛程与赛果（北京时间）</p>
+ <div class="comparison"><h3>资料说明与待核项</h3><p>${g.uncertain}</p></div>
+ <p>${day.day} 销售日 · ${g.num} · 场次 ID ${g.id}<br>北京时间 ${g.kick} 开球</p>
+ <small>点击联网查看。竞彩网原始接口为结构化数据，滚动数据可能与赛前截取时不同。</small>
+ ${g.links.map(([t,url])=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${t}${icon('out')}</a>`).join('')}
+ <h3 class="log">收录与更正记录</h3>${day.changes.map(([t,r])=>`<p>${t}　${r}</p>`).join('')}`
+}
+function detail(g){
+ const parts={facts:'比赛资料',review:'赛后复盘',links:'资料来源'}
+ return `<div class="backrow"><button data-back>${icon('back')}返回${tabs.find(t=>t[0]===page)[1]}</button><span>${g.home} · ${g.away}</span></div>
+ <div class="columns reading"><div><div class="box scoreboard">${star(g)}${meta(g)}${teams(g)}<small>${g.season} · ${g.round} · ${g.venue}</small><small>北京时间 ${g.kick}　|　半场 ${g.half}</small></div>
+ <section class="box intro"><h2>${icon('bolt')}三句话看懂这场</h2>${g.lead.map(t=>`<p>${t}</p>`).join('')}</section>
+ ${g.voice?`<section class="box intro"><h2>王哥原话</h2><p>${esc(g.voice)}</p></section>`:''}</div>
+ <section class="box content"><div class="parts">${Object.entries(parts).map(([id,t])=>`<button class="${id===part?'active':''}" data-id="${g.id}" data-part="${id}">${t}</button>`).join('')}</div>
+ <div id="body">${({facts,review,links:sources})[part](g)}</div>
+ <button class="more next" data-id="${g.id}" data-part="${part==='facts'?'review':part==='review'?'links':'facts'}">${part==='facts'?'查看赛后复盘':part==='review'?'核对本场来源':'回看比赛资料'}${icon('right')}</button></section></div>`
+}
+function render(){
+ route()
+ clearTimeout(timer)
+ $('#notice').className=''
+ $('#top').innerHTML=nav()
+ const title=game?game.home+' vs '+game.away:tabs.find(t=>t[0]===page)[1]
+ document.title=title+' · 王哥足球情报站'
+ const stamp=`<div class="stamp">${icon('check')}更新于 ${day.checked} · 北京时间</div>`
+ $('#main').innerHTML=(day.stale?'<p class="warning">最近一次核验未通过，以下保留上次核实的内容。</p>':'')+
+ (game?detail(game):page==='guide'?guide():`<div class="columns"><section>${filters()}${page==='file'?'<h2 class="fileTitle">复盘档案</h2>'+stats():''}<div id="list"></div></section>${page==='file'?'<aside class="side box notes"><h3>阅读说明</h3><p>进球合计按所选销售日的全部收录场次相加。每场两队各核对 11 名首发，计为一场首发齐全。筛选不改变分母。</p><p>收藏只在当前浏览器保存。此处仅为历史样板，未收录当天全部比赛。</p></aside>':side()}</div>`)+
+ `<footer>${stamp}<div>历史选场 · 非当日完整赛程 · 球衣图案仅作球队区分</div></footer>`
+ if($('#list')) list()
+ if(state.open)document.querySelectorAll('details').forEach((x,i)=>x.open=!!state.open[i])
+ scrollTo(0,state.y||0)
+ if(game&&state.y===undefined&&part!=='facts'&&innerWidth<860) showPart()
+}
+function showPart(){
+ const el=$('.parts')
+ if(el) scrollTo(0,scrollY+el.getBoundingClientRect().top-52)
+}
+$('#main').oninput=e=>{
+ if(e.target.id!=='query')return
+ state.q=e.target.value; $('[data-clear]').hidden=!state.q
+ list();remember()
+}
+const dlg=$('#days')
+document.addEventListener('click',e=>{
+ if(e.target===dlg){dlg.close();return}
+ const el=e.target.closest('button')
+ if(!el)return
+ const a=el.dataset
+ if('go' in a){go(a.go);return}
+ if('back' in a){if(state.child)history.back();else go(page);return}
+ if(a.save){
+  const id=Number(a.save),del=saved.has(id)
+  if(del)saved.delete(id);else saved.add(id)
+  try{localStorage.setItem('wg-station-stars',JSON.stringify([...saved]))}catch{persistent=false}
+  el.classList.toggle('on',!del);el.setAttribute('aria-pressed',!del)
+  if(!game&&state.f==='收藏'&&$('#list'))list()
+  toast(del?'已取消收藏':persistent?'已收藏，可在赛事页筛选查看':'仅本次打开期间收藏');return
+ }
+ if(a.id){
+  const tab=!!game
+  go(page,+a.id,a.part)
+  if(tab&&innerWidth<860)showPart()
+  return
+ }
+ if('date' in a){
+  dlg.innerHTML=`<h3>选择销售日<button data-close aria-label="关闭">${icon('close')}</button></h3>${archive.map(d=>`<button data-day="${d.day}">${d.day} · ${weekday(d.day)}　${d.games.length} 场 ${day===d?icon('tick'):''}</button>`).join('')}<small>仅列出已收录的历史销售日</small>`
+  dlg.showModal();return
+ }
+ if('close' in a||a.day){dlg.close();if(a.day&&a.day!==day.day)go(page,'','facts',a.day);return}
+ if(a.filter||'reset' in a||'clear' in a){
+  if(!a.filter){state.q='';$('#query').value='';$('[data-clear]').hidden=true}
+  if(!('clear' in a))state.f=a.filter||'全部'
+  document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.filter===(state.f||'全部')))
+  list();remember()
+  if('clear' in a)$('#query').focus()
+ }
+})
+addEventListener('popstate',render)
+render()
+</script>
+</body></html>
