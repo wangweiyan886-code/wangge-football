@@ -1105,6 +1105,50 @@ div.line7{margin-top:6px;color:#9db0c4;font-size:11px}
  .spBlock .line6+.spStrip strong{font-size:15px}
 }
 @media(max-width:370px){.spBlock .line6+.spStrip span{flex-direction:column;gap:1px;height:44px;font-size:12px;line-height:1.3}.team9{font-size:13px}.summary9>span b{font-size:17px}.stats9{padding:0 6px}}
+
+.rankbar10{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:11px;min-height:35px;color:#78e5d0}
+.rankbar10 small{color:#b2c2d6;font-size:12px}
+.rankbar10 button{color:#81e7cc;font-size:12px;padding:8px 12px;border:1px solid #305256;border-radius:9px;background:#12272f}
+.linepair .keyrow,.ranklist10 .player summary{grid-template-columns:34px minmax(0,1fr) 46px 46px 82px;gap:5px}
+.ranklist10 .player summary{padding:8px 0;line-height:1.4}
+.ranklist10 .player summary b small{display:block;font-size:11px;color:#a7bbce;font-weight:500}
+.ranklist10 .player summary .number10{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.ranklist10 .player summary .top10{border-radius:7px;color:#80ecd0;background:#173934}
+.ranklist10 .player summary .unknown10{color:#a6b5c8;font-weight:450}
+.division10{background:#102733;border-radius:5px;padding:7px 9px;font-size:12px;color:#8ae3d6;font-weight:600;margin-top:5px}
+@media(max-width:600px){.linepair .keyrow,.ranklist10 .player summary{grid-template-columns:25px minmax(0,1fr) 29px 31px 67px;gap:4px}.linepair .keyrow{font-size:11px}.ranklist10 .player summary b{font-size:13px}.linepair .squadStat{gap:5px}.linepair .squadStat span{font-size:11px}}
+
+.right11{justify-self:end;display:grid;justify-items:end;gap:5px}
+.right11 .date-zone{flex-direction:row;align-items:center}
+#clock11{display:flex;align-items:center;gap:7px;line-height:1.4;font-size:12px;color:var(--green);font-weight:650;border-radius:8px;background:#102728;border:1px solid #24504c;padding:4px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#clock11::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 7px currentColor}
+#clock11[data-mode=wait]{background:#29241e;color:var(--gold);border-color:#493d2e}
+#clock11[data-mode=off]{background:#101c2a;color:#b4c3d7;border-color:#27384b}
+#clock11[hidden]{display:none}
+#clock11 b{font-size:13px;letter-spacing:.3px}
+#clock11 em{font-size:12px;color:#c7d4e1;font-style:normal;font-weight:500;border-right:1px solid #ffffff30;padding-right:8px}
+#days .status11{font-size:15px;line-height:1.55;color:var(--gold);margin:10px 0}
+#days .status11[data-mode=ok]{color:var(--green)}
+#days [data-recheck11]{display:flex;width:100%;padding:10px 16px;align-items:center;justify-content:center;color:var(--green);border:1px solid #305256;background:#12272f;border-radius:10px;min-height:44px;margin:16px 0 3px}
+#days [data-recheck11]:disabled{color:var(--sub);background:var(--card);border-color:var(--line)}
+@media(max-width:1100px){
+ .right11 .date-zone{gap:6px}
+ #clock11 em{display:none}
+}
+@media(max-width:859px){
+ .right11{gap:4px}
+ .right11:has(#clock11:not([hidden])) .date-zone span{display:none}
+ .right11 .date-zone{flex-direction:column;align-items:flex-end;gap:2px}
+ #clock11{font-size:12px;padding:4px 7px;gap:6px}
+}
+@media(max-width:365px){
+ .top{column-gap:5px}
+ .identity{gap:4px}
+ .identity svg{width:29px;height:29px}
+ .identity span{font-size:15px}
+ .identity small{letter-spacing:1px}
+ #clock11{gap:4px;padding:4px 6px}
+}
 </style>
 </head>
 <body>
@@ -1394,7 +1438,7 @@ function nav(){
  const lab=page==='lab'
  return `<button class="identity" data-go="lab">${ballLogo}<span>王哥足球情报站<small>WANGGE · MATCH LAB</small></span></button>
  <div class="switcher primary"><button data-go="games" aria-pressed="${on(!lab)}">全日总览</button><button data-study="${current.id}" aria-pressed="${on(lab)}">单场资料</button></div>
- <div class="date-zone"><button data-date>${day.day.replaceAll('-','.')}　${weekday(day.day)} ${icon('down')}</button><span>${day.pre?day.flag:'历史演示 · 选取 '+day.games.length+' 场'}</span></div>
+ <div class="right11"><div class="date-zone"><button data-date>${day.day.replaceAll('-','.')}　${weekday(day.day)} ${icon('down')}</button><span>${day.pre?day.flag:'历史演示 · 选取 '+day.games.length+' 场'}</span></div><button id="clock11" type="button" aria-haspopup="dialog" hidden></button></div>
  ${lab?'':`<div class="subnav">${tabs.slice(1).map(([id,name])=>`<button data-go="${id}" aria-pressed="${on(page===id)}">${icon(id)}${id==='games'?'赛事列表':name}</button>`).join('')}</div>`}`
 }
 function bar(values){
@@ -1598,27 +1642,6 @@ function formSet(g,n=0){
  return teamTitle(t,i,`进 ${f} 球　失 ${total-f} 球`)+`<div class="recentstrip">${pills(games)}<small>${[0,1,2].map(k=>games.filter(r=>r[5]===k).length+'胜平负'[k]).join('　')}</small></div>${games.map(matchRow).join('')||'<p>暂无可核实的比赛。</p>'}`
  })+`<p class="annotations">胜平负按本队视角统计，常规时间含补时。主客筛选只取联赛，部分场次跨赛季。</p>`
 }
-function playerRow(p,t){
- const [no,cn,role,age,value,en,birth]=p
- return `<details class="player"><summary><span>${no}</span><b>${cn} ${icon('down')}</b><span>${role}</span><span>${age?age+'岁':'待核'}</span><strong>${fmtVal(value)}</strong></summary>${profile7(p,t)}</details>`
-}
-function squadPanel(g){
- return sectionTitle('球员与阵型','点姓名看近 5 场表现')+lineNote7(g)+
- `<div class="sideswitch formtabs">${g.teams.map((t,i)=>`<button data-side="${i}" aria-pressed="${i===0}">${venue(i)} · ${t.short}</button>`).join('')}</div>`+duo(g,(t,i)=>{
- const known=t.status==='已公布首发',hasXI=known||t.status==='预计首发'
- if(!t.players?.length)return teamTitle(t,i,'名单待核')+'<p>暂无完整名单，球员资料待核。</p>'+injuryBlock(t)
- const xi=hasXI?t.players.slice(0,11):t.players,rest=hasXI?t.players.slice(11):[],ages=xi.filter(p=>p[3]).sort((a,b)=>a[6].localeCompare(b[6]))
- const values=xi.filter(p=>p[4]).sort((a,b)=>b[4]-a[4])
- const total=values.reduce((s,x)=>s+x[4],0),mean=ages.length===xi.length?(ages.reduce((s,p)=>s+p[3],0)/ages.length).toFixed(1)+' 岁':'待核'
- const first=ages[0],last=ages.at(-1)
- return teamTitle(t,i,t.shape)+`<div class="lineinfo"><b class="${known?'c0':'c1'}">${t.status}</b><small>${t.asof}</small></div>
- <div class="squadStat"><span>${hasXI?'首发':'名单'}均龄 <strong>${mean}</strong></span><span>${values.length===xi.length?'合计估值':'已核 '+values.length+'/'+xi.length}<strong>${fmtVal(total)}${total?'欧元':''}</strong></span></div>
- <div class="keyrow"><span>号</span><span>球员</span><span>位置</span><span>年龄</span><span>身价 / 欧元</span></div>
- ${xi.map(p=>playerRow(p,t)).join('')}
- <div class="bioinfo">${ages.length===xi.length?`最年轻　${last[1]} ${last[3]}岁<br>最年长　${first[1]} ${first[3]}岁<br>`:''}${values.length?`已核最高　${values.filter(p=>p[4]===values[0][4]).map(p=>p[1]).join('、')}　${fmtVal(values[0][4])}欧元`:''}</div>
- ${rest.length?`<details class="rest"><summary>${known?'替补名单':'其他关注球员'} · ${rest.length} 人 ${icon('down')}</summary>${rest.map(p=>playerRow(p,t)).join('')}</details>`:''}${injuryBlock(t)}`
- },'linepair')+`<p class="annotations">预计阵容来自赛前媒体，仍可能调整。已公布首发按 ESPN 比赛名单整理。近况以 ESPN 本场赛前列出的球队最近五场为准，含杯赛等不同赛事。仅统计有出场数据的比赛，缺失记录不作零处理。年龄按比赛日计算，身价为 FotMob 参考估值，未核到的部分不计入合计。</p>`
-}
 function injuryBlock(t){
  return `<details class="rest"><summary>赛前伤停记录 · ${t.inj.length} 人 ${icon('down')}</summary><small>来自赛前名单，不能据此认定缺席。若有变化，以临场阵容为准。</small>${t.inj.map(x=>`<p>${x.join(' · ')}</p>`).join('')}</details>`
 }
@@ -1639,6 +1662,7 @@ function dossier(g){
  <button class="more next" data-id="${g.id}" data-part="${{facts:'review',review:'squad',squad:'more',more:'links',links:'facts'}[part]}">${{facts:'看近期战绩',review:'查看球员阵容',squad:'交锋和赛程',more:'核对资料来源',links:'返回基本面'}[part]} ${icon('right')}</button></section>`
 }
 function dossierClick(a){
+ if('groups10' in a){group10(+a.groups10);return true}
  if(a.meetcount){
   state.meet9=Number(a.meetcount)===10?10:5
   history.replaceState(state,'')
@@ -1650,12 +1674,68 @@ function dossierClick(a){
   return true
  }
  if('side' in a){
+  if(game)squadSide10.set(game,Number(a.side))
   $('.linepair').classList.toggle('awayview',a.side==='1')
   document.querySelectorAll('[data-side]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.side===a.side)))
   return true
  }
  if('range' in a){$('#report').innerHTML=formSet(game,+a.range);return true}
  return false
+}
+
+const euro10=p=>Number.isFinite(p[4])&&p[4]>0?p[4]:0
+function playerRow(p,t,rank,tag,index){
+ const [no,cn,role,age,value]=p
+ const price=euro10(p)
+ return `<details class="player" data-row10="${index}"><summary><span class="number10 ${rank&&rank<=3?'top10':''}">${rank||'—'}</span><b>${cn} ${icon('down')}<small>${no&&no!=='—'?no+'号':'号码待核'}${tag?' · '+tag:''}</small></b><span>${role}</span><span>${age?age+'岁':'待核'}</span><strong class="${price?'':'unknown10'}">${fmtVal(price)}</strong></summary>${profile7(p,t)}</details>`
+}
+function ranked10(t){
+ const known=t.status==='已公布首发',hasXI=known||t.status==='预计首发'
+ const sorted=t.players.map((p,i)=>({p,i,price:euro10(p),tag:!hasXI?'':i<11?(known?'首发':'预计首发'):(known?'替补':'其他球员')}))
+ sorted.sort((a,b)=>b.price-a.price||a.i-b.i)
+ let rank=0
+ for(const [j,row] of sorted.entries()){
+  if(!j||row.price!==sorted[j-1].price)rank=j+1
+  row.rank=row.price?rank:null
+ }
+ return sorted
+}
+const squadSide10=new WeakMap()
+function squadPanel(g){
+ const side=squadSide10.get(g)||0
+ return sectionTitle('球员与阵型','点姓名看近 5 场表现')+lineNote7(g)+
+ `<div class="sideswitch formtabs">${g.teams.map((t,i)=>`<button data-side="${i}" aria-pressed="${i===side}">${venue(i)} · ${t.short}</button>`).join('')}</div>`+duo(g,(t,i)=>{
+ const known=t.status==='已公布首发',hasXI=known||t.status==='预计首发'
+ if(!t.players?.length)return teamTitle(t,i,'名单待核')+'<p>暂无完整名单，球员资料待核。</p>'+injuryBlock(t)
+ const rows=ranked10(t),ranked=rows.filter(x=>x.price)
+ const xi=hasXI?t.players.slice(0,11):t.players,ages=xi.filter(p=>p[3]).sort((a,b)=>a[6].localeCompare(b[6]))
+ const values=xi.filter(euro10),total=values.reduce((s,x)=>s+euro10(x),0),mean=ages.length===xi.length?(ages.reduce((s,p)=>s+p[3],0)/ages.length).toFixed(1)+' 岁':'待核'
+ const first=ages[0],last=ages.at(-1)
+ const list=arr=>arr.map(x=>playerRow(x.p,t,x.rank,x.tag,x.i)).join('')
+ const group=hasXI&&rows.length>11
+ return teamTitle(t,i,t.shape)+`<div class="lineinfo"><b class="${known?'c0':'c1'}">${t.status}</b><small>${t.asof}</small></div>
+ <div class="squadStat"><span>${hasXI?'首发':'名单'}均龄 <strong>${mean}</strong></span><span>${hasXI?'首发':'名单'}估值 · 已核 ${values.length}/${xi.length}<strong>${fmtVal(total)}${total?'欧元':''}</strong></span></div>
+ <div class="rankbar10"><b>身价从高到低</b>${group?`<button type="button" data-groups10="${i}" aria-pressed="false">分组查看</button>`:`<small>${ranked.length} 人有估值</small>`}</div>
+ <div class="keyrow"><span>排名</span><span>球员 / 号码</span><span>位置</span><span>年龄</span><span>身价 ↓ 欧元</span></div>
+ <div class="ranklist10">${list(rows)}</div>
+ ${ages.length===xi.length?`<div class="bioinfo">最年轻　${last[1]} ${last[3]}岁<br>最年长　${first[1]} ${first[3]}岁</div>`:''}${injuryBlock(t)}`
+ },side?'linepair awayview':'linepair')+`<p class="annotations">按本队名单中的欧元估值排名，同价并列。待核球员列在最后，不参与排名或合计。分组查看时保留全队名次。预计首发仍可能调整，已公布首发按 ESPN 比赛名单整理。近况以 ESPN 本场赛前列出的球队最近五场为准，仅统计有出场数据的比赛。年龄按比赛日计算，身价为 FotMob 参考估值。</p>`
+}
+function group10(side){
+ const club=document.querySelectorAll('.linepair .club')[side]
+ const t=game.teams[side],rows=ranked10(t),button=club.querySelector('[data-groups10]')
+ const grouped=button.getAttribute('aria-pressed')!=='true'
+ const target=club.querySelector('.ranklist10')
+ const nodes=Array.from(target.querySelectorAll('.player'))
+ if(!rows.length||nodes.length!==rows.length)return
+ const byIndex=new Map(nodes.map(n=>[Number(n.dataset.row10),n]))
+
+ const display=arr=>arr.map(x=>byIndex.get(x.i))
+ const heading=title=>{const head=document.createElement('div');head.className='division10';head.textContent=title;return head}
+ if(grouped)target.replaceChildren(heading(t.status==='已公布首发'?'首发':'预计首发'),...display(rows.filter(x=>x.i<11)),heading(t.status==='已公布首发'?'替补':'其他球员'),...display(rows.filter(x=>x.i>=11)))
+ else target.replaceChildren(...display(rows))
+ button.setAttribute('aria-pressed',String(grouped))
+ button.textContent=grouped?'全队排名':'分组查看'
 }
 
 const metrics=[
@@ -2003,15 +2083,18 @@ function priceUpdate7(g,m,bh){
  g.live7={t:Date.now(),error:enabled('CRS')&&enabled('HHAD')&&enabled('HAD')&&enabled('TTG')&&enabled('HAFU')?'':'部分玩法不可用 · 留意各项快照'}
 }
 let rosterBusy7=false,marketBusy7=false,checked7=0,selected7=0
-async function odds7(){
+async function odds7(force=false){
  const d=archive[0]
  const visible=day?.day===d.day&&d.pre&&!document.hidden
- if(!visible||marketBusy7||!/^https?:$/.test(location.protocol))return
+ if(!visible||!navigator.onLine||marketBusy7||!/^https?:$/.test(location.protocol))return
  const open=d.games.filter(g=>active7(d,g))
  if(!open.length)return
  const selected=page==='lab'&&!game&&open.includes(current)?current:null
- if(Date.now()-checked7<59000&&(!selected||Date.now()-(freshGames7.get(selected.id)||0)<59000))return
+ if(!force&&Date.now()-checked7<period11&&(!selected||Date.now()-(freshGames7.get(selected.id)||0)<period11))return
  marketBusy7=true;checked7=Date.now();if(selected)freshGames7.set(selected.id,checked7)
+ clearTimeout(deadline11)
+ deadline11=setTimeout(pulse11,period11)
+ paint11()
  try{
   const list=await request7(liveSource+'getMatchListV1.qry?clientCode=3001')
   const rows=list.matchInfoList.filter(t=>t.businessDate===d.day).flatMap(t=>t.subMatchList)
@@ -2019,7 +2102,7 @@ async function odds7(){
    const m=rows.find(x=>+x.matchId===g.id)
    if(!valid7(g,m,d)){
     const posted=sameGame7(g,m)&&m.businessDate===d.day&&m.matchDate+' '+m.matchTime===g.kick&&m.matchStatus==='Selling'&&String(m.sellStatus)==='2'
-    g.live7={error:posted?'赛程已列出 · 尚未核实在售，仅显示赛前快照':'销售状态或赛程有变 · 仅显示留存快照'}
+    g.live7={t:g.live7?.t,error:posted?'赛程已列出 · 尚未核实在售，仅显示赛前快照':'销售状态或赛程有变 · 仅显示留存快照'}
     return
    }
    try{
@@ -2027,16 +2110,15 @@ async function odds7(){
     if(g===selected&&!bh)throw Error()
     if(!future(g))return
     priceUpdate7(g,m,bh)
-    if(bh)freshGames7.set(g.id,Date.now())
-   }catch{g.live7={error:'赔率核对未通过 · 保留上次快照'}}
+    
+   }catch{g.live7={t:g.live7?.t,error:'赔率核对未通过 · 保留上次快照'}}
   }))
- }catch{for(const g of open)g.live7={error:'连接中断 · 保留上次快照'}}
+ }catch{for(const g of open)g.live7={t:g.live7?.t,error:'连接中断 · 保留上次快照'}}
  finally{
   marketBusy7=false
-  if(day.day===d.day&&!dlg.open&&!overlay5.open){
-   if(page==='lab'&&!game){remember();render()}
-   else if(!game&&$('#list'))list()
-  }
+  pending11=true
+  flush11();paint11()
+  if(day.day===d.day&&page==='lab'&&!game&&current!==selected&&activity7(current))schedule7()
  }
 }
 async function squad7(){
@@ -2079,13 +2161,18 @@ async function squad7(){
   }
  }
 }
-let poll7
+let poll7,deadline11
 function schedule7(){
+ paint11()
  clearTimeout(poll7)
  poll7=setTimeout(()=>{odds7();squad7()},330)
 }
 function start7(){
- setInterval(()=>{odds7();squad7()},60000)
+ setInterval(pulse11,1000)
+ setInterval(squad7,60000)
+ for(const m of [dlg,overlay5])m.addEventListener('close',flush11)
+ window.addEventListener('online',()=>{paint11();odds7(true)})
+ window.addEventListener('offline',paint11)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule7()})
  window.addEventListener('pageshow',schedule7)
  schedule7()
@@ -2108,6 +2195,74 @@ async function readDay7(k,btn){
   if(!archive.some(x=>x.day===k))archive.push(d)
   if(dlg.open&&btn.isConnected){showAll=true;go('lab','','facts',k)}
  }catch{btn.textContent=k+' · 存档加载失败，点此重试';btn.disabled=false}
+}
+
+const period11=60000
+let pending11=false
+function view11(){
+ const d=archive[0], local=location.protocol==='file:'
+ const single=page==='lab'||game
+ if(day.day!==d.day||!d.pre||!(single?active7(d,current):d.games.some(g=>active7(d,g))))return null
+ const full=page==='lab'&&!game
+ const set=single?[current]:d.games.filter(g=>active7(d,g))
+ const x=single?current.live7:null
+ const issue=set.find(g=>g.live7?.error)?.live7.error
+ const ready=set.filter(g=>g.live7?.t&&!g.live7.error).length
+ const t=single?x?.t:ready===set.length?Math.min(...set.map(g=>g.live7.t)):0
+ const due=checked7+period11
+ const left=Math.max(0,Math.ceil((due-Date.now())/1000))
+ const wait=marketBusy7||!left||full&&Date.now()-(freshGames7.get(current.id)||0)>=period11
+ const time=t?now7(t).slice(11):''
+ const pause=!navigator.onLine
+ const mode=local||pause?'off':wait?'busy':issue||!time?'wait':'ok'
+ const label=local?'赔率快照':pause?'离线快照':wait?'赔率核对中':mode==='ok'?'下次核对':issue?.includes('连接中断')?'核对失败':issue?.includes('部分玩法')?'部分快照':'赔率待核'
+ const timer=mode==='ok'||mode==='wait'?'0'+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):''
+ const summary=local?'本地保存的赛前赔率，打开公网版可自动核对。':pause?'网络已断开，保留上次记录。':wait?'正在向中国竞彩网核对赔率…':single?issue||'已核对本场可用赔率 · '+time:ready+' / '+set.length+' 场核对完整'+(issue?' · 其余场次请看各场提示':' · '+time)
+ return {local,mode,label,time,timer,summary,full}
+}
+function paint11(){
+ const el=$('#clock11')
+ if(!el)return
+ const v=view11()
+ el.hidden=!v
+ if(v){
+  el.dataset.mode=v.mode
+  const markup=(v.mode==='ok'?'<em>已核对 '+v.time+'</em>':'')+v.label+(v.timer?'<b>'+v.timer+'</b>':'')
+  if(el.dataset.last!==markup){el.innerHTML=markup;el.dataset.last=markup}
+  el.title=v.summary+' · 点击查看核对说明'
+  el.setAttribute('aria-label','赔率核对详情 · '+v.label+(v.timer?' '+v.timer:''))
+ }
+ const status=dlg.open&&dlg.querySelector('.status11')
+ if(!status)return
+ status.dataset.mode=v?.mode||'off'
+ status.textContent=v?v.summary+(v.timer?'，下次核对 '+v.timer:''):'比赛已开赛，保留赛前快照。'
+ const btn=dlg.querySelector('[data-recheck11]')
+ const cooldown=Math.ceil((checked7+15000-Date.now())/1000)
+ btn.hidden=!v||v.local
+ btn.disabled=!v||marketBusy7||!navigator.onLine||cooldown>0
+ btn.textContent=marketBusy7?'核对中…':!navigator.onLine?'等待联网':cooldown>0?cooldown+' 秒后可手动核对':'立即核对'
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#clock11')){
+  const v=view11()
+  if(!v)return
+  dlg.innerHTML='<h3>赔率核对<button data-close aria-label="关闭">'+icon('close')+'</button></h3><p class="status11"></p><p>'+day.flag+' · 北京时间<br>赛前快照采集于 '+day.checked+'</p><p>公网版在前台每分钟核对一次胜平负和让球胜平负。进入单场主界面后，还会核对比分、总进球和半全场。切到后台暂停，返回后到期补查。</p><p>倒计时指下次查询时间。核对成功也可能没有调价，实际销售状态和赔率以体彩终端为准。</p><button data-recheck11>立即核对</button>'
+  dlg.showModal();paint11()
+ }else if(e.target.closest('[data-recheck11]')&&!marketBusy7&&Date.now()-checked7>=15000){
+  dlg.close();odds7(true)
+ }
+})
+function flush11(){
+ if(!pending11||dlg.open||overlay5.open)return
+ pending11=false
+ if(day.day!==archive[0].day)return
+ if(page==='lab'&&!game){remember();render()}
+ else if(!game&&$('#list'))list()
+}
+function pulse11(){
+ if(document.hidden)return
+ if(Date.now()-checked7>=period11)odds7()
+ paint11()
 }
 
 const olderDays7={};
