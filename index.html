@@ -1168,6 +1168,35 @@ header .purpose8 .frame{margin:auto}
 @media(max-width:600px){
  .priceInfo8 strong,.priceBrief8 strong{display:block}
 }
+
+/* Public UI polish: retain archived data, routes and chart geometry. */
+.duel5 .choices5{gap:4px;min-height:0;padding:3px;border:1px solid #2b3b4b;border-radius:12px;background:#0a141e;margin-top:9px}
+.duel5 .choices5>button{flex:1;min-width:0;min-height:44px;height:auto;padding:5px 2px;border:0;border-radius:8px;line-height:1.25;color:#c1d0dd}
+.duel5 .choices5>button[aria-pressed=true]{color:#9cf6e0;background:#153a39;box-shadow:inset 0 0 0 1px #2f645e}
+.teamField .focusLinks{gap:6px}
+.teamField .focusLinks button{min-width:0;min-height:44px;height:auto;line-height:1.3;padding:5px 3px;color:#dce9f4}
+.teamField .focusLinks .fastfact{flex:1.18;background:#9be8d5;color:#102b27;border-color:#9be8d5;font-weight:750}
+.teamField .focusLinks button[data-part=review]{background:#173039;border-color:#35616b;color:#def3f4}
+.duel5 .choices5>button:focus-visible,.teamField .focusLinks button:focus-visible,.dossiertabs>button:focus-visible{outline:2px solid #b1ffed;outline-offset:2px}
+@media(hover:hover){
+ .duel5 .choices5>button:not([aria-pressed=true]):hover,.teamField .focusLinks button:not(.fastfact):hover{background:#213749}
+ .teamField .focusLinks .fastfact:hover{background:#b5f3e4}
+}
+@media(prefers-reduced-motion:no-preference){
+ .duel5 .choices5>button,.teamField .focusLinks button{transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+}
+@media(max-width:600px){
+ .duel5 .choices5>button{font-size:13px}
+ .teamField .focusLinks{gap:4px}
+ .teamField .focusLinks button{font-size:12px}
+ .dossiertabs>button{min-height:44px}
+ .scopeBar6 .scope5 select{min-height:42px}
+}
+@media(max-width:359px){
+ .duel5 .choices5>button,.teamField .focusLinks button{font-size:11px}
+ .teamField .focusLinks button{padding-inline:2px}
+ .teamField .focusLinks button .ic{width:10px;flex:none}
+}
 </style>
 </head>
 <body>
