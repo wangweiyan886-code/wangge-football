@@ -1453,6 +1453,36 @@ header .purpose8 .frame{margin:auto}
 .history14.status19{padding:40px;text-align:center}
 @media(max-width:760px){#nav19{font-size:13px;gap:0;justify-content:space-around;padding:0 4px}.history14 .annual15{grid-template-columns:repeat(4,minmax(0,1fr))}.date19 label{display:grid;gap:5px;flex:1}.date19 input{width:100%;min-height:40px;box-sizing:border-box;padding:7px 4px}.history14 .spans15 button{font-size:13px}.history14 .date19{gap:8px}.history14 .annual15 button small{font-size:11px}}
 @media(max-width:360px){#nav19{font-size:12px}.history14 .spans15 button{font-size:12px}.history14 .annual15{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#soccer19 .single20,#soccer19 .flag20{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;vertical-align:middle;
+ font:700 12px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ color:#fff;letter-spacing:.04em;background:#c82e45;border-radius:5px;
+ padding:3px 7px;white-space:nowrap
+}
+#soccer19 .flag20{background:#491b2a;color:#ffb8c1;border:1px solid #f8697c;padding:2px 5px;margin-right:6px}
+#soccer19 .spStrip.solo20>span{border:1.5px solid #ff6578;background:#321c29;color:#ffced6}
+#soccer19 .spStrip.solo20 strong{color:#fff}
+#soccer19 .set8.solo20{border-color:#ff6578;background:#e45c70}
+#soccer19 .set8.solo20>strong{color:#fff;background:#c82e45;letter-spacing:1px;padding-block:3px;padding-inline:7px}
+#soccer19 .set8.solo20 .opt8{background:#321c29;color:#ffced6}
+#soccer19 .set8.solo20 .opt8 b{color:#fff}
+#soccer19 .set8.solo20 .opt8:focus-visible{outline:2px solid white;outline-offset:-3px}
+#soccer19 .spCaption:has(.flag20){flex-wrap:wrap;gap:3px 6px}
+#soccer19 .spCaption:has(.flag20)>span{margin-left:auto}
+#soccer19 .meta:has(.single20){height:auto;min-height:24px;flex-wrap:wrap;row-gap:4px}
+#soccer19 .meta:has(.single20) time{white-space:nowrap}
+#soccer19 .slate button:has(.single20){gap:7px}
+#soccer19 .slate .single20{font-size:11px;padding:2px 4px}
+#soccer19 .fixture:has(.single20){flex-wrap:wrap;gap:6px}
+@media(max-width:460px){
+ #soccer19 .single20,#soccer19 .flag20{padding:3px 5px;font-size:11px}
+ #soccer19 .meta:has(.single20){gap:5px;font-size:11px}
+ #soccer19 .spCaption .flag20{margin-right:4px}
+}
+@media(max-width:359px){
+ #soccer19 .meta:has(.single20) time{font-size:10px;padding-right:4px}
+ #soccer19 .meta:has(.single20) .league{padding-inline:4px}
+}
 </style>
 </head>
 <body><div id="nav19" role="navigation" aria-label="全站导航"><a href="#2026-12-22/lab">足球情报</a><a href="#2026-12-22/singles">竞彩统计</a><a href="#football">足球赛果</a><a href="#basketball">篮球</a><a href="#dlt">开奖</a><a href="#home">问数据</a></div><section id="hub19" hidden></section><div id="soccer19">
@@ -1600,8 +1630,39 @@ function filtered(){
  return day.games.filter(g=>(!state.f||state.f==='全部'||(state.f==='收藏'?saved.has(g.id):g.league===state.f))&&
   norm([g.home,g.away,g.num,g.aliases,g.league].join(' ')).includes(norm(state.q||'')))
 }
+// Only the two result markets count for the schedule badge. No extra requests.
+const snapshot20={"2043646": 1}
+function offered20(m,bh){
+ let bits=0
+ for(const [i,code] of ['HAD','HHAD'].entries()){
+  const rows=(m.poolList||[]).filter(p=>p.poolCode===code)
+  if(rows.length!==1||rows[0].poolStatus!=='Selling'||String(rows[0].cbtSingle)!=='1')continue
+  if(bh){
+   const flags=(bh.singleList||[]).filter(p=>p.poolCode===code)
+   if(flags.length!==1||String(flags[0].single)!=='1')continue
+  }
+  bits|=1<<i
+ }
+ return bits
+}
+function eligible20(g){
+ if(!activity7(g)||!g.lab?.sp)return 0
+ const f=g.single20??snapshot20[g.id]??0
+ const sp=g.lab.sp
+ return f&((sp.had?.length===3?1:0)|(sp.handicap?.values?.length===3?2:0))
+}
+function badge20(g){
+ const f=eligible20(g)
+ if(!f)return ''
+ const text=['','胜平负','让球胜平负','胜平负、让球胜平负'][f]+'单关'
+ return '<span class="single20" title="'+text+'" aria-label="'+text+'">单关</span>'
+}
+function label20(on){
+ return on?'<span class="flag20">单关</span>':''
+}
+
 function meta(g){
- return `<div class="meta"><strong class="league ${g.kits?.[0]||"sky"}">${g.league}</strong><span>${g.num}</span><time>${g.kick.slice(0,10)!==day.day?'次日 '+brief(g.kick):g.kick.slice(11)}</time></div>`
+ return `<div class="meta"><strong class="league ${g.kits?.[0]||"sky"}">${g.league}</strong><span>${g.num}</span>${badge20(g)}<time>${g.kick.slice(0,10)!==day.day?'次日 '+brief(g.kick):g.kick.slice(11)}</time></div>`
 }
 function teams(g){
  const [h,a]=g.score.split(':')
@@ -1898,7 +1959,7 @@ function dayStats(){
   if(!groups.has(time))groups.set(time,[])
   groups.get(time).push(g)
  }
- return `<aside class="side box slate"><h2>开球时间表</h2><small>北京时间 · ${day.games.length} 场 · ${new Set(day.games.map(g=>g.league)).size} 项赛事</small>${[...groups].map(([time,games])=>`<section><b>${time}</b>${games.map(g=>`<button data-study="${g.id}"><small>${g.num.slice(-3)}</small> ${g.lab.short.join('  vs  ')} ${icon('right')}</button>`).join('')}</section>`).join('')}</aside>`
+ return `<aside class="side box slate"><h2>开球时间表</h2><small>北京时间 · ${day.games.length} 场 · ${new Set(day.games.map(g=>g.league)).size} 项赛事</small>${[...groups].map(([time,games])=>`<section><b>${time}</b>${games.map(g=>`<button data-study="${g.id}"><small>${g.num.slice(-3)}</small>${badge20(g)} ${g.lab.short.join('  vs  ')} ${icon('right')}</button>`).join('')}</section>`).join('')}</aside>`
 }
 function preGuide(){
  return `<div class="guideHead">${datePicker()}<small>赛前导读 · 每场一个问题</small></div><div class="guides preGuide">${day.games.map(g=>`<article class="box feature"><div class="label"><i>${g.num.slice(-3)}</i> ${g.topic} ${star(g)}</div>
@@ -2074,7 +2135,7 @@ const namesFor=g=>g.lab.short
 const sampleIndex=g=>g.teams?(state.scope??1):1
 const sampleLabel=g=>['联赛','各项赛事','同主客'][sampleIndex(g)]
 function matchHead(g,odds){
- return `<div class="charthead duel5"><div class="fixture"><strong>${g.num}</strong>${g.league}<time>${g.kick.startsWith(day.day)?'':'次日 '}${brief(g.kick)}</time></div>
+ return `<div class="charthead duel5"><div class="fixture"><strong>${g.num}</strong>${badge20(g)}${g.league}<time>${g.kick.startsWith(day.day)?'':'次日 '}${brief(g.kick)}</time></div>
  <h1><span class="hostName">${g.home}</span> <em>VS</em> <span class="awayName">${g.away}</span></h1>
  ${star(g)}
  ${g.result7?`<div class="res7"><b>全场 ${g.result7[0]}</b>${g.result7[1]?'半场 '+g.result7[1]:''}<small>中国竞彩网 · 常规时间含补时</small></div>`:''}
@@ -2203,12 +2264,13 @@ function strip6(g,mini=false){
  const h=g.lab.sp?.handicap
  const abs=h?Math.abs(h.line):0
  const txt=h?(h.line>0?'受让':'让')+abs+'球':''
- const row=(x,labels)=>`<div class="spStrip">${x.map((v,i)=>`<span class="c${i}">${labels[i]} <strong>${v}</strong></span>`).join('')}</div>`
+ const bits=eligible20(g)
+ const row=(x,labels,bit)=>`<div class="spStrip${bits&bit?' solo20':''}">${x.map((v,i)=>`<span class="c${i}">${labels[i]} <strong>${v}</strong></span>`).join('')}</div>`
  return `<div class="spBlock${mini?' compact':''}">${note7(g)}
- <div class="spCaption"><b>体彩胜平负 · 不让球</b><span>${g.lab.times[1]?spTime(g.lab.times[1])+' 快照':'调价时间待核'}</span></div>
- ${g.lab.sp.had.length?row(g.lab.sp.had,types):'<small>本场暂无普通胜平负报价</small>'}
- ${h?`<div class="spCaption line6"><b>主队 ${h.line>0?'+':''}${h.line}　${g.lab.short[0]}${txt}</b><span>${h.at?spTime(h.at)+' 快照':'调价时间待核'}</span></div>
- ${row(h.values,handicapLabels9(h))}
+ <div class="spCaption"><b>${label20(bits&1)}体彩胜平负 · 不让球</b><span>${g.lab.times[1]?spTime(g.lab.times[1])+' 快照':'调价时间待核'}</span></div>
+ ${g.lab.sp.had.length?row(g.lab.sp.had,types,1):'<small>本场暂无普通胜平负报价</small>'}
+ ${h?`<div class="spCaption line6"><b>${label20(bits&2)}主队 ${h.line>0?'+':''}${h.line}　${g.lab.short[0]}${txt}</b><span>${h.at?spTime(h.at)+' 快照':'调价时间待核'}</span></div>
+ ${row(h.values,handicapLabels9(h),2)}
  ${mini?'':`<details class="explain6"><summary>让球胜平负怎么算？</summary><p>只看常规时间及补时。把主队进球数${h.line>0?'加':'减'} ${abs} 后，再和客队比较。比如实际比分 ${h.line>0?'0:'+abs:abs+':0'}，调整后为 ${h.line>0?abs+':'+abs:'0:0'}，对应让平。</p><p>赔率为赛前快照，非实时报价。</p></details>`}`:'<small>该时点暂无可核实的让球赔率</small>'}${mini?'':priceInfo8(true)+trackCard7(g)}</div>`
 }
 function market6(g){
@@ -2299,11 +2361,12 @@ function sets8(g){
 }
 function table8(g){
  const section=([label,cols,opts,values,time,sub],i)=>{
-  const cells=opts.map((opt,k)=>{
+  const solo=i<2&&!!(eligible20(g)&(1<<i))
+   const cells=opts.map((opt,k)=>{
    const sp=values?.[k],tone=i===2?kind(opt):i<2?k:3
-   return `<button type="button" class="opt8 t8${tone}${i===2&&(k===12||k===30)?' wide8':''}" data-cell="${i},${k}" ${sp?'':'disabled'} aria-label="${label} ${opt} 赔率 ${sp||'待核'}"><b>${opt}</b><span>${sp||'—'}</span></button>`
+   return `<button type="button" class="opt8 t8${tone}${i===2&&(k===12||k===30)?' wide8':''}" data-cell="${i},${k}" ${sp?'':'disabled'} aria-label="${label}${solo?'单关':''} ${opt} 赔率 ${sp||'待核'}"><b>${opt}</b><span>${sp||'—'}</span></button>`
   }).join('')
-  return `<section class="set8 set8-${i}" aria-label="${label}"><strong>${label}</strong><div class="opts8" style="--cols:${cols}">${cells}${sub?`<div class="line8">${sub}</div>`:''}</div></section>`
+  return `<section class="set8 set8-${i}${solo?' solo20':''}" aria-label="${label}${solo?'单关':''}"><strong>${label}${solo?'单关':''}</strong><div class="opts8" style="--cols:${cols}">${cells}${sub?`<div class="line8">${sub}</div>`:''}</div></section>`
  }
  return `<div class="board8">${priceInfo8()}${note7(g)}${g.lab.sp.had.length?'':'<div class="tick7">本场暂无普通胜平负报价，以下让球赔率单独列示。</div>'}<div class="hint8"><span>主队在前 · 点选项看详情</span><button data-info>赔率说明 ${icon('right')}</button></div>
  ${sets8(g).map(section).join('')}
@@ -2405,7 +2468,7 @@ function priceUpdate7(g,m,bh){
   lab.times[0]=time7(last)
  }
  if(bh)g.extra8=extraPrices8(g,bh,enabled)
- g.lab=lab;g.tracks7=track
+ g.lab=lab;g.tracks7=track;g.single20=offered20(m,bh)
  g.live7={t:Date.now(),error:enabled('CRS')&&enabled('HHAD')&&enabled('HAD')&&enabled('TTG')&&enabled('HAFU')?'':'部分玩法不可用 · 留意各项快照'}
 }
 let rosterBusy7=false,marketBusy7=false,checked7=0,selected7=0
@@ -2428,6 +2491,7 @@ async function odds7(force=false){
   const rows=list.matchInfoList.filter(t=>t.businessDate===d.day).flatMap(t=>t.subMatchList)
   await Promise.all(open.map(async g=>{
    const m=rows.find(x=>+x.matchId===g.id)
+   g.single20=0
    if(!valid7(g,m,d)){
     const posted=sameGame7(g,m)&&m.businessDate===d.day&&m.matchDate+' '+m.matchTime===g.kick&&m.matchStatus==='Selling'&&String(m.sellStatus)==='2'
     g.live7={t:g.live7?.t,error:posted?'赛程已列出 · 尚未核实在售，仅显示赛前快照':'销售状态或赛程有变 · 仅显示留存快照'}
@@ -2441,7 +2505,7 @@ async function odds7(force=false){
     
    }catch{g.live7={t:g.live7?.t,error:'赔率核对未通过 · 保留上次快照'}}
   }))
- }catch{for(const g of open)g.live7={t:g.live7?.t,error:'连接中断 · 保留上次快照'}}
+ }catch{for(const g of open){g.single20=0;g.live7={t:g.live7?.t,error:'连接中断 · 保留上次快照'}}}
  finally{
   marketBusy7=false
   pending11=true
@@ -2587,7 +2651,11 @@ function flush11(){
  pending11=false
  if(day.day!==archive[0].day)return
  if(page==='lab'&&!game){remember();render()}
- else if(!game&&$('#list'))list()
+ else if(!game&&$('#list')){
+  list()
+  const aside=$('.slate')
+  if(aside)aside.outerHTML=dayStats()
+ }
 }
 function pulse11(){
  if(onHub19())return
