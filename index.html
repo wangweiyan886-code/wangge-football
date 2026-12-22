@@ -2656,7 +2656,7 @@ function paint11(){
   const markup='数据更新'+(v.timer?'<b>'+v.timer+'</b>':'')
   if(el.dataset.last!==markup){el.innerHTML=markup;el.dataset.last=markup}
   el.title=v.summary+' · 点击查看更新说明'
-  el.setAttribute('aria-label','数据更新 · '+(isHistory14()?'档案说明':'赔率'+v.label)+(v.timer?' '+v.timer:''))
+  el.setAttribute('aria-label','数据更新 · '+(isHistory14()?'档案说明':v.label)+(v.timer?' '+v.timer:''))
  }
  const status=dlg.open&&dlg.querySelector('.status11')
  if(!status)return
