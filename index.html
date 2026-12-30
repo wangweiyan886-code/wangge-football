@@ -1876,6 +1876,39 @@ function detail(g){
  <div id="body">${({facts,review,links:sources})[part](g)}</div>
  <button class="more next" data-id="${g.id}" data-part="${part==='facts'?'review':part==='review'?'links':'facts'}">${part==='facts'?'查看赛后复盘':part==='review'?'核对本场来源':'回看比赛资料'}${icon('right')}</button></section></div>`
 }
+let blockedRoute37=false
+function routeIssue37(){
+ const [d,p,id]=location.hash.slice(1).split('/')
+ if(!d)return ''
+ const t=/^\d{4}-\d{2}-\d{2}$/.test(d)?Date.parse(d+'T00:00:00Z'):NaN
+ if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,10)!==d)return '这个链接的日期无效。'
+ const raw=archive.find(x=>x.day===d)
+ const historyPage=p==='file'||p==='singles'
+ if(!raw){
+  if(historyPage&&!historyReady19&&d>=coverage19.first&&d<=coverage19.through)return 'loading'
+  if(!historyPage||!byDate14.has(d))return '这一天的资料未收录或已下架。'
+ }
+ if(id){
+  if(!/^\d+$/.test(id)||!Number.isSafeInteger(+id))return '这个场次编号无效。'
+  if(historyPage&&!historyReady19&&!raw)return 'loading'
+  const found=historyPage?byDate14.get(d)?.some(g=>g.id===+id)||raw?.games.some(g=>g.id===+id):raw?.games.some(g=>g.id===+id)
+  if(!found)return '这个链接的场次不存在或已下架。'
+ }
+ return ''
+}
+function routeEmpty37(issue){
+ if(observer)observer.disconnect()
+ clearTimeout(timer)
+ $('#notice').className=''
+ $('#siteNotice12').innerHTML=siteInfo8()
+ $('#top').innerHTML=''
+ document.title='链接暂不可用 · 足球情报站'
+ if(issue==='loading'){
+  if(openHistory19())return
+ }
+ $('#main').innerHTML='<section class="box" id="invalidRoute37" role="status" style="padding:20px;max-width:600px;margin:20px auto"><h2>链接暂不可用</h2><p>'+esc(issue)+'</p><p>没有自动切换到其他比赛或日期。</p><a style="display:inline-block;padding:12px 20px;border:1px solid #37636b;border-radius:10px;color:#8af1db;font-weight:650" href="#'+archive[0].day+'/games" id="backToday37">返回今日</a></section>'
+ scrollTo(0,0)
+}
 function render(){
  const hub=onHub19(),k=location.hash.slice(1)
  document.querySelector('#extra29').hidden=k!=='basketball'
@@ -1887,6 +1920,7 @@ function render(){
   else a.removeAttribute('aria-current')
  }
  if(hub){
+  blockedRoute37=false
   if(dlg.open)dlg.close()
   if(overlay5.open)overlay5.close()
   document.title='体彩数据馆 · 赛果与开奖'
@@ -1894,6 +1928,9 @@ function render(){
  }
  if(dlg.open)dlg.close()
  route()
+ const routeIssue=routeIssue37()
+ blockedRoute37=!!routeIssue
+ if(blockedRoute37){if(overlay5.open)overlay5.close();routeEmpty37(routeIssue);return}
  if(observer)observer.disconnect()
  clearTimeout(timer)
  $('#notice').className=''
@@ -2059,6 +2096,7 @@ function viewDay(d){
  return {...d,games,full,left:pending.length,flag:(full?'赛前快照':'未开赛')+' · '+games.length+' 场'}
 }
 function refresh(){
+ if(blockedRoute37)return
  if(day?.pre&&!dlg.open&&!overlay5.open&&archive.find(d=>d.day===day.day).games.filter(future).length!==day.left){
   remember()
   if(!future(current)&&!showAll)history.replaceState({view:state.view,q:state.q,f:state.f},'','#'+day.day+'/'+page)
@@ -2705,6 +2743,7 @@ function priceUpdate7(g,m,bh){
 }
 let rosterBusy7=false,marketBusy7=false,checked7=0,selected7=0
 async function odds7(force=false){
+ if(blockedRoute37)return
  if(onHub19())return
  if(isHistory14())return
  const d=archive[0]
@@ -2746,6 +2785,7 @@ async function odds7(force=false){
  }
 }
 async function squad7(){
+ if(blockedRoute37)return
  if(onHub19())return
  if(isHistory14())return
  const g=current
@@ -2848,6 +2888,7 @@ function view11(){
  return {local,mode,label,time,timer,summary,full}
 }
 function paint11(){
+ if(blockedRoute37)return
  const el=$('#clock11')
  if(!el)return
  const v=view11()
@@ -2881,6 +2922,7 @@ document.addEventListener('click',e=>{
  }
 })
 function flush11(){
+ if(blockedRoute37)return
  if(!pending11||dlg.open||overlay5.open)return
  pending11=false
  if(day.day!==archive[0].day)return
@@ -2892,6 +2934,7 @@ function flush11(){
  }
 }
 function pulse11(){
+ if(blockedRoute37)return
  if(onHub19())return
  if(document.hidden)return
  if(Date.now()-checked7>=period11)odds7()
